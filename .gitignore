@@ -1,0 +1,23 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# generated from /materials (do not edit or commit duplicates)
+/public/physics/
+/public/chemistry/
+/public/biology/
+/public/english/
+/src/data/materials.json
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.env*.local

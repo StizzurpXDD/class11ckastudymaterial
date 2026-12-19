@@ -1,0 +1,38 @@
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Content-Type-Options: nosniff
+
+/physics
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Content-Type-Options: nosniff
+
+/chemistry
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Content-Type-Options: nosniff
+
+/biology
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Content-Type-Options: nosniff
+
+/english
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Content-Type-Options: nosniff
+
+/physics/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Content-Type-Options: nosniff
+
+/chemistry/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Content-Type-Options: nosniff
+
+/biology/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Content-Type-Options: nosniff
+
+/english/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Content-Type-Options: nosniff

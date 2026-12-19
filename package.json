@@ -1,0 +1,27 @@
+{
+  "name": "study-vault",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/sync-materials.mjs",
+    "dev": "node scripts/sync-materials.mjs && next dev --turbopack",
+    "build": "node scripts/sync-materials.mjs && next build",
+    "start": "npx serve out",
+    "typecheck": "node scripts/sync-materials.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
+}
