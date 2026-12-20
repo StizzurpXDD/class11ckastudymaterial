@@ -25,18 +25,35 @@ export default function HomePage() {
       className={`${instrumentSerif.variable} mx-auto flex min-h-[100dvh] w-full max-w-4xl flex-col px-5 py-6 sm:px-8 sm:py-8`}
     >
       {/* Minimal header (paints immediately at frame 0) */}
-      <header className="flex items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="group inline-flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
-        >
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] shadow-xs transition-transform duration-150 group-hover:scale-105">
-            <Layers className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+      <header className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-2.5 sm:gap-3">
+          <Link
+            href="/"
+            className="group inline-flex shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] shadow-xs transition-transform duration-150 group-hover:scale-105">
+              <Layers className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+            </span>
+            <span className="text-[15px] font-semibold tracking-tight text-[var(--ink)]">
+              Study Vault
+            </span>
+          </Link>
+
+          <span
+            aria-label="Credits: Ruhaan Aditya"
+            className="inline-flex h-8 shrink-0 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] pl-1.5 pr-3 text-[12.5px] font-medium text-[var(--ink-muted)] shadow-xs"
+          >
+            <img
+              src="/ruhaan-avatar.png"
+              alt="Ruhaan Aditya"
+              width={20}
+              height={20}
+              className="h-5 w-5 rounded-[6px] object-cover"
+              decoding="async"
+            />
+            <span className="whitespace-nowrap">Ruhaan Aditya</span>
           </span>
-          <span className="text-[15px] font-semibold tracking-tight text-[var(--ink)]">
-            Study Vault
-          </span>
-        </Link>
+        </div>
 
         <ThemeToggle />
       </header>
