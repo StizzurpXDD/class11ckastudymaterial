@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PA-II Solved Blueprint — Class 11 CBSE English</title>
+<meta name="description" content="Clean, modern revision website for Class 11 CBSE English PA-II Blueprint: Birth, The Adventure, The Voice of the Rain, and Comparative 6-markers." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --surface-subtle: #F3F1EC;
+    --ink: #19191E;
+    --ink-secondary: #4D4D57;
+    --ink-muted: #767682;
+    --border: #E6E3DC;
+    --border-strong: #D2CEC4;
+    --accent: #19191E;
+    --highlight: #FDE99A;
+    --highlight-ink: #19191E;
+    --badge-3m-bg: #EEF2F6;
+    --badge-3m-ink: #384B63;
+    --badge-6m-bg: #F5EFE6;
+    --badge-6m-ink: #6D4C23;
+    --success: #2A6F4E;
+    --success-bg: #E7F4ED;
+    --radius: 14px;
+    --radius-sm: 9px;
+    --shadow-sm: 0 1px 2px rgba(20, 20, 25, 0.04);
+    --shadow-md: 0 8px 28px rgba(20, 20, 25, 0.07);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Lora', Georgia, Cambria, 'Times New Roman', serif;
+    --sidebar-w: 272px;
+    --topbar-h: 60px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #111114;
+    --surface: #18181D;
+    --surface-subtle: #202026;
+    --ink: #EEEDF1;
+    --ink-secondary: #C2C1C9;
+    --ink-muted: #8E8E99;
+    --border: #282830;
+    --border-strong: #393944;
+    --accent: #EEEDF1;
+    --highlight: #5C4B16;
+    --highlight-ink: #FFF3C4;
+    --badge-3m-bg: #1E2736;
+    --badge-3m-ink: #9AB6DC;
+    --badge-6m-bg: #2D251B;
+    --badge-6m-ink: #DFB781;
+    --success: #6EC89A;
+    --success-bg: #162B21;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--topbar-h) + 24px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  button, input {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  /* Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--topbar-h);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 20px;
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--ink);
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    width: 14px;
+    height: 14px;
+    color: var(--ink-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 220px;
+    height: 34px;
+    padding: 0 30px 0 31px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.84rem;
+    outline: none;
+    transition: border-color 0.15s ease, width 0.2s ease, box-shadow 0.15s ease;
+  }
+
+  .search-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .search-input:focus {
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 6%, transparent);
+    width: 270px;
+  }
+
+  .search-kbd {
+    position: absolute;
+    right: 8px;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0 5px;
+    line-height: 1.5;
+    pointer-events: none;
+  }
+
+  .search-input:focus + .search-kbd,
+  .search-wrap.has-value .search-kbd {
+    display: none;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: var(--surface-subtle);
+    color: var(--ink-muted);
+    border-radius: 50%;
+    font-size: 0.78rem;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-wrap.has-value .search-clear {
+    display: flex;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+
+  .icon-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .icon-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn-sq {
+    width: 34px;
+    padding: 0;
+  }
+
+  /* App Shell */
+  .shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    max-width: 1320px;
+    margin: 0 auto;
+    min-height: calc(100vh - var(--topbar-h));
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: var(--topbar-h);
+    height: calc(100vh - var(--topbar-h));
+    overflow-y: auto;
+    padding: 24px 18px 32px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sidebar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 99px;
+  }
+
+  .sidebar-section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    padding: 0 10px;
+    margin-bottom: 6px;
+  }
+
+  .progress-box {
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.78rem;
+    margin-bottom: 8px;
+  }
+
+  .progress-label {
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+
+  .progress-count {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .progress-track {
+    height: 5px;
+    background: var(--surface-subtle);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--success);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  .progress-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+
+  .text-link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .text-link-btn:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .nav-btn:hover {
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+
+  .nav-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    padding: 6px 9px;
+  }
+
+  .nav-btn-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .nav-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .nav-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-count {
+    font-size: 0.73rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .q-jump-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .q-jump-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 0.79rem;
+    color: var(--ink-muted);
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+
+  .q-jump-link:hover {
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+
+  .q-jump-num {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    font-weight: 600;
+    min-width: 30px;
+    color: var(--ink-muted);
+  }
+
+  .q-jump-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+  }
+
+  .q-jump-link.done .q-jump-num {
+    color: var(--success);
+  }
+
+  .rubric-mini {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    line-height: 1.5;
+  }
+
+  .rubric-mini strong {
+    color: var(--ink-secondary);
+    font-weight: 600;
+  }
+
+  .rubric-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+
+  /* Main Content */
+  .main {
+    padding: 36px 40px 80px;
+    max-width: 820px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .hero {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+    max-width: 60ch;
+  }
+
+  .stats-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 18px;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .stats-strip strong {
+    color: var(--ink);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Mobile section pills */
+  .mobile-tabs {
+    display: none;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 0 12px;
+    margin-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .mobile-tabs::-webkit-scrollbar { display: none; }
+
+  /* Filter Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.79rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+  }
+
+  .chip:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+
+  .chip.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .result-meta {
+    font-size: 0.79rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Section Headers */
+  .chapter-block {
+    margin-bottom: 44px;
+  }
+
+  .chapter-header {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .chapter-kicker {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .chapter-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.48rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .chapter-desc {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .chapter-note {
+    margin: 0 0 18px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+    font-size: 0.81rem;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  /* Question Cards */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .q-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .q-card.is-done {
+    border-left: 3px solid var(--success);
+  }
+
+  .q-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .q-num {
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface-subtle);
+    color: var(--ink-secondary);
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .badge-3m {
+    background: var(--badge-3m-bg);
+    color: var(--badge-3m-ink);
+  }
+
+  .badge-6m {
+    background: var(--badge-6m-bg);
+    color: var(--badge-6m-ink);
+  }
+
+  .badge-backup {
+    background: transparent;
+    border: 1px dashed var(--border-strong);
+    color: var(--ink-muted);
+  }
+
+  .badge-para {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+  }
+
+  .q-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .mini-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 0.73rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .mini-btn:hover {
+    background: var(--surface-subtle);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+
+  .mini-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .mini-btn.check-btn[aria-pressed="true"] {
+    background: var(--success-bg);
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 30%, transparent);
+  }
+
+  .q-title {
+    margin: 0 0 8px;
+    font-size: 1.03rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .q-prompt {
+    margin: 0 0 16px;
+    font-size: 0.91rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+  }
+
+  .q-note {
+    margin: -8px 0 14px;
+    font-size: 0.79rem;
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+
+  /* Value Points */
+  .vp-box {
+    margin-bottom: 16px;
+    padding: 13px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+  }
+
+  .section-sublabel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  .vp-list {
+    margin: 0;
+    padding-left: 17px;
+    font-size: 0.855rem;
+    color: var(--ink-secondary);
+    line-height: 1.58;
+  }
+
+  .vp-list li {
+    margin-bottom: 4px;
+  }
+
+  .vp-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .vp-list em {
+    color: var(--ink);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* Model Answer */
+  .answer-box {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .wc-pill {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.73rem;
+    color: var(--ink-muted);
+  }
+
+  .answer-body {
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    line-height: 1.72;
+    color: var(--ink);
+  }
+
+  .answer-body p {
+    margin: 0 0 11px;
+  }
+
+  .answer-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .answer-body.is-3para p {
+    position: relative;
+    padding-left: 14px;
+    border-left: 2px solid var(--border);
+  }
+
+  .para-tag {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+
+  .hide-para-tags .para-tag {
+    display: none;
+  }
+
+  .hide-para-tags .answer-body.is-3para p {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  /* Recall Mode */
+  .recall-curtain {
+    display: none;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border-strong);
+    background: var(--bg);
+    text-align: center;
+  }
+
+  .recall-curtain button {
+    border: none;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .q-card.answer-hidden .answer-content {
+    display: none;
+  }
+
+  .q-card.answer-hidden .recall-curtain {
+    display: block;
+  }
+
+  .q-card.answer-hidden .vp-toggle-hint {
+    display: inline;
+  }
+
+  .vp-toggle-hint {
+    display: none;
+  }
+
+  /* Highlight */
+  mark {
+    background: var(--highlight);
+    color: var(--highlight-ink);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 56px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--ink-muted);
+  }
+
+  .empty-state h3 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  .empty-state p {
+    margin: 0 0 16px;
+    font-size: 0.86rem;
+  }
+
+  /* Back to Top */
+  .top-fab {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, color 0.15s ease;
+    z-index: 30;
+  }
+
+  .top-fab.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .top-fab:hover {
+    color: var(--ink);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 16px);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 99px;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* Backdrop for mobile sidebar */
+  .backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 45;
+  }
+
+  .backdrop.open {
+    display: block;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1023px) {
+    .shell {
+      grid-template-columns: 1fr;
+    }
+    .menu-btn {
+      display: inline-flex;
+    }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 286px;
+      background: var(--bg);
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow-md);
+      padding-top: 22px;
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+    .mobile-tabs {
+      display: flex;
+    }
+    .main {
+      padding: 24px 20px 72px;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .brand-sub {
+      display: none;
+    }
+    .search-input {
+      width: 140px;
+    }
+    .search-input:focus {
+      width: 175px;
+    }
+    .btn-label {
+      display: none;
+    }
+    .icon-btn {
+      padding: 0 8px;
+    }
+    .q-card {
+      padding: 18px 16px;
+    }
+    .topbar {
+      padding: 0 12px;
+      gap: 6px;
+    }
+  }
+
+  /* Print */
+  @media print {
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-subtle: #F7F7F7;
+      --ink: #000000;
+      --ink-secondary: #222222;
+      --ink-muted: #555555;
+      --border: #DDDDDD;
+    }
+    .topbar, .sidebar, .toolbar, .mobile-tabs, .q-actions, .top-fab, .toast, .backdrop, .recall-curtain {
+      display: none !important;
+    }
+    .shell {
+      display: block;
+    }
+    .main {
+      max-width: 100%;
+      padding: 0;
+    }
+    .q-card {
+      box-shadow: none;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      border-color: #CCCCCC;
+      margin-bottom: 12px;
+      padding: 14px 16px;
+    }
+    .q-card.answer-hidden .answer-content {
+      display: block !important;
+    }
+    .chapter-header {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" width="18" height="18">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+    <a href="#top" class="brand" id="brandHome">
+      <span class="brand-title">PA-II Blueprint</span>
+      <span class="brand-sub">Class 11 CBSE English</span>
+    </a>
+  </div>
+
+  <div class="topbar-actions">
+    <div class="search-wrap" id="searchWrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+      </svg>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search questions…" aria-label="Search questions and answers" />
+      <span class="search-kbd">/</span>
+      <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+    </div>
+
+    <button type="button" class="icon-btn" id="recallToggle" aria-pressed="false" title="Hide model answers for active recall">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/>
+      </svg>
+      <span class="btn-label">Recall</span>
+    </button>
+
+    <button type="button" class="icon-btn icon-btn-sq" id="printBtn" title="Print / Save as PDF" aria-label="Print">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>
+      </svg>
+    </button>
+
+    <button type="button" class="icon-btn icon-btn-sq" id="themeBtn" title="Toggle light/dark theme" aria-label="Toggle theme">
+      <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+      </svg>
+      <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell" id="top">
+  <aside class="sidebar" id="sidebar" aria-label="Chapters and question index">
+    <div class="progress-box">
+      <div class="progress-top">
+        <span class="progress-label">Revision Progress</span>
+        <span class="progress-count" id="progressCount">0 / 40</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-actions">
+        <button type="button" class="text-link-btn" id="resetProgressBtn">Reset</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-label">Sections</div>
+      <ul class="nav-list" id="sidebarNav"></ul>
+    </div>
+
+    <div id="jumpSection">
+      <div class="sidebar-section-label" id="jumpLabel">In this section</div>
+      <ul class="q-jump-list" id="jumpList"></ul>
+    </div>
+
+    <div class="rubric-mini">
+      <strong>CBSE Rubric</strong>
+      <div class="rubric-row"><span>Short Answer (3M)</span><span>40–50 words</span></div>
+      <div class="rubric-row"><span>Long Answer (6M)</span><span>120–150 words</span></div>
+      <div class="rubric-row"><span>6M Structure</span><span>3 paragraphs</span></div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <section class="hero">
+      <div class="hero-eyebrow">Periodic Assessment II · Solved Question Bank</div>
+      <h1>Class 11 CBSE English</h1>
+      <p>CBSE-aligned value points and word-counted model answers covering <em>Birth</em>, <em>The Adventure</em>, <em>The Voice of the Rain</em>, and cross-textual comparisons.</p>
+      <div class="stats-strip">
+        <span><strong>40</strong> Questions</span>
+        <span><strong>24</strong> Short (3M)</span>
+        <span><strong>16</strong> Long (6M · 3-Para)</span>
+        <span><strong>2</strong> <em>Adventure</em> 6M Backups</span>
+      </div>
+    </section>
+
+    <div class="mobile-tabs" id="mobileTabs" aria-label="Chapter tabs"></div>
+
+    <div class="toolbar">
+      <div class="chip-group" role="group" aria-label="Filter by marks and status">
+        <button type="button" class="chip active" data-marks="all">All</button>
+        <button type="button" class="chip" data-marks="3">3 Marks</button>
+        <button type="button" class="chip" data-marks="6">6 Marks</button>
+        <button type="button" class="chip" id="remainingFilterBtn" aria-pressed="false">Unrevised</button>
+        <button type="button" class="chip" id="paraTagsBtn" aria-pressed="true" title="Toggle Intro / Body / Conclusion markers on 6-mark answers">Para Labels</button>
+      </div>
+      <div class="result-meta" id="resultMeta">Showing 40 questions</div>
+    </div>
+
+    <div id="contentRoot"></div>
+
+    <footer class="footer">
+      <span>Class 11 CBSE English · PA-II Solved Blueprint</span>
+      <span>Press <code>/</code> to search · Progress saved locally</span>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="top-fab" id="topFab" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const BLUEPRINT_DATA = [{"id": "birth", "code": "B", "short": "Birth", "book": "Snapshots", "author": "A.J. Cronin", "color": "#9E3B3B", "colorDark": "#E07A7A", "desc": "Duty, instinct, and perseverance at Number 12 Blaina Terrace.", "fullTitle": "I. Birth (Snapshots)", "note": "", "questions": [{"id": "birth-1", "num": "1", "titleHtml": "Significance of the Title (Literal &amp; Symbolic Meaning)", "titlePlain": "Significance of the Title (Literal & Symbolic Meaning)", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Justify the title <em>'Birth'</em> with reference to both its literal and symbolic significance in A.J. Cronin's narrative.", "promptPlain": "Justify the title 'Birth' with reference to both its literal and symbolic significance in A.J. Cronin's narrative.", "note": "", "valuePointsHtml": ["<em>Literal meaning:</em> Physical birth and revival of Joe and Susan Morgan’s first child after \"nearly twenty years\" of marriage.", "<em>Symbolic meaning:</em> Professional and spiritual rebirth of Dr Andrew Manson—transforming from a \"dull and listless\" novice into a fulfilled physician who achieves \"something real at last.\""], "valuePointsPlain": ["Literal meaning: Physical birth and revival of Joe and Susan Morgan’s first child after \"nearly twenty years\" of marriage.", "Symbolic meaning: Professional and spiritual rebirth of Dr Andrew Manson—transforming from a \"dull and listless\" novice into a fulfilled physician who achieves \"something real at last.\""], "paragraphsHtml": ["Literally, the story centres on the long-awaited birth of Joe and Susan Morgan’s first child after \"nearly twenty years\" of marriage, whom Andrew revives from <em>asphyxia pallida</em>. Symbolically, it marks Andrew Manson’s professional rebirth—shedding his personal disillusionment and inexperience to feel he has finally done \"something real at last.\""], "paragraphsPlain": ["Literally, the story centres on the long-awaited birth of Joe and Susan Morgan’s first child after \"nearly twenty years\" of marriage, whom Andrew revives from asphyxia pallida. Symbolically, it marks Andrew Manson’s professional rebirth—shedding his personal disillusionment and inexperience to feel he has finally done \"something real at last.\""], "wordCount": 50}, {"id": "birth-2", "num": "2", "titleHtml": "Major Themes &amp; Central Message", "titlePlain": "Major Themes & Central Message", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Elucidate the major themes and central message conveyed by A.J. Cronin in the excerpt <em>'Birth'</em>.", "promptPlain": "Elucidate the major themes and central message conveyed by A.J. Cronin in the excerpt 'Birth'.", "note": "", "valuePointsHtml": ["<em>Commitment to Duty:</em> Rising above personal distress (\"overwrought\", \"disappointing evening with Christine\") to honour medical responsibility.", "<em>Perseverance vs. Defeatism:</em> Rejecting \"raging hopelessness\" and the midwife’s despair (\"It's stillborn\") through relentless effort.", "<em>Practical Wisdom over Theory:</em> Applying observed knowledge from \"the Samaritan\" rather than relying solely on textbooks.", "<em>Miracle of Life &amp; Family Hope:</em> Fulfilling twenty years of longing for a child.", "<em>Central Message:</em> True fulfilment comes from selfless service, empathy, and refusal to give up."], "valuePointsPlain": ["Commitment to Duty: Rising above personal distress (\"overwrought\", \"disappointing evening with Christine\") to honour medical responsibility.", "Perseverance vs. Defeatism: Rejecting \"raging hopelessness\" and the midwife’s despair (\"It's stillborn\") through relentless effort.", "Practical Wisdom over Theory: Applying observed knowledge from \"the Samaritan\" rather than relying solely on textbooks.", "Miracle of Life & Family Hope: Fulfilling twenty years of longing for a child.", "Central Message: True fulfilment comes from selfless service, empathy, and refusal to give up."], "paragraphsHtml": ["A.J. Cronin’s <em>'Birth'</em> explores the themes of selfless dedication, professional perseverance, practical wisdom, and the miracle of human life.", "Despite feeling \"overwrought\" and emotionally torn after a \"disappointing evening\" with Christine, Dr Andrew Manson honours his medical obligation at Number 12 Blaina Terrace. Faced with a seemingly stillborn infant and a collapsing mother, he refuses to succumb to \"raging hopelessness.\" While the elderly midwife gives up, Andrew applies remembered practical knowledge from \"the Samaritan,\" persevering through frantic exhaustion until the child draws breath. The story also highlights the quiet devotion of a family longing for a child after \"nearly twenty years\" of marriage.", "Thus, the central message is that genuine professional fulfilment—doing \"something real at last\"—is achieved not through theoretical knowledge alone, but through courage, empathy, and unwavering persistence against near-impossible odds."], "paragraphsPlain": ["A.J. Cronin’s 'Birth' explores the themes of selfless dedication, professional perseverance, practical wisdom, and the miracle of human life.", "Despite feeling \"overwrought\" and emotionally torn after a \"disappointing evening\" with Christine, Dr Andrew Manson honours his medical obligation at Number 12 Blaina Terrace. Faced with a seemingly stillborn infant and a collapsing mother, he refuses to succumb to \"raging hopelessness.\" While the elderly midwife gives up, Andrew applies remembered practical knowledge from \"the Samaritan,\" persevering through frantic exhaustion until the child draws breath. The story also highlights the quiet devotion of a family longing for a child after \"nearly twenty years\" of marriage.", "Thus, the central message is that genuine professional fulfilment—doing \"something real at last\"—is achieved not through theoretical knowledge alone, but through courage, empathy, and unwavering persistence against near-impossible odds."], "wordCount": 134}, {"id": "birth-3", "num": "3", "titleHtml": "Character Sketch of Andrew Manson &amp; His Attributes", "titlePlain": "Character Sketch of Andrew Manson & His Attributes", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Draw a character sketch of Dr Andrew Manson, highlighting the personal and professional attributes that enable him to succeed in a crisis.", "promptPlain": "Draw a character sketch of Dr Andrew Manson, highlighting the personal and professional attributes that enable him to succeed in a crisis.", "note": "", "valuePointsHtml": ["<em>Dutiful &amp; Conscientious:</em> Answers a midnight call despite personal distress (\"dull and listless\").", "<em>Empathetic &amp; Reassuring:</em> Comforts Mrs Morgan’s mother (\"Don't fret, mother, I'll not run away\").", "<em>Decisive under Pressure:</em> Resolves an urgent dilemma \"blindly, instinctively\" by stabilising Susan first.", "<em>Clinically Observant &amp; Resourceful:</em> Diagnoses <em>asphyxia pallida</em> and recalls treatment from \"the Samaritan\".", "<em>Stubbornly Persistent:</em> Labours \"in vain for half an hour\" yet refuses to quit until life returns."], "valuePointsPlain": ["Dutiful & Conscientious: Answers a midnight call despite personal distress (\"dull and listless\").", "Empathetic & Reassuring: Comforts Mrs Morgan’s mother (\"Don't fret, mother, I'll not run away\").", "Decisive under Pressure: Resolves an urgent dilemma \"blindly, instinctively\" by stabilising Susan first.", "Clinically Observant & Resourceful: Diagnoses asphyxia pallida and recalls treatment from \"the Samaritan\".", "Stubbornly Persistent: Labours \"in vain for half an hour\" yet refuses to quit until life returns."], "paragraphsHtml": ["Andrew Manson, a young doctor \"newly out of medical school,\" is portrayed as conscientious, compassionate, and remarkably resilient in the face of crisis.", "Initially \"dull and listless\" due to his personal turmoil over Christine, Andrew never allows private distress to compromise his professional duty. His empathy shines when he reassures Mrs Morgan’s anxious mother, promising not to abandon the case. In the emergency, he displays swift medical instinct: torn between the collapsed mother and the lifeless child, he instinctively stabilises Susan first. His keen clinical observation helps him diagnose <em>asphyxia pallida</em> and recall a treatment seen at \"the Samaritan.\" Above all, his defining trait is stubborn perseverance—though \"beaten\" and \"despairing\" after having \"laboured in vain for half an hour,\" he refuses to quit.", "One final desperate effort revives the infant, transforming an inexperienced novice into a deeply fulfilled physician."], "paragraphsPlain": ["Andrew Manson, a young doctor \"newly out of medical school,\" is portrayed as conscientious, compassionate, and remarkably resilient in the face of crisis.", "Initially \"dull and listless\" due to his personal turmoil over Christine, Andrew never allows private distress to compromise his professional duty. His empathy shines when he reassures Mrs Morgan’s anxious mother, promising not to abandon the case. In the emergency, he displays swift medical instinct: torn between the collapsed mother and the lifeless child, he instinctively stabilises Susan first. His keen clinical observation helps him diagnose asphyxia pallida and recall a treatment seen at \"the Samaritan.\" Above all, his defining trait is stubborn perseverance—though \"beaten\" and \"despairing\" after having \"laboured in vain for half an hour,\" he refuses to quit.", "One final desperate effort revives the infant, transforming an inexperienced novice into a deeply fulfilled physician."], "wordCount": 140}, {"id": "birth-4", "num": "4", "titleHtml": "Internal &amp; External Conflicts", "titlePlain": "Internal & External Conflicts", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "How does A.J. Cronin portray both internal and external conflicts in Andrew Manson's experience at Number 12 Blaina Terrace?", "promptPlain": "How does A.J. Cronin portray both internal and external conflicts in Andrew Manson's experience at Number 12 Blaina Terrace?", "note": "", "valuePointsHtml": ["<em>Internal conflict:</em> \"conflict between his level, doubting mind and his overflowing heart\" regarding marriage and Christine; inner battle against \"raging hopelessness\".", "<em>External conflict:</em> Dual medical emergency—battling Susan’s \"ebbing strength\" and the infant’s <em>asphyxia pallida</em>—while opposing the midwife’s defeatist attitude."], "valuePointsPlain": ["Internal conflict: \"conflict between his level, doubting mind and his overflowing heart\" regarding marriage and Christine; inner battle against \"raging hopelessness\".", "External conflict: Dual medical emergency—battling Susan’s \"ebbing strength\" and the infant’s asphyxia pallida—while opposing the midwife’s defeatist attitude."], "paragraphsHtml": ["Andrew faces an internal conflict between his \"level, doubting mind\" and \"overflowing heart\" over Christine and failed marriages, and later between despair and duty. Externally, he battles a dual medical emergency—Susan’s \"ebbing strength\" and the baby’s <em>asphyxia pallida</em>—while defying the midwife’s defeatist insistence that the child is stillborn."], "paragraphsPlain": ["Andrew faces an internal conflict between his \"level, doubting mind\" and \"overflowing heart\" over Christine and failed marriages, and later between despair and duty. Externally, he battles a dual medical emergency—Susan’s \"ebbing strength\" and the baby’s asphyxia pallida—while defying the midwife’s defeatist insistence that the child is stillborn."], "wordCount": 50}, {"id": "birth-5", "num": "5", "titleHtml": "Andrew’s Dilemma &amp; The Decision He Makes", "titlePlain": "Andrew’s Dilemma & The Decision He Makes", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "What urgent dilemma confronts Andrew immediately after the child is delivered, and how does he resolve it?", "promptPlain": "What urgent dilemma confronts Andrew immediately after the child is delivered, and how does he resolve it?", "note": "", "valuePointsHtml": ["<em>The Dilemma:</em> Torn between his desire to resuscitate the lifeless baby and his obligation to Susan, who lay \"collapsed, almost pulseless\".", "<em>The Decision:</em> Too urgent for conscious deliberation; acts \"blindly, instinctively\"—hands the child to the nurse to inject medicine and restore Susan first."], "valuePointsPlain": ["The Dilemma: Torn between his desire to resuscitate the lifeless baby and his obligation to Susan, who lay \"collapsed, almost pulseless\".", "The Decision: Too urgent for conscious deliberation; acts \"blindly, instinctively\"—hands the child to the nurse to inject medicine and restore Susan first."], "paragraphsHtml": ["When the infant is born lifeless, Andrew is torn between his desire to resuscitate the baby and his obligation towards Susan, who lies \"collapsed, almost pulseless.\" Finding the dilemma too urgent for conscious thought, he acts \"blindly, instinctively\"—handing the child to the nurse to revive the mother first."], "paragraphsPlain": ["When the infant is born lifeless, Andrew is torn between his desire to resuscitate the baby and his obligation towards Susan, who lies \"collapsed, almost pulseless.\" Finding the dilemma too urgent for conscious thought, he acts \"blindly, instinctively\"—handing the child to the nurse to revive the mother first."], "wordCount": 49}, {"id": "birth-6", "num": "6", "titleHtml": "Significance of the Faint Cry &amp; Revival of the Newborn", "titlePlain": "Significance of the Faint Cry & Revival of the Newborn", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Explain the significance of the newborn's revival and faint cry for both the Morgan family and Dr Andrew Manson.", "promptPlain": "Explain the significance of the newborn's revival and faint cry for both the Morgan family and Dr Andrew Manson.", "note": "", "valuePointsHtml": ["Rewards the Morgans’ twenty-year longing and the grandmother’s silent prayers.", "Validates Andrew’s perseverance over \"raging hopelessness\" and the midwife’s surrender.", "Gives Andrew deep professional self-realisation (\"I've done something real at last\")."], "valuePointsPlain": ["Rewards the Morgans’ twenty-year longing and the grandmother’s silent prayers.", "Validates Andrew’s perseverance over \"raging hopelessness\" and the midwife’s surrender.", "Gives Andrew deep professional self-realisation (\"I've done something real at last\")."], "paragraphsHtml": ["The child’s revival turns the Morgans’ twenty-year longing into joy, answering the grandmother’s silent prayers and rewarding Joe’s faith. For Andrew, the \"exquisite\" cry validates his relentless persistence against despair, washing away his disillusionment and giving him profound fulfilment—having done \"something real at last.\""], "paragraphsPlain": ["The child’s revival turns the Morgans’ twenty-year longing into joy, answering the grandmother’s silent prayers and rewarding Joe’s faith. For Andrew, the \"exquisite\" cry validates his relentless persistence against despair, washing away his disillusionment and giving him profound fulfilment—having done \"something real at last.\""], "wordCount": 45}, {"id": "birth-7", "num": "7", "titleHtml": "Suspense, Tension, and Atmosphere", "titlePlain": "Suspense, Tension, and Atmosphere", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "How does the author build an atmosphere of suspense and tension throughout the night at Number 12 Blaina Terrace?", "promptPlain": "How does the author build an atmosphere of suspense and tension throughout the night at Number 12 Blaina Terrace?", "note": "", "valuePointsHtml": ["Quiet, midnight mystery; oil-lit bedroom; stillness broken by the clock’s \"slow tick-tock\", Joe’s pacing footsteps, and the old woman’s \"probing\" gaze.", "Escalation at dawn: Susan’s sudden collapse, the baby placed \"beneath the bed\", and thirty agonising minutes of frantic resuscitation."], "valuePointsPlain": ["Quiet, midnight mystery; oil-lit bedroom; stillness broken by the clock’s \"slow tick-tock\", Joe’s pacing footsteps, and the old woman’s \"probing\" gaze.", "Escalation at dawn: Susan’s sudden collapse, the baby placed \"beneath the bed\", and thirty agonising minutes of frantic resuscitation."], "paragraphsHtml": ["Cronin builds tension through a quiet, oil-lit room where only the clock’s \"slow tick-tock,\" Joe’s pacing footsteps, and the old woman’s probing gaze break the stillness. Suspense peaks at dawn with Susan’s sudden collapse, the baby hidden \"beneath the bed,\" and thirty agonising minutes of desperate resuscitation."], "paragraphsPlain": ["Cronin builds tension through a quiet, oil-lit room where only the clock’s \"slow tick-tock,\" Joe’s pacing footsteps, and the old woman’s probing gaze break the stillness. Suspense peaks at dawn with Susan’s sudden collapse, the baby hidden \"beneath the bed,\" and thirty agonising minutes of desperate resuscitation."], "wordCount": 47}, {"id": "birth-8", "num": "8", "titleHtml": "Literary Devices (Imagery, Metaphor &amp; Contrast)", "titlePlain": "Literary Devices (Imagery, Metaphor & Contrast)", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Analyse A.J. Cronin's use of imagery, metaphor, and contrast to heighten the emotional impact of <em>'Birth'</em>.", "promptPlain": "Analyse A.J. Cronin's use of imagery, metaphor, and contrast to heighten the emotional impact of 'Birth'.", "note": "", "valuePointsHtml": ["<em>Imagery:</em> Auditory (\"slow tick-tock\", \"beat of Morgan's footsteps\") and visual (\"joyful iridescent bubble\", \"white and soft as tallow\").", "<em>Metaphor:</em> Susan’s \"ebbing strength\" (receding tide), \"overflowing heart\", \"raging hopelessness\".", "<em>Contrast:</em> \"icy\" vs \"steaming\" bath; lifeless pallor turning \"pink\"."], "valuePointsPlain": ["Imagery: Auditory (\"slow tick-tock\", \"beat of Morgan's footsteps\") and visual (\"joyful iridescent bubble\", \"white and soft as tallow\").", "Metaphor: Susan’s \"ebbing strength\" (receding tide), \"overflowing heart\", \"raging hopelessness\".", "Contrast: \"icy\" vs \"steaming\" bath; lifeless pallor turning \"pink\"."], "paragraphsHtml": ["Cronin employs vivid imagery—such as the \"slow tick-tock\" and the \"joyful iridescent bubble\"—to immerse readers in the crisis. Metaphors like Susan’s \"ebbing strength\" and Andrew’s \"overflowing heart\" convey emotional and physical urgency. Stark contrasts between the \"icy\" and \"steaming\" baths, and \"tallow\"-white lifelessness turning pink, dramatise life’s triumph."], "paragraphsPlain": ["Cronin employs vivid imagery—such as the \"slow tick-tock\" and the \"joyful iridescent bubble\"—to immerse readers in the crisis. Metaphors like Susan’s \"ebbing strength\" and Andrew’s \"overflowing heart\" convey emotional and physical urgency. Stark contrasts between the \"icy\" and \"steaming\" baths, and \"tallow\"-white lifelessness turning pink, dramatise life’s triumph."], "wordCount": 50}, {"id": "birth-9", "num": "9", "titleHtml": "Andrew’s Personal and Professional Background", "titlePlain": "Andrew’s Personal and Professional Background", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Briefly outline Dr Andrew Manson's personal and professional circumstances at the beginning of the story.", "promptPlain": "Briefly outline Dr Andrew Manson's personal and professional circumstances at the beginning of the story.", "note": "", "valuePointsHtml": ["<em>Professional:</em> \"newly out of medical school\"; assistant to Dr Edward Page in the \"small Welsh mining town of Blaenelly\"; lives at Bryngower.", "<em>Personal:</em> Loves Christine; returns near midnight feeling \"dull and listless\" after a \"disappointing evening\", haunted by an episode at Cardiff station."], "valuePointsPlain": ["Professional: \"newly out of medical school\"; assistant to Dr Edward Page in the \"small Welsh mining town of Blaenelly\"; lives at Bryngower.", "Personal: Loves Christine; returns near midnight feeling \"dull and listless\" after a \"disappointing evening\", haunted by an episode at Cardiff station."], "paragraphsHtml": ["Professionally, Andrew Manson is \"newly out of medical school,\" practising as Dr Edward Page’s assistant in the Welsh mining town of Blaenelly. Personally, he loves Christine, yet returns to Bryngower feeling \"dull and listless\" after a \"disappointing evening,\" still morbidly obsessed with an episode witnessed at Cardiff station."], "paragraphsPlain": ["Professionally, Andrew Manson is \"newly out of medical school,\" practising as Dr Edward Page’s assistant in the Welsh mining town of Blaenelly. Personally, he loves Christine, yet returns to Bryngower feeling \"dull and listless\" after a \"disappointing evening,\" still morbidly obsessed with an episode witnessed at Cardiff station."], "wordCount": 48}, {"id": "birth-10", "num": "10", "titleHtml": "Important Incidents &amp; Their Significance", "titlePlain": "Important Incidents & Their Significance", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Trace the sequence of crucial incidents in <em>'Birth'</em> and explain how each contributes to Andrew Manson's growth as a physician.", "promptPlain": "Trace the sequence of crucial incidents in 'Birth' and explain how each contributes to Andrew Manson's growth as a physician.", "note": "", "valuePointsHtml": ["<em>Midnight Call:</em> Prioritises Joe Morgan’s emergency despite exhaustion (\"dull and listless\").", "<em>Waiting in the Kitchen:</em> Reassures the grandmother (\"Don't fret, mother\"), showing empathy over personal distress.", "<em>Dawn Delivery &amp; Double Crisis:</em> Stabilises collapsed Susan first, demonstrating swift judgement.", "<em>Revival of the Infant:</em> Retrieves baby from \"beneath the bed\", diagnoses <em>asphyxia pallida</em> using recall from \"the Samaritan\", and persists despite the midwife’s pleas.", "<em>Walk at Five O'Clock:</em> Self-actualisation among morning miners (\"something real at last\")."], "valuePointsPlain": ["Midnight Call: Prioritises Joe Morgan’s emergency despite exhaustion (\"dull and listless\").", "Waiting in the Kitchen: Reassures the grandmother (\"Don't fret, mother\"), showing empathy over personal distress.", "Dawn Delivery & Double Crisis: Stabilises collapsed Susan first, demonstrating swift judgement.", "Revival of the Infant: Retrieves baby from \"beneath the bed\", diagnoses asphyxia pallida using recall from \"the Samaritan\", and persists despite the midwife’s pleas.", "Walk at Five O'Clock: Self-actualisation among morning miners (\"something real at last\")."], "paragraphsHtml": ["Several pivotal incidents in <em>'Birth'</em> transform Andrew Manson from a disillusioned novice into a confident, compassionate healer.", "First, answering Joe Morgan’s midnight summons despite feeling \"dull and listless\" establishes his commitment to duty. Second, waiting by the kitchen fire and reassuring the anxious grandmother—\"Don't fret, mother, I'll not run away\"—shows quiet empathy amidst personal turmoil over Christine. The turning point arrives at dawn: confronted with a lifeless newborn and a collapsing mother, Andrew instinctively injects medicine to stabilise Susan first, displaying decisive medical judgement. Next, retrieving the pale infant from \"beneath the bed\" and diagnosing <em>asphyxia pallida</em> tests both his practical recall from \"the Samaritan\" and his refusal to quit despite the midwife’s pleas.", "Finally, hearing the child’s cry lets Andrew, walking with the miners under the morning sky, recognise his true calling: having done \"something real at last.\""], "paragraphsPlain": ["Several pivotal incidents in 'Birth' transform Andrew Manson from a disillusioned novice into a confident, compassionate healer.", "First, answering Joe Morgan’s midnight summons despite feeling \"dull and listless\" establishes his commitment to duty. Second, waiting by the kitchen fire and reassuring the anxious grandmother—\"Don't fret, mother, I'll not run away\"—shows quiet empathy amidst personal turmoil over Christine. The turning point arrives at dawn: confronted with a lifeless newborn and a collapsing mother, Andrew instinctively injects medicine to stabilise Susan first, displaying decisive medical judgement. Next, retrieving the pale infant from \"beneath the bed\" and diagnosing asphyxia pallida tests both his practical recall from \"the Samaritan\" and his refusal to quit despite the midwife’s pleas.", "Finally, hearing the child’s cry lets Andrew, walking with the miners under the morning sky, recognise his true calling: having done \"something real at last.\""], "wordCount": 141}, {"id": "birth-11", "num": "11", "titleHtml": "\"All marriages were dismal failures.\" — Why?", "titlePlain": "\"All marriages were dismal failures.\" — Why?", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Why did Andrew's reason tell him that \"all these marriages were dismal failures,\" and how did this conclusion affect him?", "promptPlain": "Why did Andrew's reason tell him that \"all these marriages were dismal failures,\" and how did this conclusion affect him?", "note": "", "valuePointsHtml": ["Haunted by an episode at Cardiff station, he recalls three failed marriages: Bramwell (deceived sordidly by his wife), Edward Page (bound to \"shrewish Blodwen\"), and Denny (living unhappily apart from his wife).", "Made him \"wince\" and feel \"resentful and confused\" because his heart wanted to view marriage with Christine as an \"idyllic state\"."], "valuePointsPlain": ["Haunted by an episode at Cardiff station, he recalls three failed marriages: Bramwell (deceived sordidly by his wife), Edward Page (bound to \"shrewish Blodwen\"), and Denny (living unhappily apart from his wife).", "Made him \"wince\" and feel \"resentful and confused\" because his heart wanted to view marriage with Christine as an \"idyllic state\"."], "paragraphsHtml": ["Obsessed with a disturbing episode at Cardiff station, Andrew recalled Bramwell, deceived by an unfaithful wife; Edward Page, trapped with \"shrewish Blodwen\"; and Denny, living unhappily separated. His reason labelled these marriages \"dismal failures,\" leaving him \"resentful and confused\" as his heart longed to see marriage with Christine as \"idyllic.\""], "paragraphsPlain": ["Obsessed with a disturbing episode at Cardiff station, Andrew recalled Bramwell, deceived by an unfaithful wife; Edward Page, trapped with \"shrewish Blodwen\"; and Denny, living unhappily separated. His reason labelled these marriages \"dismal failures,\" leaving him \"resentful and confused\" as his heart longed to see marriage with Christine as \"idyllic.\""], "wordCount": 50}, {"id": "birth-12", "num": "12", "titleHtml": "Difference Between Practicalism &amp; Theory", "titlePlain": "Difference Between Practicalism & Theory", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "\"There lies a great difference between textbook medicine and the world of a practising physician.\" Discuss this statement with close reference to Andrew Manson's experience in <em>'Birth'</em>.", "promptPlain": "\"There lies a great difference between textbook medicine and the world of a practising physician.\" Discuss this statement with close reference to Andrew Manson's experience in 'Birth'.", "note": "", "valuePointsHtml": ["Textbook medicine provides clean, theoretical protocols; real-world practice involves chaos, time pressure, and high emotional stakes (dimly lit room, concurrent collapse).", "No manual solves his urgent dilemma; Andrew acts \"blindly, instinctively\" to restore Susan first.", "Diagnosing <em>asphyxia pallida</em> stems from recalling an actual case seen in \"the Samaritan\", not a book.", "When alternating \"icy\" and \"steaming\" baths fails amid a \"draggled mess\", Andrew improvises practically—rubbing with a \"rough towel\" and \"crushing and releasing\" the chest—proving willpower and adaptability surpass theory."], "valuePointsPlain": ["Textbook medicine provides clean, theoretical protocols; real-world practice involves chaos, time pressure, and high emotional stakes (dimly lit room, concurrent collapse).", "No manual solves his urgent dilemma; Andrew acts \"blindly, instinctively\" to restore Susan first.", "Diagnosing asphyxia pallida stems from recalling an actual case seen in \"the Samaritan\", not a book.", "When alternating \"icy\" and \"steaming\" baths fails amid a \"draggled mess\", Andrew improvises practically—rubbing with a \"rough towel\" and \"crushing and releasing\" the chest—proving willpower and adaptability surpass theory."], "paragraphsHtml": ["Textbook medicine teaches clinical procedures under controlled, ideal conditions, whereas a practising physician confronts chaos, unpredictable emergencies, and intense human emotion.", "In <em>'Birth'</em>, Andrew Manson encounters a crisis no manual prepares one for: in a dimly lit bedroom, he faces a pulseless mother and a lifeless infant simultaneously. Unable to deliberate theoretically, he relies on instinct to save Susan first. Later, diagnosing <em>asphyxia pallida</em>, his mind races back not to a textbook chapter, but to an actual case observed at \"the Samaritan.\" Even that remembered technique—alternating \"icy\" and \"steaming\" baths—seems futile for thirty exhausting minutes amid a \"draggled mess\" and the midwife’s despair. Ultimately, practical improvisation—rubbing the infant with a \"rough towel\" and \"crushing and releasing\" the little chest—combined with sheer willpower succeeds.", "Thus, real-world medicine demands intuition, adaptability, and relentless perseverance far beyond theoretical knowledge alone."], "paragraphsPlain": ["Textbook medicine teaches clinical procedures under controlled, ideal conditions, whereas a practising physician confronts chaos, unpredictable emergencies, and intense human emotion.", "In 'Birth', Andrew Manson encounters a crisis no manual prepares one for: in a dimly lit bedroom, he faces a pulseless mother and a lifeless infant simultaneously. Unable to deliberate theoretically, he relies on instinct to save Susan first. Later, diagnosing asphyxia pallida, his mind races back not to a textbook chapter, but to an actual case observed at \"the Samaritan.\" Even that remembered technique—alternating \"icy\" and \"steaming\" baths—seems futile for thirty exhausting minutes amid a \"draggled mess\" and the midwife’s despair. Ultimately, practical improvisation—rubbing the infant with a \"rough towel\" and \"crushing and releasing\" the little chest—combined with sheer willpower succeeds.", "Thus, real-world medicine demands intuition, adaptability, and relentless perseverance far beyond theoretical knowledge alone."], "wordCount": 141}, {"id": "birth-13", "num": "13", "titleHtml": "Hopes &amp; Expectations of Family Members", "titlePlain": "Hopes & Expectations of Family Members", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "How does A.J. Cronin portray the intense hopes and expectations of Joe Morgan, Susan, and her mother regarding the birth of the child?", "promptPlain": "How does A.J. Cronin portray the intense hopes and expectations of Joe Morgan, Susan, and her mother regarding the birth of the child?", "note": "", "valuePointsHtml": ["Married \"nearly twenty years\", expecting their first child.", "Joe paces anxiously outside throughout the night, expressing faith (\"I know ye'll do well for us\").", "Susan’s mother relays Susan’s wish not to receive chloroform if it would harm the baby, telling Andrew she is \"awful set upon this child, Doctor, bach.\"", "Her mother offers tea so Andrew stays, watches intently, and silently prays."], "valuePointsPlain": ["Married \"nearly twenty years\", expecting their first child.", "Joe paces anxiously outside throughout the night, expressing faith (\"I know ye'll do well for us\").", "Susan’s mother relays Susan’s wish not to receive chloroform if it would harm the baby, telling Andrew she is \"awful set upon this child, Doctor, bach.\"", "Her mother offers tea so Andrew stays, watches intently, and silently prays."], "paragraphsHtml": ["Married \"nearly twenty years,\" the Morgans pin immense hopes on their first child. Joe paces outside, trusting Andrew will \"do well for us.\" Susan’s mother relays her wish to avoid chloroform if it harms the baby—\"awful set upon this child\"—offers tea to retain Andrew, and prays silently."], "paragraphsPlain": ["Married \"nearly twenty years,\" the Morgans pin immense hopes on their first child. Joe paces outside, trusting Andrew will \"do well for us.\" Susan’s mother relays her wish to avoid chloroform if it harms the baby—\"awful set upon this child\"—offers tea to retain Andrew, and prays silently."], "wordCount": 49}, {"id": "birth-14", "num": "14", "titleHtml": "Role of the Midwife", "titlePlain": "Role of the Midwife", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Examine the role of the elderly midwife in <em>'Birth'</em> and show how her attitude contrasts with Andrew Manson's approach.", "promptPlain": "Examine the role of the elderly midwife in 'Birth' and show how her attitude contrasts with Andrew Manson's approach.", "note": "", "valuePointsHtml": ["\"stout, elderly midwife\" assists during the delivery and summons Andrew at half-past three.", "Assumes the lifeless infant is dead and places him \"beneath the bed\" amongst \"sodden newspapers\".", "Falters at Andrew’s urgent orders and whimpers \"It's stillborn,\" contrasting conventional defeatism with Andrew’s courageous persistence."], "valuePointsPlain": ["\"stout, elderly midwife\" assists during the delivery and summons Andrew at half-past three.", "Assumes the lifeless infant is dead and places him \"beneath the bed\" amongst \"sodden newspapers\".", "Falters at Andrew’s urgent orders and whimpers \"It's stillborn,\" contrasting conventional defeatism with Andrew’s courageous persistence."], "paragraphsHtml": ["The \"stout, elderly midwife\" initially assists during delivery, but quickly surrenders to defeatism when the infant appears lifeless, placing him \"beneath the bed\" amongst \"sodden newspapers.\" Faltering at Andrew’s urgent commands and whimpering, \"It's stillborn,\" her passive resignation serves as a sharp foil to Andrew’s courageous, relentless medical persistence."], "paragraphsPlain": ["The \"stout, elderly midwife\" initially assists during delivery, but quickly surrenders to defeatism when the infant appears lifeless, placing him \"beneath the bed\" amongst \"sodden newspapers.\" Faltering at Andrew’s urgent commands and whimpering, \"It's stillborn,\" her passive resignation serves as a sharp foil to Andrew’s courageous, relentless medical persistence."], "wordCount": 49}]}, {"id": "adventure", "code": "A", "short": "The Adventure", "book": "Hornbill", "author": "Jayant Narlikar", "color": "#374C8A", "colorDark": "#8FA6EC", "desc": "Parallel realities, Panipat, catastrophe & quantum theory.", "fullTitle": "II. The Adventure (Hornbill)", "note": "", "questions": [{"id": "adventure-1", "num": "1", "titleHtml": "Significance of Title", "titlePlain": "Significance of Title", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Why has Jayant Narlikar titled his science-fiction narrative <em>'The Adventure'</em>? Explain its appropriateness.", "promptPlain": "Why has Jayant Narlikar titled his science-fiction narrative 'The Adventure'? Explain its appropriateness.", "note": "", "valuePointsHtml": ["Not a physical expedition, but an extraordinary intellectual and metaphysical journey across realities.", "Professor Gaitonde crosses into an alternate present (\"neither travelled to the past nor the future\"), witnessing an unconquered India.", "Represents a daring exploration bridging history and theoretical science."], "valuePointsPlain": ["Not a physical expedition, but an extraordinary intellectual and metaphysical journey across realities.", "Professor Gaitonde crosses into an alternate present (\"neither travelled to the past nor the future\"), witnessing an unconquered India.", "Represents a daring exploration bridging history and theoretical science."], "paragraphsHtml": ["Unlike a conventional physical expedition, <em>'The Adventure'</em> signifies Professor Gaitonde’s extraordinary intellectual journey into a parallel reality. Having \"neither travelled to the past nor the future,\" he experiences an uncolonised India—making his \"catastrophic experience\" a thrilling venture uniting historical curiosity with modern scientific speculation."], "paragraphsPlain": ["Unlike a conventional physical expedition, 'The Adventure' signifies Professor Gaitonde’s extraordinary intellectual journey into a parallel reality. Having \"neither travelled to the past nor the future,\" he experiences an uncolonised India—making his \"catastrophic experience\" a thrilling venture uniting historical curiosity with modern scientific speculation."], "wordCount": 45}, {"id": "adventure-2", "num": "2", "titleHtml": "Major Themes &amp; Central Message", "titlePlain": "Major Themes & Central Message", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Discuss the major themes and central message explored by Jayant Narlikar in <em>'The Adventure'</em>.", "promptPlain": "Discuss the major themes and central message explored by Jayant Narlikar in 'The Adventure'.", "note": "", "valuePointsHtml": ["<em>Interplay of History and Science:</em> Connecting a historical turning point (Panipat) with Catastrophe Theory and Quantum Theory.", "<em>Contingency of History:</em> A minute incident (a shot missing Vishwasrao by \"the difference of a til\") reshapes a nation’s destiny.", "<em>Multifaceted Nature of Reality:</em> \"The lack of determinism in quantum theory\" suggests \"alternative worlds could exist just the same.\"", "<em>National Self-Respect:</em> Appreciation of a self-reliant India that \"learnt to stand on its feet\".", "<em>Central Message:</em> \"Facts can be stranger than fantasies\"; reality holds multiple possibilities beyond ordinary sensory perception."], "valuePointsPlain": ["Interplay of History and Science: Connecting a historical turning point (Panipat) with Catastrophe Theory and Quantum Theory.", "Contingency of History: A minute incident (a shot missing Vishwasrao by \"the difference of a til\") reshapes a nation’s destiny.", "Multifaceted Nature of Reality: \"The lack of determinism in quantum theory\" suggests \"alternative worlds could exist just the same.\"", "National Self-Respect: Appreciation of a self-reliant India that \"learnt to stand on its feet\".", "Central Message: \"Facts can be stranger than fantasies\"; reality holds multiple possibilities beyond ordinary sensory perception."], "paragraphsHtml": ["Jayant Narlikar’s <em>'The Adventure'</em> masterfully blends history with theoretical physics to examine the nature of reality, historical contingency, and national self-respect.", "Its primary theme is that history is not rigidly predetermined; a minute variation at a critical juncture—a shot brushing past Vishwasrao’s ear by \"the difference of a til\"—can drastically alter a civilisation’s trajectory. Secondly, through \"the lack of determinism in quantum theory,\" the story challenges conventional perception, suggesting that \"alternative worlds could exist just the same,\" though an observer perceives only one reality at a time. Another vital theme is national pride: Gaitonde deeply admires an uncolonised, democratic India that \"learnt to stand on its feet and knew what self-respect was.\"", "Ultimately, the central message is that \"facts can be stranger than fantasies\"—reality holds infinite possibilities, urging human inquiry to stay open to science and history alike."], "paragraphsPlain": ["Jayant Narlikar’s 'The Adventure' masterfully blends history with theoretical physics to examine the nature of reality, historical contingency, and national self-respect.", "Its primary theme is that history is not rigidly predetermined; a minute variation at a critical juncture—a shot brushing past Vishwasrao’s ear by \"the difference of a til\"—can drastically alter a civilisation’s trajectory. Secondly, through \"the lack of determinism in quantum theory,\" the story challenges conventional perception, suggesting that \"alternative worlds could exist just the same,\" though an observer perceives only one reality at a time. Another vital theme is national pride: Gaitonde deeply admires an uncolonised, democratic India that \"learnt to stand on its feet and knew what self-respect was.\"", "Ultimately, the central message is that \"facts can be stranger than fantasies\"—reality holds infinite possibilities, urging human inquiry to stay open to science and history alike."], "wordCount": 141}, {"id": "adventure-3", "num": "3", "titleHtml": "Character Traits", "titlePlain": "Character Traits", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Highlight the contrasting yet complementary character traits of Professor Gangadharpant Gaitonde and Rajendra Deshpande in <em>'The Adventure'</em>.", "promptPlain": "Highlight the contrasting yet complementary character traits of Professor Gangadharpant Gaitonde and Rajendra Deshpande in 'The Adventure'.", "note": "", "valuePointsHtml": ["<em>Professor Gaitonde:</em> Methodical, inquisitive historian (verifies facts at the Town Hall library); staunchly traditional in defending the \"presidential chair\" at Azad Maidan.", "<em>Rajendra Deshpande:</em> Rational yet open-minded physicist; respects \"material evidence\" and uses scientific theories to explain the inexplicable."], "valuePointsPlain": ["Professor Gaitonde: Methodical, inquisitive historian (verifies facts at the Town Hall library); staunchly traditional in defending the \"presidential chair\" at Azad Maidan.", "Rajendra Deshpande: Rational yet open-minded physicist; respects \"material evidence\" and uses scientific theories to explain the inexplicable."], "paragraphsHtml": ["Professor Gaitonde is a methodical, inquisitive historian who calmly investigates anomalies in Bombay, yet remains fiercely traditional while defending the \"presidential chair.\" Complementing him, physicist Rajendra Deshpande is rational yet open-minded—initially sceptical, he values \"material evidence\" and boldly rationalises Gaitonde’s \"catastrophic experience\" through scientific theory."], "paragraphsPlain": ["Professor Gaitonde is a methodical, inquisitive historian who calmly investigates anomalies in Bombay, yet remains fiercely traditional while defending the \"presidential chair.\" Complementing him, physicist Rajendra Deshpande is rational yet open-minded—initially sceptical, he values \"material evidence\" and boldly rationalises Gaitonde’s \"catastrophic experience\" through scientific theory."], "wordCount": 46}, {"id": "adventure-3b", "num": "3B", "titleHtml": "Character Sketch of Professor Gaitonde", "titlePlain": "Character Sketch of Professor Gaitonde", "isBackup": true, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Draw a detailed character sketch of Professor Gangadharpant Gaitonde based on his experiences in <em>'The Adventure'</em>.", "promptPlain": "Draw a detailed character sketch of Professor Gangadharpant Gaitonde based on his experiences in 'The Adventure'.", "note": "", "valuePointsHtml": ["<em>Methodical &amp; Inquisitive Historian:</em> Responds calmly to anomalies (\"East India House\", Forbes Building), drafts a \"plan of action\", and checks historical records at the Town Hall library.", "<em>Patriotic &amp; Reflective:</em> Quietly admires an uncolonised India that \"learnt to stand on its feet and knew what self-respect was.\"", "<em>Principled &amp; Forceful Traditionalist:</em> Objects vehemently to the unoccupied \"presidential chair\" at Azad Maidan, defending convention despite crowd hostility.", "<em>Rational yet Humble:</em> Seeks scientific validation from Rajendra using the torn <em>Bakhar</em> page; accepts the Azad Maidan episode as his \"thousandth address\" and steps back from presiding at future meetings."], "valuePointsPlain": ["Methodical & Inquisitive Historian: Responds calmly to anomalies (\"East India House\", Forbes Building), drafts a \"plan of action\", and checks historical records at the Town Hall library.", "Patriotic & Reflective: Quietly admires an uncolonised India that \"learnt to stand on its feet and knew what self-respect was.\"", "Principled & Forceful Traditionalist: Objects vehemently to the unoccupied \"presidential chair\" at Azad Maidan, defending convention despite crowd hostility.", "Rational yet Humble: Seeks scientific validation from Rajendra using the torn Bakhar page; accepts the Azad Maidan episode as his \"thousandth address\" and steps back from presiding at future meetings."], "paragraphsHtml": ["Professor Gangadharpant Gaitonde, an eminent historian, emerges as a methodical scholar, patriotic thinker, and principled traditionalist whose intellectual curiosity drives the narrative of <em>'The Adventure'</em>.", "Instead of panicking upon encountering an unfamiliar Bombay with \"East India House\" and no trace of his son at Forbes Building, Gaitonde drafts a calm \"plan of action\" and verifies historical records at the Town Hall library. His keen patriotism surfaces in his quiet admiration for an uncolonised India that \"learnt to stand on its feet and knew what self-respect was.\" Yet he remains staunchly conventional—horrified by the unoccupied \"presidential chair\" at Azad Maidan, he bravely climbs the dais to defend tradition against a hostile crowd.", "Finally, seeking Rajendra Deshpande’s scientific explanation using the torn <em>Bakhar</em> page reveals Gaitonde’s rationality and humility, as he treats the ordeal as his \"thousandth address\" and retires from presiding."], "paragraphsPlain": ["Professor Gangadharpant Gaitonde, an eminent historian, emerges as a methodical scholar, patriotic thinker, and principled traditionalist whose intellectual curiosity drives the narrative of 'The Adventure'.", "Instead of panicking upon encountering an unfamiliar Bombay with \"East India House\" and no trace of his son at Forbes Building, Gaitonde drafts a calm \"plan of action\" and verifies historical records at the Town Hall library. His keen patriotism surfaces in his quiet admiration for an uncolonised India that \"learnt to stand on its feet and knew what self-respect was.\" Yet he remains staunchly conventional—horrified by the unoccupied \"presidential chair\" at Azad Maidan, he bravely climbs the dais to defend tradition against a hostile crowd.", "Finally, seeking Rajendra Deshpande’s scientific explanation using the torn Bakhar page reveals Gaitonde’s rationality and humility, as he treats the ordeal as his \"thousandth address\" and retires from presiding."], "wordCount": 141}, {"id": "adventure-4", "num": "4", "titleHtml": "Actual History v/s Alternate History", "titlePlain": "Actual History v/s Alternate History", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Contrast the actual course of Indian history known to Professor Gaitonde with the alternate history he discovers in the Town Hall library.", "promptPlain": "Contrast the actual course of Indian history known to Professor Gaitonde with the alternate history he discovers in the Town Hall library.", "note": "", "valuePointsHtml": ["<em>Shared Past:</em> History up to Aurangzeb’s death (first four volumes) remains identical; divergence occurs at the Third Battle of Panipat (1761).", "<em>Actual History:</em> Vishwasrao is \"hit by the bullet\"; Bhausaheb disappears; Marathas lose; East India Company rules India until being \"wound up shortly after the events of 1857\".", "<em>Alternate History:</em> Shot misses Vishwasrao (\"a great morale booster\"); Marathas led by Sadashivrao Bhau and Vishwasrao rout Abdali; Vishwasrao and Madhavrao expand Maratha power; Mughal ruler retained as a \"figurehead\".", "<em>Modern Alternate India:</em> East India Company confined to commercial pockets (Bombay leased until \"2001\" under a \"treaty of 1908\"); India establishes \"centres for science and technology\" and evolves democratically without colonial slavery."], "valuePointsPlain": ["Shared Past: History up to Aurangzeb’s death (first four volumes) remains identical; divergence occurs at the Third Battle of Panipat (1761).", "Actual History: Vishwasrao is \"hit by the bullet\"; Bhausaheb disappears; Marathas lose; East India Company rules India until being \"wound up shortly after the events of 1857\".", "Alternate History: Shot misses Vishwasrao (\"a great morale booster\"); Marathas led by Sadashivrao Bhau and Vishwasrao rout Abdali; Vishwasrao and Madhavrao expand Maratha power; Mughal ruler retained as a \"figurehead\".", "Modern Alternate India: East India Company confined to commercial pockets (Bombay leased until \"2001\" under a \"treaty of 1908\"); India establishes \"centres for science and technology\" and evolves democratically without colonial slavery."], "paragraphsHtml": ["In <em>'The Adventure'</em>, history up to Aurangzeb’s death remains identical across both realities; divergence occurs in 1761 during the Third Battle of Panipat.", "In actual history, Vishwasrao is \"hit by the bullet\" and Bhausaheb vanishes, demoralising the Marathas into defeat. Consequently, the East India Company conquers India and is \"wound up shortly after the events of 1857.\" Conversely, in the alternate history, a shot narrowly misses Vishwasrao, acting as \"a great morale booster.\" Led by Sadashivrao Bhau and Vishwasrao, the Marathas rout Abdali. Later, Vishwasrao and Madhavrao expand Maratha supremacy nationwide, keeping the Mughal ruler merely as a \"figurehead.\" The British are restricted to commercial pockets—retaining Bombay solely on a lease expiring in \"2001\" under a \"treaty of 1908.\"", "Never enslaved, this alternate India establishes independent \"centres for science and technology\" and transitions peacefully into a self-respecting democracy."], "paragraphsPlain": ["In 'The Adventure', history up to Aurangzeb’s death remains identical across both realities; divergence occurs in 1761 during the Third Battle of Panipat.", "In actual history, Vishwasrao is \"hit by the bullet\" and Bhausaheb vanishes, demoralising the Marathas into defeat. Consequently, the East India Company conquers India and is \"wound up shortly after the events of 1857.\" Conversely, in the alternate history, a shot narrowly misses Vishwasrao, acting as \"a great morale booster.\" Led by Sadashivrao Bhau and Vishwasrao, the Marathas rout Abdali. Later, Vishwasrao and Madhavrao expand Maratha supremacy nationwide, keeping the Mughal ruler merely as a \"figurehead.\" The British are restricted to commercial pockets—retaining Bombay solely on a lease expiring in \"2001\" under a \"treaty of 1908.\"", "Never enslaved, this alternate India establishes independent \"centres for science and technology\" and transitions peacefully into a self-respecting democracy."], "wordCount": 139}, {"id": "adventure-5", "num": "5", "titleHtml": "Significance of 3rd Battle of Panipat", "titlePlain": "Significance of 3rd Battle of Panipat", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Why is the Third Battle of Panipat considered the pivotal turning point in <em>'The Adventure'</em>?", "promptPlain": "Why is the Third Battle of Panipat considered the pivotal turning point in 'The Adventure'?", "note": "", "valuePointsHtml": ["Serves as the \"bifurcation\" point separating the two worlds.", "With comparable armies and armour, victory depended solely on leadership and troop \"morale\".", "Vishwasrao’s death vs. survival determined whether India faced British colonisation or independent prosperity."], "valuePointsPlain": ["Serves as the \"bifurcation\" point separating the two worlds.", "With comparable armies and armour, victory depended solely on leadership and troop \"morale\".", "Vishwasrao’s death vs. survival determined whether India faced British colonisation or independent prosperity."], "paragraphsHtml": ["The Third Battle of Panipat marks the crucial \"bifurcation\" point where two realities diverge. Since both armies had comparable strength, victory hinged on leadership and \"morale.\" Whether Vishwasrao was shot or narrowly escaped decided if the British would colonise India or remain confined to pockets of commercial influence."], "paragraphsPlain": ["The Third Battle of Panipat marks the crucial \"bifurcation\" point where two realities diverge. Since both armies had comparable strength, victory hinged on leadership and \"morale.\" Whether Vishwasrao was shot or narrowly escaped decided if the British would colonise India or remain confined to pockets of commercial influence."], "wordCount": 48}, {"id": "adventure-6", "num": "6", "titleHtml": "Catastrophe Theory &amp; Quantum Theory", "titlePlain": "Catastrophe Theory & Quantum Theory", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "How does Rajendra Deshpande employ Catastrophe Theory and Quantum Theory to rationalise Professor Gaitonde’s baffling experience?", "promptPlain": "How does Rajendra Deshpande employ Catastrophe Theory and Quantum Theory to rationalise Professor Gaitonde’s baffling experience?", "note": "", "valuePointsHtml": ["<em>Catastrophe Theory:</em> Explains how a minute variation at a critical juncture yields radically different outcomes. At Panipat, evenly matched armies relied on troop \"morale\"; Vishwasrao’s death vs. survival reversed the battle’s outcome.", "<em>Quantum Theory (\"lack of determinism\"):</em> Subatomic particles lack fixed paths; multiple \"alternative worlds\" coexist simultaneously, though an observer perceives one at a time.", "<em>Macroscopic Transition:</em> Gaitonde experienced a transition across coexisting presents—never travelling in time—triggered when \"the neurons in his brain\" pondered Panipat and catastrophe theory during the truck collision."], "valuePointsPlain": ["Catastrophe Theory: Explains how a minute variation at a critical juncture yields radically different outcomes. At Panipat, evenly matched armies relied on troop \"morale\"; Vishwasrao’s death vs. survival reversed the battle’s outcome.", "Quantum Theory (\"lack of determinism\"): Subatomic particles lack fixed paths; multiple \"alternative worlds\" coexist simultaneously, though an observer perceives one at a time.", "Macroscopic Transition: Gaitonde experienced a transition across coexisting presents—never travelling in time—triggered when \"the neurons in his brain\" pondered Panipat and catastrophe theory during the truck collision."], "paragraphsHtml": ["Rajendra Deshpande rationalises Professor Gaitonde’s baffling \"catastrophic experience\" by applying two foundational scientific concepts: Catastrophe Theory and Quantum Theory.", "First, Catastrophe Theory shows how a tiny variation at a critical moment yields radically divergent outcomes. At Panipat, with \"no great disparity\" between opposing armies, victory hinged entirely on leadership and \"morale\": Vishwasrao’s death shattered Maratha resolve, whereas his narrow escape sparked triumph. Second, Rajendra invokes \"the lack of determinism in quantum theory.\" Unlike predictable bullets, subatomic electrons exist across probabilistic states simultaneously; once observed, one state manifests while \"alternative worlds could exist just the same.\" Analogously, Gaitonde underwent a macroscopic transition into a parallel present—triggered when \"the neurons in his brain\" contemplated Panipat and catastrophe theory during the truck collision.", "Thus, reality encompasses multiple viable alternatives, though \"the observer can experience only one at a time.\""], "paragraphsPlain": ["Rajendra Deshpande rationalises Professor Gaitonde’s baffling \"catastrophic experience\" by applying two foundational scientific concepts: Catastrophe Theory and Quantum Theory.", "First, Catastrophe Theory shows how a tiny variation at a critical moment yields radically divergent outcomes. At Panipat, with \"no great disparity\" between opposing armies, victory hinged entirely on leadership and \"morale\": Vishwasrao’s death shattered Maratha resolve, whereas his narrow escape sparked triumph. Second, Rajendra invokes \"the lack of determinism in quantum theory.\" Unlike predictable bullets, subatomic electrons exist across probabilistic states simultaneously; once observed, one state manifests while \"alternative worlds could exist just the same.\" Analogously, Gaitonde underwent a macroscopic transition into a parallel present—triggered when \"the neurons in his brain\" contemplated Panipat and catastrophe theory during the truck collision.", "Thus, reality encompasses multiple viable alternatives, though \"the observer can experience only one at a time.\""], "wordCount": 137}, {"id": "adventure-7", "num": "7", "titleHtml": "Concept of Parallel Worlds &amp; Bifurcation", "titlePlain": "Concept of Parallel Worlds & Bifurcation", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Explain what Rajendra Deshpande means by 'bifurcation' and the existence of parallel worlds in <em>'The Adventure'</em>.", "promptPlain": "Explain what Rajendra Deshpande means by 'bifurcation' and the existence of parallel worlds in 'The Adventure'.", "note": "", "valuePointsHtml": ["\"Bifurcation\" refers to the separation of reality into two divergent historical courses at a decisive juncture (e.g., Panipat).", "Multiple \"alternative worlds\" coexist simultaneously in the present (\"neither travelled to the past nor the future\").", "Many worlds branch out at different points in time, though an observer experiences only one at a time."], "valuePointsPlain": ["\"Bifurcation\" refers to the separation of reality into two divergent historical courses at a decisive juncture (e.g., Panipat).", "Multiple \"alternative worlds\" coexist simultaneously in the present (\"neither travelled to the past nor the future\").", "Many worlds branch out at different points in time, though an observer experiences only one at a time."], "paragraphsHtml": ["‘Bifurcation’ denotes the splitting of reality into divergent trajectories at a decisive moment, such as the Battle of Panipat. Rather than time travel, parallel or \"alternative worlds\" coexist simultaneously in the present, branching out from various historical junctures, though an observer can perceive only one world at a time."], "paragraphsPlain": ["‘Bifurcation’ denotes the splitting of reality into divergent trajectories at a decisive moment, such as the Battle of Panipat. Rather than time travel, parallel or \"alternative worlds\" coexist simultaneously in the present, branching out from various historical junctures, though an observer can perceive only one world at a time."], "wordCount": 49}, {"id": "adventure-8", "num": "8", "titleHtml": "Conflicts: Reality vs. Imagination &amp; History vs. Possibility", "titlePlain": "Conflicts: Reality vs. Imagination & History vs. Possibility", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "How does <em>'The Adventure'</em> depict the conflict between reality versus imagination and established history versus possibility?", "promptPlain": "How does 'The Adventure' depict the conflict between reality versus imagination and established history versus possibility?", "note": "", "valuePointsHtml": ["<em>Reality vs. Imagination:</em> Rajendra initially thinks Gaitonde’s \"mind [was] playing tricks\" and \"imagination running amok\" until the torn page proves \"facts can be stranger than fantasies.\"", "<em>History vs. Possibility:</em> Gaitonde continually contrasts known colonial history against the inspiring possibility of an undefeated, self-reliant India."], "valuePointsPlain": ["Reality vs. Imagination: Rajendra initially thinks Gaitonde’s \"mind [was] playing tricks\" and \"imagination running amok\" until the torn page proves \"facts can be stranger than fantasies.\"", "History vs. Possibility: Gaitonde continually contrasts known colonial history against the inspiring possibility of an undefeated, self-reliant India."], "paragraphsHtml": ["Initially, Rajendra dismisses Gaitonde’s narrative as his \"mind playing tricks\" and \"imagination running amok,\" pitting subjective fantasy against objective reality until physical evidence proves \"facts can be stranger than fantasies.\" Simultaneously, Gaitonde wrestles between established colonial history and the inspiring possibility of an undefeated, self-respecting India."], "paragraphsPlain": ["Initially, Rajendra dismisses Gaitonde’s narrative as his \"mind playing tricks\" and \"imagination running amok,\" pitting subjective fantasy against objective reality until physical evidence proves \"facts can be stranger than fantasies.\" Simultaneously, Gaitonde wrestles between established colonial history and the inspiring possibility of an undefeated, self-respecting India."], "wordCount": 46}, {"id": "adventure-9", "num": "9", "titleHtml": "Significance of Torn Page of <em>Bakhar</em>", "titlePlain": "Significance of Torn Page of Bakhar", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "What is the significance of the torn page from <em>Bhausahebanchi Bakhar</em> at the climax of the story?", "promptPlain": "What is the significance of the torn page from Bhausahebanchi Bakhar at the climax of the story?", "note": "", "valuePointsHtml": ["Accidentally pocketed from the Town Hall library and salvaged from the Azad Maidan \"melee\".", "Mentions how a shot narrowly missed Vishwasrao, contradicting Gaitonde’s own copy (\"hit by the bullet\").", "Serves as vital \"material evidence\" convincing Rajendra that the experience was real, not fantasy."], "valuePointsPlain": ["Accidentally pocketed from the Town Hall library and salvaged from the Azad Maidan \"melee\".", "Mentions how a shot narrowly missed Vishwasrao, contradicting Gaitonde’s own copy (\"hit by the bullet\").", "Serves as vital \"material evidence\" convincing Rajendra that the experience was real, not fantasy."], "paragraphsHtml": ["The torn page from <em>Bhausahebanchi Bakhar</em>—describing how a shot narrowly missed Vishwasrao—serves as crucial \"material evidence.\" Accidentally pocketed at the Town Hall library and salvaged from the Azad Maidan \"melee,\" it transforms Rajendra’s smug scepticism into a \"grave expression,\" proving Gaitonde’s alternate-world transition was real rather than fantasy."], "paragraphsPlain": ["The torn page from Bhausahebanchi Bakhar—describing how a shot narrowly missed Vishwasrao—serves as crucial \"material evidence.\" Accidentally pocketed at the Town Hall library and salvaged from the Azad Maidan \"melee,\" it transforms Rajendra’s smug scepticism into a \"grave expression,\" proving Gaitonde’s alternate-world transition was real rather than fantasy."], "wordCount": 50}, {"id": "adventure-10", "num": "10", "titleHtml": "Important Incidents &amp; Their Implications", "titlePlain": "Important Incidents & Their Implications", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Mention the key incidents in Bombay during Gaitonde’s two-day absence and explain their ultimate implication for him.", "promptPlain": "Mention the key incidents in Bombay during Gaitonde’s two-day absence and explain their ultimate implication for him.", "note": "", "valuePointsHtml": ["Seeing East India House, finding Vinay Gaitonde absent at Forbes Building, and reading his altered fifth volume at Town Hall.", "Defending the unoccupied \"presidential chair\" at Azad Maidan triggers the \"melee\" that returns him to his own world.", "<em>Implication:</em> Considers that his \"thousandth address\" and declines to preside at future meetings (including the Panipat seminar)."], "valuePointsPlain": ["Seeing East India House, finding Vinay Gaitonde absent at Forbes Building, and reading his altered fifth volume at Town Hall.", "Defending the unoccupied \"presidential chair\" at Azad Maidan triggers the \"melee\" that returns him to his own world.", "Implication: Considers that his \"thousandth address\" and declines to preside at future meetings (including the Panipat seminar)."], "paragraphsHtml": ["In Bombay, seeing East India House, finding Vinay absent at Forbes Building, and reading his altered fifth volume reveal an unconquered India. Defending the \"presidential chair\" at Azad Maidan causes a \"melee\" that returns him home, prompting Gaitonde to consider this his \"thousandth address\" and retire from presiding at meetings."], "paragraphsPlain": ["In Bombay, seeing East India House, finding Vinay absent at Forbes Building, and reading his altered fifth volume reveal an unconquered India. Defending the \"presidential chair\" at Azad Maidan causes a \"melee\" that returns him home, prompting Gaitonde to consider this his \"thousandth address\" and retire from presiding at meetings."], "wordCount": 50}, {"id": "adventure-10b", "num": "10B", "titleHtml": "The Bombay &amp; Azad Maidan Sequence", "titlePlain": "The Bombay & Azad Maidan Sequence", "isBackup": true, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Trace the sequence of events in Bombay and at Azad Maidan during Professor Gaitonde’s two-day transition, and explain their ultimate implication.", "promptPlain": "Trace the sequence of events in Bombay and at Azad Maidan during Professor Gaitonde’s two-day transition, and explain their ultimate implication.", "note": "", "valuePointsHtml": ["<em>Unfamiliar Bombay:</em> Spots \"East India House\" and finds no record of his son Vinay Gaitonde at Forbes Building.", "<em>Town Hall Library:</em> Examines his own five-volume history; discovers the altered Panipat victory and accidentally pockets a torn page from <em>Bhausahebanchi Bakhar</em> (\"material evidence\").", "<em>Azad Maidan Climax:</em> Stumbles upon a public lecture with an unoccupied \"presidential chair\"; tries to preside, sparking a chaotic \"melee\" that coincides with his return.", "<em>Ultimate Implication:</em> Back in his own world after two missing days, he consults Rajendra, views the ordeal as his \"thousandth address,\" and refuses to preside over future meetings (including the Panipat seminar)."], "valuePointsPlain": ["Unfamiliar Bombay: Spots \"East India House\" and finds no record of his son Vinay Gaitonde at Forbes Building.", "Town Hall Library: Examines his own five-volume history; discovers the altered Panipat victory and accidentally pockets a torn page from Bhausahebanchi Bakhar (\"material evidence\").", "Azad Maidan Climax: Stumbles upon a public lecture with an unoccupied \"presidential chair\"; tries to preside, sparking a chaotic \"melee\" that coincides with his return.", "Ultimate Implication: Back in his own world after two missing days, he consults Rajendra, views the ordeal as his \"thousandth address,\" and refuses to preside over future meetings (including the Panipat seminar)."], "paragraphsHtml": ["Professor Gaitonde’s two-day transition unfolds across a gripping sequence of anomalies in Bombay, culminating in a dramatic clash at Azad Maidan.", "Upon arriving in the unfamiliar metropolis, he spots \"East India House\" and discovers no trace of his son Vinay at Forbes Building. Seeking clarity, he visits the Town Hall library, where his own fifth volume reveals an alternate Maratha victory at Panipat; absent-mindedly, he pockets a torn page from <em>Bhausahebanchi Bakhar</em>, later proving crucial \"material evidence.\" That evening, strolling into Azad Maidan, Gaitonde notices a lecture proceeding with an unoccupied \"presidential chair.\" Compelled to defend convention, he mounts the stage and provokes a hostile \"melee,\" abruptly returning him to his own world.", "Ultimately, this unsettling climax leaves a lasting mark: treating the chaotic experience as his \"thousandth address,\" Gaitonde declines to chair the Panipat seminar and vows never to preside again."], "paragraphsPlain": ["Professor Gaitonde’s two-day transition unfolds across a gripping sequence of anomalies in Bombay, culminating in a dramatic clash at Azad Maidan.", "Upon arriving in the unfamiliar metropolis, he spots \"East India House\" and discovers no trace of his son Vinay at Forbes Building. Seeking clarity, he visits the Town Hall library, where his own fifth volume reveals an alternate Maratha victory at Panipat; absent-mindedly, he pockets a torn page from Bhausahebanchi Bakhar, later proving crucial \"material evidence.\" That evening, strolling into Azad Maidan, Gaitonde notices a lecture proceeding with an unoccupied \"presidential chair.\" Compelled to defend convention, he mounts the stage and provokes a hostile \"melee,\" abruptly returning him to his own world.", "Ultimately, this unsettling climax leaves a lasting mark: treating the chaotic experience as his \"thousandth address,\" Gaitonde declines to chair the Panipat seminar and vows never to preside again."], "wordCount": 142}]}, {"id": "rain", "code": "R", "short": "The Voice of the Rain", "book": "Hornbill", "author": "Walt Whitman", "color": "#2F6F63", "colorDark": "#72C2B2", "desc": "Nature's eternal cycle, poetry, and selfless renewal.", "fullTitle": "III. The Voice of the Rain (Hornbill)", "note": "", "questions": [{"id": "rain-1", "num": "1", "titleHtml": "Significance of the Title", "titlePlain": "Significance of the Title", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Justify the significance of the title <em>'The Voice of the Rain'</em> by Walt Whitman.", "promptPlain": "Justify the significance of the title 'The Voice of the Rain' by Walt Whitman.", "note": "", "valuePointsHtml": ["Personifies the \"soft-falling shower\" by giving it a speaking \"voice\" to narrate its eternal cycle.", "Structures the poem as an intimate dialogue \"translated\" by the poet.", "Elevates a natural phenomenon into nature’s lyrical expression as the \"Poem of Earth\"."], "valuePointsPlain": ["Personifies the \"soft-falling shower\" by giving it a speaking \"voice\" to narrate its eternal cycle.", "Structures the poem as an intimate dialogue \"translated\" by the poet.", "Elevates a natural phenomenon into nature’s lyrical expression as the \"Poem of Earth\"."], "paragraphsHtml": ["The title <em>'The Voice of the Rain'</em> is apt because Whitman personifies the \"soft-falling shower,\" granting it a conscious \"voice\" to narrate its eternal journey. Structured as an intimate dialogue \"translated\" by the poet, the title transforms an ordinary natural phenomenon into nature’s lyrical message as the \"Poem of Earth.\""], "paragraphsPlain": ["The title 'The Voice of the Rain' is apt because Whitman personifies the \"soft-falling shower,\" granting it a conscious \"voice\" to narrate its eternal journey. Structured as an intimate dialogue \"translated\" by the poet, the title transforms an ordinary natural phenomenon into nature’s lyrical message as the \"Poem of Earth.\""], "wordCount": 50}, {"id": "rain-2", "num": "2", "titleHtml": "Central Idea, Themes &amp; Message", "titlePlain": "Central Idea, Themes & Message", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Elucidate the central idea, major themes, and underlying message of Walt Whitman’s poem <em>'The Voice of the Rain'</em>.", "promptPlain": "Elucidate the central idea, major themes, and underlying message of Walt Whitman’s poem 'The Voice of the Rain'.", "note": "", "valuePointsHtml": ["<em>Central Idea:</em> Celebrates rain’s perpetual, cyclical journey—rising from earth, forming clouds, and descending to nourish its own source.", "<em>Major Themes:</em> Ecological interdependence, regeneration (\"latent, unborn\" seeds), continuity amidst physical change (\"altogether changed, and yet the same\"), and unity between nature and creative art (\"Poem of Earth\" / \"song\").", "<em>Message:</em> True \"fulfilment\" comes from selfless service; like rain and music, noble deeds bless the world unconditionally and return \"duly with love\" regardless of recognition (\"reck'd or unreck'd\")."], "valuePointsPlain": ["Central Idea: Celebrates rain’s perpetual, cyclical journey—rising from earth, forming clouds, and descending to nourish its own source.", "Major Themes: Ecological interdependence, regeneration (\"latent, unborn\" seeds), continuity amidst physical change (\"altogether changed, and yet the same\"), and unity between nature and creative art (\"Poem of Earth\" / \"song\").", "Message: True \"fulfilment\" comes from selfless service; like rain and music, noble deeds bless the world unconditionally and return \"duly with love\" regardless of recognition (\"reck'd or unreck'd\")."], "paragraphsHtml": ["In <em>'The Voice of the Rain'</em>, Walt Whitman celebrates the cyclical harmony of nature and the selfless essence of creative art.", "The central idea revolves around rain’s perpetual journey: rising unseen from land and sea, forming clouds, and descending to nourish its very source. Major themes include ecological interdependence, regeneration, and continuity amidst transformation—illustrated as rain declares it is \"altogether changed, and yet the same\" while awakening \"latent, unborn\" seeds. Furthermore, by equating rain with the \"Poem of Earth\" and a wandering \"song,\" Whitman intertwines natural cycles with artistic creation.", "The poem’s profound message is that true \"fulfilment\" lies in selfless service: like rain that purifies and beautifies the earth, genuine art and noble deeds bless the world unconditionally and, \"reck'd or unreck'd, duly with love,\" return to enrich their \"birth-place.\""], "paragraphsPlain": ["In 'The Voice of the Rain', Walt Whitman celebrates the cyclical harmony of nature and the selfless essence of creative art.", "The central idea revolves around rain’s perpetual journey: rising unseen from land and sea, forming clouds, and descending to nourish its very source. Major themes include ecological interdependence, regeneration, and continuity amidst transformation—illustrated as rain declares it is \"altogether changed, and yet the same\" while awakening \"latent, unborn\" seeds. Furthermore, by equating rain with the \"Poem of Earth\" and a wandering \"song,\" Whitman intertwines natural cycles with artistic creation.", "The poem’s profound message is that true \"fulfilment\" lies in selfless service: like rain that purifies and beautifies the earth, genuine art and noble deeds bless the world unconditionally and, \"reck'd or unreck'd, duly with love,\" return to enrich their \"birth-place.\""], "wordCount": 132}, {"id": "rain-3", "num": "3", "titleHtml": "Journey of Rain &amp; Water Cycle", "titlePlain": "Journey of Rain & Water Cycle", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "How does Walt Whitman poetically describe the scientific water cycle through the journey of the rain?", "promptPlain": "How does Walt Whitman poetically describe the scientific water cycle through the journey of the rain?", "note": "", "valuePointsHtml": ["<em>Evaporation:</em> Rises \"eternal\" and \"impalpable\" (invisible vapour) from \"the land and the bottomless sea\".", "<em>Condensation:</em> Ascends \"upward to heaven\" where it is \"vaguely form'd\" into clouds.", "<em>Precipitation:</em> Descends to \"lave the droughts\" and awaken \"latent, unborn\" seeds."], "valuePointsPlain": ["Evaporation: Rises \"eternal\" and \"impalpable\" (invisible vapour) from \"the land and the bottomless sea\".", "Condensation: Ascends \"upward to heaven\" where it is \"vaguely form'd\" into clouds.", "Precipitation: Descends to \"lave the droughts\" and awaken \"latent, unborn\" seeds."], "paragraphsHtml": ["Whitman poetically traces the hydrological cycle: rain rises \"eternal\" and \"impalpable\" as invisible vapour from \"the land and the bottomless sea\" (evaporation). Ascending \"upward to heaven,\" it is \"vaguely form'd\" into clouds (condensation) before descending to \"lave the droughts\" and awaken \"latent, unborn\" seeds (precipitation)."], "paragraphsPlain": ["Whitman poetically traces the hydrological cycle: rain rises \"eternal\" and \"impalpable\" as invisible vapour from \"the land and the bottomless sea\" (evaporation). Ascending \"upward to heaven,\" it is \"vaguely form'd\" into clouds (condensation) before descending to \"lave the droughts\" and awaken \"latent, unborn\" seeds (precipitation)."], "wordCount": 45}, {"id": "rain-4", "num": "4", "titleHtml": "Figures of Speech", "titlePlain": "Figures of Speech", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Identify and explain any four prominent figures of speech used by Walt Whitman in <em>'The Voice of the Rain'</em>.", "promptPlain": "Identify and explain any four prominent figures of speech used by Walt Whitman in 'The Voice of the Rain'.", "note": "", "valuePointsHtml": ["<em>Personification:</em> Grants the shower a conscious speaking \"voice\".", "<em>Metaphor:</em> Calls rain the \"Poem of Earth\" and equates it with a \"song\".", "<em>Hyperbole:</em> \"bottomless sea\" exaggerates oceanic depth.", "<em>Paradox:</em> \"altogether changed, and yet the same\" highlights cyclical constancy."], "valuePointsPlain": ["Personification: Grants the shower a conscious speaking \"voice\".", "Metaphor: Calls rain the \"Poem of Earth\" and equates it with a \"song\".", "Hyperbole: \"bottomless sea\" exaggerates oceanic depth.", "Paradox: \"altogether changed, and yet the same\" highlights cyclical constancy."], "paragraphsHtml": ["Whitman enriches the poem with personification, granting the shower a speaking \"voice\"; metaphor, calling rain the \"Poem of Earth\" and equating it with a \"song\"; hyperbole in \"bottomless sea\" to emphasise vast depth; and paradox in \"altogether changed, and yet the same\" to express cyclical constancy."], "paragraphsPlain": ["Whitman enriches the poem with personification, granting the shower a speaking \"voice\"; metaphor, calling rain the \"Poem of Earth\" and equating it with a \"song\"; hyperbole in \"bottomless sea\" to emphasise vast depth; and paradox in \"altogether changed, and yet the same\" to express cyclical constancy."], "wordCount": 46}, {"id": "rain-5", "num": "5", "titleHtml": "Significance of \"Poem of Earth\"", "titlePlain": "Significance of \"Poem of Earth\"", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Why does the rain introduce itself as the \"Poem of Earth\"? Discuss the significance of this metaphor.", "promptPlain": "Why does the rain introduce itself as the \"Poem of Earth\"? Discuss the significance of this metaphor.", "note": "", "valuePointsHtml": ["Just as a poem flows from a poet’s soul to inspire and soothe hearts, rain emerges from the earth’s surface.", "Captures rain’s rhythmic, musical fall and its power to awaken \"latent\" life and \"make pure and beautify\" its origin."], "valuePointsPlain": ["Just as a poem flows from a poet’s soul to inspire and soothe hearts, rain emerges from the earth’s surface.", "Captures rain’s rhythmic, musical fall and its power to awaken \"latent\" life and \"make pure and beautify\" its origin."], "paragraphsHtml": ["Calling itself the \"Poem of Earth\" highlights rain’s creative, rhythmic, and life-giving essence. Just as poetry flows from a poet’s soul to inspire and soothe hearts, rain originates from the earth, falls melodiously, awakens \"latent\" life, and returns to \"make pure and beautify\" its source."], "paragraphsPlain": ["Calling itself the \"Poem of Earth\" highlights rain’s creative, rhythmic, and life-giving essence. Just as poetry flows from a poet’s soul to inspire and soothe hearts, rain originates from the earth, falls melodiously, awakens \"latent\" life, and returns to \"make pure and beautify\" its source."], "wordCount": 45}, {"id": "rain-6", "num": "6", "titleHtml": "Rain and Song — Comparison, Parallelism &amp; Contrast", "titlePlain": "Rain and Song — Comparison, Parallelism & Contrast", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Elaborate on the comparison, parallels, and subtle contrast drawn by the poet between the rain and a song in the concluding lines of the poem.", "promptPlain": "Elaborate on the comparison, parallels, and subtle contrast drawn by the poet between the rain and a song in the concluding lines of the poem.", "note": "Note: Covers comparison, parallelism, and contrast comprehensively to address the concluding stanza regardless of exam phrasing.", "valuePointsHtml": ["<em>Parallel in Origin:</em> Both emerge from a definite \"birth-place\"—rain from land and sea, song from the singer’s or poet’s heart.", "<em>Parallel in Purpose &amp; Wandering:</em> Both wander outward to fulfil a nourishing mission (\"after fulfilment, wandering\")—rain quenches droughts and sprouts seeds; song uplifts human souls.", "<em>Parallel in Return &amp; Indifference to Recognition:</em> Both return \"duly with love\" to enrich their origin; their selfless worth endures regardless of whether they are recognised or ignored (\"reck'd or unreck'd\").", "<em>Main Contrast:</em> Rain sustains an eternal, physical, ecological cycle renewing nature \"by day and night,\" whereas a song is an artistic, emotional human creation placed in parentheses."], "valuePointsPlain": ["Parallel in Origin: Both emerge from a definite \"birth-place\"—rain from land and sea, song from the singer’s or poet’s heart.", "Parallel in Purpose & Wandering: Both wander outward to fulfil a nourishing mission (\"after fulfilment, wandering\")—rain quenches droughts and sprouts seeds; song uplifts human souls.", "Parallel in Return & Indifference to Recognition: Both return \"duly with love\" to enrich their origin; their selfless worth endures regardless of whether they are recognised or ignored (\"reck'd or unreck'd\").", "Main Contrast: Rain sustains an eternal, physical, ecological cycle renewing nature \"by day and night,\" whereas a song is an artistic, emotional human creation placed in parentheses."], "paragraphsHtml": ["In the parenthetical closing lines, Walt Whitman draws an extended parallel between the natural cycle of rain and the creative journey of a \"song.\"", "Both share a definite \"birth-place\": rain rises invisibly from land and sea, while a song issues from a poet’s or singer’s heart. Both embark on a purposeful \"wandering\"—rain descends to \"lave the droughts\" and sprout \"latent, unborn\" seeds, whereas music travels outward to uplift human souls. Upon \"fulfilment\" of their duties, both return \"duly with love\" to enrich their origin, their worth enduring whether acknowledged or ignored (\"reck'd or unreck'd\"). The main contrast lies in their spheres of action: rain performs an endless, physical, ecological cycle \"by day and night,\" whereas a song represents an artistic, emotional creation of the human spirit.", "Thus, Whitman elevates both nature and art as selfless, eternal forces of renewal."], "paragraphsPlain": ["In the parenthetical closing lines, Walt Whitman draws an extended parallel between the natural cycle of rain and the creative journey of a \"song.\"", "Both share a definite \"birth-place\": rain rises invisibly from land and sea, while a song issues from a poet’s or singer’s heart. Both embark on a purposeful \"wandering\"—rain descends to \"lave the droughts\" and sprout \"latent, unborn\" seeds, whereas music travels outward to uplift human souls. Upon \"fulfilment\" of their duties, both return \"duly with love\" to enrich their origin, their worth enduring whether acknowledged or ignored (\"reck'd or unreck'd\"). The main contrast lies in their spheres of action: rain performs an endless, physical, ecological cycle \"by day and night,\" whereas a song represents an artistic, emotional creation of the human spirit.", "Thus, Whitman elevates both nature and art as selfless, eternal forces of renewal."], "wordCount": 140}, {"id": "rain-7", "num": "7", "titleHtml": "Concept of Identity, Continuity &amp; Regeneration", "titlePlain": "Concept of Identity, Continuity & Regeneration", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "How does the poem explore the concepts of identity, continuity, and regeneration through the voice of the rain?", "promptPlain": "How does the poem explore the concepts of identity, continuity, and regeneration through the voice of the rain?", "note": "", "valuePointsHtml": ["<em>Identity:</em> Affirms itself as the \"Poem of Earth\", remaining \"yet the same\" despite physical changes.", "<em>Continuity:</em> Operates in an \"eternal\" cycle \"forever, by day and night\".", "<em>Regeneration:</em> Awakens \"latent, unborn\" seeds and gives \"back life\" to its origin."], "valuePointsPlain": ["Identity: Affirms itself as the \"Poem of Earth\", remaining \"yet the same\" despite physical changes.", "Continuity: Operates in an \"eternal\" cycle \"forever, by day and night\".", "Regeneration: Awakens \"latent, unborn\" seeds and gives \"back life\" to its origin."], "paragraphsHtml": ["Rain asserts a steadfast identity as the \"Poem of Earth,\" remaining \"yet the same\" despite changing physical forms. Its \"eternal\" cycle operates \"forever, by day and night,\" ensuring unbroken continuity. Through regeneration, it washes away droughts, awakens \"latent, unborn\" seeds, and continually gives \"back life\" to its origin."], "paragraphsPlain": ["Rain asserts a steadfast identity as the \"Poem of Earth,\" remaining \"yet the same\" despite changing physical forms. Its \"eternal\" cycle operates \"forever, by day and night,\" ensuring unbroken continuity. Through regeneration, it washes away droughts, awakens \"latent, unborn\" seeds, and continually gives \"back life\" to its origin."], "wordCount": 48}, {"id": "rain-8", "num": "8", "titleHtml": "Symbolic Relationship &amp; Interdependence", "titlePlain": "Symbolic Relationship & Interdependence", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Discuss the symbolic relationship and mutual interdependence between the rain and the Earth as depicted by Whitman.", "promptPlain": "Discuss the symbolic relationship and mutual interdependence between the rain and the Earth as depicted by Whitman.", "note": "", "valuePointsHtml": ["Earth (\"land and the bottomless sea\") serves as rain’s \"origin\", initiating its upward ascent.", "Without rain, seeds remain \"latent, unborn\" beneath \"dust-layers\".", "Rain reciprocates by descending to \"give back life\", purifying and beautifying the Earth."], "valuePointsPlain": ["Earth (\"land and the bottomless sea\") serves as rain’s \"origin\", initiating its upward ascent.", "Without rain, seeds remain \"latent, unborn\" beneath \"dust-layers\".", "Rain reciprocates by descending to \"give back life\", purifying and beautifying the Earth."], "paragraphsHtml": ["Earth and rain share a symbolic interdependence. The \"land and the bottomless sea\" act as rain’s \"origin,\" generating its ascent. Without rain, earthly seeds remain \"latent, unborn\" beneath \"dust-layers.\" In return, rain descends to \"give back life\" to its source, continually purifying and beautifying the Earth."], "paragraphsPlain": ["Earth and rain share a symbolic interdependence. The \"land and the bottomless sea\" act as rain’s \"origin,\" generating its ascent. Without rain, earthly seeds remain \"latent, unborn\" beneath \"dust-layers.\" In return, rain descends to \"give back life\" to its source, continually purifying and beautifying the Earth."], "wordCount": 46}, {"id": "rain-9", "num": "9", "titleHtml": "Contrasts: Invisibility v/s Visibility &amp; Change v/s Continuity", "titlePlain": "Contrasts: Invisibility v/s Visibility & Change v/s Continuity", "isBackup": false, "marks": 3, "wordRange": "40–50 words", "promptHtml": "Bring out the contrasts between invisibility versus visibility and change versus continuity in <em>'The Voice of the Rain'</em>.", "promptPlain": "Bring out the contrasts between invisibility versus visibility and change versus continuity in 'The Voice of the Rain'.", "note": "", "valuePointsHtml": ["<em>Invisibility vs. Visibility:</em> Rises \"impalpable\" (unseen vapour), becomes \"vaguely form'd\" into clouds, and returns tangibly as a \"soft-falling shower\".", "<em>Change vs. Continuity:</em> Physically \"altogether changed\" across states, yet fundamentally \"and yet the same\" in its eternal essence."], "valuePointsPlain": ["Invisibility vs. Visibility: Rises \"impalpable\" (unseen vapour), becomes \"vaguely form'd\" into clouds, and returns tangibly as a \"soft-falling shower\".", "Change vs. Continuity: Physically \"altogether changed\" across states, yet fundamentally \"and yet the same\" in its eternal essence."], "paragraphsHtml": ["Whitman contrasts invisibility with visibility as rain rises \"impalpable\" (unseen vapour), becomes \"vaguely form'd\" into clouds, and returns tangibly as a \"soft-falling shower.\" Similarly, change contrasts with continuity: though \"altogether changed\" across physical states, rain remains \"yet the same\" in its eternal, life-giving essence."], "paragraphsPlain": ["Whitman contrasts invisibility with visibility as rain rises \"impalpable\" (unseen vapour), becomes \"vaguely form'd\" into clouds, and returns tangibly as a \"soft-falling shower.\" Similarly, change contrasts with continuity: though \"altogether changed\" across physical states, rain remains \"yet the same\" in its eternal, life-giving essence."], "wordCount": 44}, {"id": "rain-10", "num": "10", "titleHtml": "Significance of Important Poetic Expressions", "titlePlain": "Significance of Important Poetic Expressions", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Explain the contextual meaning and poetic significance of the key expressions used by Walt Whitman in <em>'The Voice of the Rain'</em>: (a) \"strange to tell\", (b) \"impalpable\", (c) \"lave the droughts, atomies, dust-layers\", (d) \"latent, unborn\", and (e) \"Reck'd or unreck'd, duly with love returns\".", "promptPlain": "Explain the contextual meaning and poetic significance of the key expressions used by Walt Whitman in 'The Voice of the Rain': (a) \"strange to tell\", (b) \"impalpable\", (c) \"lave the droughts, atomies, dust-layers\", (d) \"latent, unborn\", and (e) \"Reck'd or unreck'd, duly with love returns\".", "note": "", "valuePointsHtml": ["\"strange to tell\": Poet’s amazement that the shower miraculously answers his question (\"as here translated\").", "\"impalpable\": Intangible, unseen vapour rising skyward, impossible to touch.", "\"lave the droughts, atomies, dust-layers\": Gently washing parched earth, tiny dust particles, and surface grime across the globe.", "\"latent, unborn\": Dormant seeds hidden underground awaiting water to sprout.", "\"Reck'd or unreck'd, duly with love returns\": Whether appreciated or ignored, rain and song fulfil their purpose and return lovingly to their \"birth-place\"."], "valuePointsPlain": ["\"strange to tell\": Poet’s amazement that the shower miraculously answers his question (\"as here translated\").", "\"impalpable\": Intangible, unseen vapour rising skyward, impossible to touch.", "\"lave the droughts, atomies, dust-layers\": Gently washing parched earth, tiny dust particles, and surface grime across the globe.", "\"latent, unborn\": Dormant seeds hidden underground awaiting water to sprout.", "\"Reck'd or unreck'd, duly with love returns\": Whether appreciated or ignored, rain and song fulfil their purpose and return lovingly to their \"birth-place\"."], "paragraphsHtml": ["Walt Whitman’s compact poetic expressions in <em>'The Voice of the Rain'</em> carry layered meanings that unite natural science with lyric beauty.", "First, \"strange to tell\" conveys the poet’s awe that an inanimate shower miraculously answers his question, framing the poem as nature’s voice \"translated.\" Second, \"impalpable\" describes the invisible, intangible rising vapour that escapes human touch. Third, \"lave the droughts, atomies, dust-layers\" depicts rain gently bathing parched earth and tiny dust particles, underscoring its cleansing, healing touch across the globe. Fourth, \"latent, unborn\" refers to dormant seeds concealed beneath soil that depend entirely on rain to sprout into life.", "Finally, \"Reck'd or unreck'd, duly with love returns\" reinforces the selfless essence of both rain and song: regardless of recognition, they fulfil their nurturing mission and return lovingly to rejuvenate their \"birth-place.\""], "paragraphsPlain": ["Walt Whitman’s compact poetic expressions in 'The Voice of the Rain' carry layered meanings that unite natural science with lyric beauty.", "First, \"strange to tell\" conveys the poet’s awe that an inanimate shower miraculously answers his question, framing the poem as nature’s voice \"translated.\" Second, \"impalpable\" describes the invisible, intangible rising vapour that escapes human touch. Third, \"lave the droughts, atomies, dust-layers\" depicts rain gently bathing parched earth and tiny dust particles, underscoring its cleansing, healing touch across the globe. Fourth, \"latent, unborn\" refers to dormant seeds concealed beneath soil that depend entirely on rain to sprout into life.", "Finally, \"Reck'd or unreck'd, duly with love returns\" reinforces the selfless essence of both rain and song: regardless of recognition, they fulfil their nurturing mission and return lovingly to rejuvenate their \"birth-place.\""], "wordCount": 131}]}, {"id": "comparisons", "code": "C", "short": "Comparisons", "book": "Cross-Textual", "author": "Cronin & Narlikar", "color": "#9A6324", "colorDark": "#E3A962", "desc": "3-paragraph comparative 6-markers linking both prose texts.", "fullTitle": "IV. Comparisons (Birth & The Adventure)", "note": "All four comparative 6-mark model answers follow the 3-paragraph CBSE structure—Introduction, Body / Analysis, Conclusion—within the 120–150 word limit.", "questions": [{"id": "comparisons-1", "num": "1", "titleHtml": "Curiosity, Persistence &amp; Reasoning", "titlePlain": "Curiosity, Persistence & Reasoning", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Compare how Professor Gaitonde (<em>'The Adventure'</em>) and Dr Andrew Manson (<em>'Birth'</em>) demonstrate curiosity, persistence, and reasoning to navigate their respective crises.", "promptPlain": "Compare how Professor Gaitonde ('The Adventure') and Dr Andrew Manson ('Birth') demonstrate curiosity, persistence, and reasoning to navigate their respective crises.", "note": "", "valuePointsHtml": ["<em>Para 1 (Intro):</em> Shared traits of curiosity, sharp reasoning, and persistence under extraordinary crises.", "<em>Para 2 (Body):</em> Gaitonde’s historical curiosity (\"how the present state of affairs was reached\"), Panipat/Quantum reasoning, and defending the \"presidential chair\"; Andrew’s clinical curiosity, diagnosing <em>asphyxia pallida</em> (\"seen in the Samaritan\"), and defying \"raging hopelessness\" for \"half an hour\".", "<em>Para 3 (Conclusion):</em> Reasoned inquiry paired with stubborn persistence conquers the seemingly impossible."], "valuePointsPlain": ["Para 1 (Intro): Shared traits of curiosity, sharp reasoning, and persistence under extraordinary crises.", "Para 2 (Body): Gaitonde’s historical curiosity (\"how the present state of affairs was reached\"), Panipat/Quantum reasoning, and defending the \"presidential chair\"; Andrew’s clinical curiosity, diagnosing asphyxia pallida (\"seen in the Samaritan\"), and defying \"raging hopelessness\" for \"half an hour\".", "Para 3 (Conclusion): Reasoned inquiry paired with stubborn persistence conquers the seemingly impossible."], "paragraphsHtml": ["Both Jayant Narlikar’s <em>'The Adventure'</em> and A.J. Cronin’s <em>'Birth'</em> portray protagonists driven by curiosity, sharp reasoning, and relentless persistence during extraordinary crises.", "In <em>'The Adventure'</em>, Gaitonde’s curiosity awakens on seeing an uncolonised Bombay; he researches at the Town Hall library to discover \"how the present state of affairs was reached.\" Tracing the shift to Panipat, he and Rajendra apply Catastrophe and Quantum theories, while Gaitonde stubbornly defends the \"presidential chair.\" Similarly, in <em>'Birth'</em>, Andrew’s clinical curiosity prompts him to examine the limp baby beneath the bed. Diagnosing <em>asphyxia pallida</em> and recalling a treatment \"seen in the Samaritan,\" he defies \"raging hopelessness\" and the midwife’s pleas, persisting for \"half an hour\" until the infant breathes.", "Thus, whether exploring alternate history or reviving a lifeless newborn, both heroes prove that reasoned inquiry paired with stubborn persistence conquers the seemingly impossible."], "paragraphsPlain": ["Both Jayant Narlikar’s 'The Adventure' and A.J. Cronin’s 'Birth' portray protagonists driven by curiosity, sharp reasoning, and relentless persistence during extraordinary crises.", "In 'The Adventure', Gaitonde’s curiosity awakens on seeing an uncolonised Bombay; he researches at the Town Hall library to discover \"how the present state of affairs was reached.\" Tracing the shift to Panipat, he and Rajendra apply Catastrophe and Quantum theories, while Gaitonde stubbornly defends the \"presidential chair.\" Similarly, in 'Birth', Andrew’s clinical curiosity prompts him to examine the limp baby beneath the bed. Diagnosing asphyxia pallida and recalling a treatment \"seen in the Samaritan,\" he defies \"raging hopelessness\" and the midwife’s pleas, persisting for \"half an hour\" until the infant breathes.", "Thus, whether exploring alternate history or reviving a lifeless newborn, both heroes prove that reasoned inquiry paired with stubborn persistence conquers the seemingly impossible."], "wordCount": 138}, {"id": "comparisons-2", "num": "2", "titleHtml": "Responses to Seemingly Impossible Situations", "titlePlain": "Responses to Seemingly Impossible Situations", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Both Professor Gaitonde and Dr Andrew Manson find themselves confronting seemingly impossible situations. Compare their immediate reactions, coping strategies, and ultimate outcomes.", "promptPlain": "Both Professor Gaitonde and Dr Andrew Manson find themselves confronting seemingly impossible situations. Compare their immediate reactions, coping strategies, and ultimate outcomes.", "note": "", "valuePointsHtml": ["<em>Para 1 (Intro):</em> Both face bewildering, seemingly impossible crises without surrendering to paralysis.", "<em>Para 2 (Body):</em> Gaitonde’s \"plan of action\" in alternate Bombay (\"East India House\", Forbes Building, torn <em>Bakhar</em>, Rajendra); Andrew acting \"blindly, instinctively\" for Susan (\"collapsed, almost pulseless\"), overcoming \"shiver of horror\", rejecting \"It's stillborn\", and \"crushing and releasing\" the baby’s chest.", "<em>Para 3 (Conclusion):</em> Calm composure and resolute action decode reality and defeat apparent death."], "valuePointsPlain": ["Para 1 (Intro): Both face bewildering, seemingly impossible crises without surrendering to paralysis.", "Para 2 (Body): Gaitonde’s \"plan of action\" in alternate Bombay (\"East India House\", Forbes Building, torn Bakhar, Rajendra); Andrew acting \"blindly, instinctively\" for Susan (\"collapsed, almost pulseless\"), overcoming \"shiver of horror\", rejecting \"It's stillborn\", and \"crushing and releasing\" the baby’s chest.", "Para 3 (Conclusion): Calm composure and resolute action decode reality and defeat apparent death."], "paragraphsHtml": ["Professor Gaitonde (<em>'The Adventure'</em>) and Dr Andrew Manson (<em>'Birth'</em>) both confront bewildering, seemingly impossible situations, yet neither surrenders to panic or paralysis.", "Finding himself in an alternate Bombay with \"East India House\" and no trace of his son at Forbes Building, Gaitonde overcomes shock and drafts a \"plan of action\": investigating Town Hall records, preserving \"material evidence\" (the torn <em>Bakhar</em>), and consulting Rajendra. Similarly, facing a \"collapsed, almost pulseless\" mother alongside a lifeless newborn, Andrew suppresses a \"shiver of horror\" and acts \"blindly, instinctively\" to stabilise Susan first. Later, when thirty minutes of hot-and-cold baths fail, he rejects the midwife’s defeatism (\"It's stillborn\") and improvises by \"crushing and releasing\" the child’s chest until it cries.", "Consequently, calm composure and resolute action enable Gaitonde to decode an alternate reality and Andrew to triumph over apparent death."], "paragraphsPlain": ["Professor Gaitonde ('The Adventure') and Dr Andrew Manson ('Birth') both confront bewildering, seemingly impossible situations, yet neither surrenders to panic or paralysis.", "Finding himself in an alternate Bombay with \"East India House\" and no trace of his son at Forbes Building, Gaitonde overcomes shock and drafts a \"plan of action\": investigating Town Hall records, preserving \"material evidence\" (the torn Bakhar), and consulting Rajendra. Similarly, facing a \"collapsed, almost pulseless\" mother alongside a lifeless newborn, Andrew suppresses a \"shiver of horror\" and acts \"blindly, instinctively\" to stabilise Susan first. Later, when thirty minutes of hot-and-cold baths fail, he rejects the midwife’s defeatism (\"It's stillborn\") and improvises by \"crushing and releasing\" the child’s chest until it cries.", "Consequently, calm composure and resolute action enable Gaitonde to decode an alternate reality and Andrew to triumph over apparent death."], "wordCount": 135}, {"id": "comparisons-3", "num": "3", "titleHtml": "Similarities &amp; Differences in Experiences and Transformations", "titlePlain": "Similarities & Differences in Experiences and Transformations", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Identify the key similarities and differences in the extraordinary experiences and resulting personal transformations of Professor Gaitonde and Dr Andrew Manson.", "promptPlain": "Identify the key similarities and differences in the extraordinary experiences and resulting personal transformations of Professor Gaitonde and Dr Andrew Manson.", "note": "", "valuePointsHtml": ["<em>Para 1 (Intro):</em> Unforeseen crises without \"premonition\", external resistance, and deep transformation.", "<em>Para 2 (Body):</em> Metaphysical/intellectual ordeal vs. visceral/physical battle; Gaitonde’s humbling withdrawal (\"thousandth address\", \"facts can be stranger than fantasies\") vs. Andrew’s empowering rebirth (\"dull and listless\" to \"I've done something real at last\").", "<em>Para 3 (Conclusion):</em> Philosophical humility before reality’s mysteries vs. active purpose in medical service."], "valuePointsPlain": ["Para 1 (Intro): Unforeseen crises without \"premonition\", external resistance, and deep transformation.", "Para 2 (Body): Metaphysical/intellectual ordeal vs. visceral/physical battle; Gaitonde’s humbling withdrawal (\"thousandth address\", \"facts can be stranger than fantasies\") vs. Andrew’s empowering rebirth (\"dull and listless\" to \"I've done something real at last\").", "Para 3 (Conclusion): Philosophical humility before reality’s mysteries vs. active purpose in medical service."], "paragraphsHtml": ["Professor Gaitonde and Dr Andrew Manson both undergo unforeseen, life-altering crises without prior \"premonition,\" clashing with resistance—Azad Maidan’s hostile crowd and the midwife’s despair—before emerging deeply transformed.", "However, their experiences and transformations diverge markedly. Gaitonde’s ordeal is intellectual and metaphysical: a two-day transition into a parallel world revealing an uncolonised India and \"the lack of determinism in quantum theory.\" Having learnt that \"facts can be stranger than fantasies,\" his transformation is humbling and contemplative—treating the Azad Maidan \"melee\" as his \"thousandth address\" and withdrawing from presiding at meetings. Conversely, Andrew’s trial is visceral and physical, fighting death in an oil-lit room. Rather than withdrawing, Andrew experiences an empowering professional rebirth, shedding his \"dull and listless\" disillusionment to affirm, \"I've done something real at last.\"", "Ultimately, while Gaitonde gains philosophical humility before reality’s mysteries, Andrew discovers active purpose and fulfilment within his medical calling."], "paragraphsPlain": ["Professor Gaitonde and Dr Andrew Manson both undergo unforeseen, life-altering crises without prior \"premonition,\" clashing with resistance—Azad Maidan’s hostile crowd and the midwife’s despair—before emerging deeply transformed.", "However, their experiences and transformations diverge markedly. Gaitonde’s ordeal is intellectual and metaphysical: a two-day transition into a parallel world revealing an uncolonised India and \"the lack of determinism in quantum theory.\" Having learnt that \"facts can be stranger than fantasies,\" his transformation is humbling and contemplative—treating the Azad Maidan \"melee\" as his \"thousandth address\" and withdrawing from presiding at meetings. Conversely, Andrew’s trial is visceral and physical, fighting death in an oil-lit room. Rather than withdrawing, Andrew experiences an empowering professional rebirth, shedding his \"dull and listless\" disillusionment to affirm, \"I've done something real at last.\"", "Ultimately, while Gaitonde gains philosophical humility before reality’s mysteries, Andrew discovers active purpose and fulfilment within his medical calling."], "wordCount": 146}, {"id": "comparisons-4", "num": "4", "titleHtml": "Central Message of Both Texts", "titlePlain": "Central Message of Both Texts", "isBackup": false, "marks": 6, "wordRange": "120–150 words", "promptHtml": "Though belonging to entirely different genres—science fiction and realistic medical drama—<em>'The Adventure'</em> and <em>'Birth'</em> convey profound universal truths. Discuss the central message of both texts.", "promptPlain": "Though belonging to entirely different genres—science fiction and realistic medical drama—'The Adventure' and 'Birth' convey profound universal truths. Discuss the central message of both texts.", "note": "", "valuePointsHtml": ["<em>Para 1 (Intro):</em> Shared universal message on human agency, inquiry, and perseverance despite differing genres.", "<em>Para 2 (Body):</em> <em>The Adventure</em> rejects historical determinism (\"difference of a til\", \"alternative worlds\"), champions \"material evidence\", open-mindedness, and self-respect; <em>Birth</em> stresses empathy, adaptability, and courage against \"raging hopelessness\" to achieve \"something real at last\".", "<em>Para 3 (Conclusion):</em> Never surrender passively to apparent inevitability."], "valuePointsPlain": ["Para 1 (Intro): Shared universal message on human agency, inquiry, and perseverance despite differing genres.", "Para 2 (Body): The Adventure rejects historical determinism (\"difference of a til\", \"alternative worlds\"), champions \"material evidence\", open-mindedness, and self-respect; Birth stresses empathy, adaptability, and courage against \"raging hopelessness\" to achieve \"something real at last\".", "Para 3 (Conclusion): Never surrender passively to apparent inevitability."], "paragraphsHtml": ["Despite belonging to distinct genres—science fiction and realistic drama—<em>'The Adventure'</em> and <em>'Birth'</em> convey profound universal truths about human agency, inquiry, and perseverance.", "Jayant Narlikar’s <em>'The Adventure'</em> illustrates that neither history nor reality is rigidly predetermined. Through the \"difference of a til\" at Panipat and quantum \"alternative worlds,\" it shows how tiny shifts reshape a nation’s destiny, urging readers to value empirical \"material evidence,\" stay open-minded since \"facts can be stranger than fantasies,\" and cherish self-respect. Meanwhile, A.J. Cronin’s <em>'Birth'</em> demonstrates that textbook knowledge alone cannot define a physician; true fulfilment—achieving \"something real at last\"—demands empathy, practical adaptability, and relentless courage against \"raging hopelessness.\"", "Together, both texts remind us never to surrender passively to apparent inevitability—whether fixed historical narratives or the brink of death—because reasoned determination unlocks extraordinary possibilities."], "paragraphsPlain": ["Despite belonging to distinct genres—science fiction and realistic drama—'The Adventure' and 'Birth' convey profound universal truths about human agency, inquiry, and perseverance.", "Jayant Narlikar’s 'The Adventure' illustrates that neither history nor reality is rigidly predetermined. Through the \"difference of a til\" at Panipat and quantum \"alternative worlds,\" it shows how tiny shifts reshape a nation’s destiny, urging readers to value empirical \"material evidence,\" stay open-minded since \"facts can be stranger than fantasies,\" and cherish self-respect. Meanwhile, A.J. Cronin’s 'Birth' demonstrates that textbook knowledge alone cannot define a physician; true fulfilment—achieving \"something real at last\"—demands empathy, practical adaptability, and relentless courage against \"raging hopelessness.\"", "Together, both texts remind us never to surrender passively to apparent inevitability—whether fixed historical narratives or the brink of death—because reasoned determination unlocks extraordinary possibilities."], "wordCount": 134}]}];
+
+const STORAGE_KEYS = {
+  theme: "paii_theme_v1",
+  done: "paii_done_v1",
+  paraTags: "paii_para_tags_v1"
+};
+
+const state = {
+  section: "all",
+  marks: "all",
+  onlyRemaining: false,
+  search: "",
+  recallMode: false,
+  showParaTags: true,
+  revealed: new Set(),
+  done: new Set()
+};
+
+// Safe localStorage helpers
+function loadState() {
+  try {
+    const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+    if (savedTheme === "dark" || savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+    const savedDone = JSON.parse(localStorage.getItem(STORAGE_KEYS.done) || "[]");
+    if (Array.isArray(savedDone)) state.done = new Set(savedDone);
+    const savedTags = localStorage.getItem(STORAGE_KEYS.paraTags);
+    if (savedTags === "false") state.showParaTags = false;
+  } catch (_) {}
+  updateThemeIcons();
+}
+
+function saveDone() {
+  try { localStorage.setItem(STORAGE_KEYS.done, JSON.stringify([...state.done])); } catch (_) {}
+}
+
+function updateThemeIcons() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.getElementById("themeIconSun").style.display = isDark ? "none" : "block";
+  document.getElementById("themeIconMoon").style.display = isDark ? "block" : "none";
+}
+
+function isDarkMode() {
+  return document.documentElement.getAttribute("data-theme") === "dark";
+}
+
+function getSectionAccent(sec) {
+  return isDarkMode() ? sec.colorDark : sec.color;
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function normalizeQuotes(s) {
+  return s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+}
+
+function highlightHtml(htmlStr, query) {
+  const tokens = normalizeQuotes(query).trim().split(/\s+/).filter(t => t.length >= 2);
+  if (!tokens.length) return htmlStr;
+  const unique = [...new Set(tokens)].sort((a, b) => b.length - a.length);
+  const pattern = unique.map(t =>
+    escapeRegex(t)
+      .replace(/'/g, "['\u2018\u2019]")
+      .replace(/"/g, '["\u201C\u201D]')
+  ).join("|");
+  const regex = new RegExp(`(${pattern})`, "gi");
+  // Split by HTML tags and entities so we only highlight visible text
+  return htmlStr.split(/(<[^>]+>|&[a-zA-Z0-9#]+;)/g).map((part) => {
+    if (part.startsWith("<") || (part.startsWith("&") && part.endsWith(";"))) return part;
+    return part.replace(regex, "<mark>$1</mark>");
+  }).join("");
+}
+
+function matchesSearch(sec, q, needle) {
+  if (!needle) return true;
+  const normNeedle = normalizeQuotes(needle);
+  const hay = normalizeQuotes([
+    sec.short,
+    sec.fullTitle,
+    q.num,
+    q.titlePlain,
+    q.promptPlain,
+    q.note,
+    ...q.valuePointsPlain,
+    ...q.paragraphsPlain
+  ].join(" ").toLowerCase());
+  return normNeedle.split(/\s+/).every(tok => hay.includes(tok));
+}
+
+function getTotalCount() {
+  return BLUEPRINT_DATA.reduce((sum, s) => sum + s.questions.length, 0);
+}
+
+function getFilteredSections() {
+  const needle = state.search.trim().toLowerCase();
+  return BLUEPRINT_DATA
+    .filter(s => state.section === "all" || s.id === state.section)
+    .map(s => ({
+      ...s,
+      questions: s.questions.filter(q => {
+        if (state.marks !== "all" && String(q.marks) !== state.marks) return false;
+        if (state.onlyRemaining && state.done.has(q.id)) return false;
+        return matchesSearch(s, q, needle);
+      })
+    }))
+    .filter(s => s.questions.length > 0);
+}
+
+function renderProgress() {
+  const total = getTotalCount();
+  const doneCount = BLUEPRINT_DATA.reduce((acc, s) =>
+    acc + s.questions.filter(q => state.done.has(q.id)).length, 0);
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  document.getElementById("progressCount").textContent = `${doneCount} / ${total}`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+  document.getElementById("resetProgressBtn").style.display = doneCount > 0 ? "inline-block" : "none";
+  document.querySelector(".progress-actions").style.display = doneCount > 0 ? "flex" : "none";
+}
+
+function renderNav() {
+  const total = getTotalCount();
+  const nav = document.getElementById("sidebarNav");
+  const mobileTabs = document.getElementById("mobileTabs");
+
+  const items = [
+    { id: "all", label: "All Sections", count: total, dot: "var(--ink)" },
+    ...BLUEPRINT_DATA.map(s => ({
+      id: s.id,
+      label: s.short,
+      count: s.questions.length,
+      dot: getSectionAccent(s)
+    }))
+  ];
+
+  nav.innerHTML = items.map(it => `
+    <li>
+      <button type="button" class="nav-btn ${state.section === it.id ? "active" : ""}" data-section="${it.id}">
+        <span class="nav-btn-left">
+          <span class="nav-dot" style="background:${it.dot}"></span>
+          <span class="nav-label">${it.label}</span>
+        </span>
+        <span class="nav-count">${it.count}</span>
+      </button>
+    </li>
+  `).join("");
+
+  mobileTabs.innerHTML = items.map(it => `
+    <button type="button" class="chip ${state.section === it.id ? "active" : ""}" data-section="${it.id}">
+      ${it.label} (${it.count})
+    </button>
+  `).join("");
+}
+
+function renderJumpList(filtered) {
+  const jumpList = document.getElementById("jumpList");
+  const jumpLabel = document.getElementById("jumpLabel");
+  const flat = filtered.flatMap(s => s.questions.map(q => ({ sec: s, q })));
+
+  if (state.section === "all") {
+    jumpLabel.textContent = `Quick Jump (${flat.length})`;
+  } else {
+    const sec = BLUEPRINT_DATA.find(s => s.id === state.section);
+    jumpLabel.textContent = sec ? `${sec.short} (${flat.length})` : "In this section";
+  }
+
+  if (!flat.length) {
+    jumpList.innerHTML = `<li style="padding:4px 10px;font-size:0.78rem;color:var(--ink-muted)">No matches</li>`;
+    return;
+  }
+
+  jumpList.innerHTML = flat.map(({ sec, q }) => {
+    const prefix = state.section === "all" ? `${sec.code}${q.num}` : `#${q.num}`;
+    return `
+      <li>
+        <a class="q-jump-link ${state.done.has(q.id) ? "done" : ""}" href="#${q.id}" data-jump="${q.id}">
+          <span class="q-jump-num">${prefix}</span>
+          <span class="q-jump-title">${q.titlePlain}</span>
+        </a>
+      </li>
+    `;
+  }).join("");
+}
+
+const PARA_LABELS = ["Intro", "Body", "Conclusion"];
+
+function renderCard(sec, q) {
+  const isDone = state.done.has(q.id);
+  const isHidden = state.recallMode && !state.revealed.has(q.id);
+  const query = state.search;
+  const hl = (s) => highlightHtml(s, query);
+  const isThreePara = q.marks === 6 && q.paragraphsHtml.length === 3;
+  const rangeText = q.marks === 3 ? "40–50" : "120–150";
+
+  const paraHtml = q.paragraphsHtml.map((p, idx) => {
+    const tag = isThreePara && PARA_LABELS[idx] ? `<span class="para-tag">${PARA_LABELS[idx]}</span>` : "";
+    return `<p>${tag}${hl(p)}</p>`;
+  }).join("");
+
+  return `
+    <article class="q-card ${isDone ? "is-done" : ""} ${isHidden ? "answer-hidden" : ""}" id="${q.id}">
+      <div class="q-top">
+        <div class="q-meta">
+          <span class="q-num">#${q.num}</span>
+          <span class="badge ${q.marks === 3 ? "badge-3m" : "badge-6m"}">${q.marks} Marks</span>
+          ${isThreePara ? `<span class="badge badge-para">3-Para</span>` : ""}
+          ${q.isBackup ? `<span class="badge badge-backup">6-Mark Backup</span>` : ""}
+        </div>
+        <div class="q-actions">
+          <button type="button" class="mini-btn copy-btn" data-copy="${q.id}" title="Copy model answer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Copy</span>
+          </button>
+          <button type="button" class="mini-btn check-btn" data-done="${q.id}" aria-pressed="${isDone}" title="${isDone ? "Mark unrevised" : "Mark revised"}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>${isDone ? "Done" : "Mark"}</span>
+          </button>
+        </div>
+      </div>
+
+      <h3 class="q-title">${hl(q.titleHtml)}</h3>
+      <p class="q-prompt">${hl(q.promptHtml)}</p>
+      ${q.note ? `<p class="q-note">${hl(q.note)}</p>` : ""}
+
+      <div class="vp-box">
+        <div class="section-sublabel">
+          <span>CBSE Value Points</span>
+          <span class="vp-toggle-hint wc-pill">Use as recall cues</span>
+        </div>
+        <ul class="vp-list">
+          ${q.valuePointsHtml.map(vp => `<li>${hl(vp)}</li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="answer-box">
+        <div class="section-sublabel">
+          <span>Model Answer</span>
+          <span class="wc-pill">${q.wordCount} words · target ${rangeText}</span>
+        </div>
+        <div class="recall-curtain">
+          <button type="button" data-reveal="${q.id}">Reveal Model Answer</button>
+        </div>
+        <div class="answer-content">
+          <div class="answer-body ${isThreePara ? "is-3para" : ""}">
+            ${paraHtml}
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function render() {
+  const root = document.getElementById("contentRoot");
+  const mainEl = document.getElementById("main");
+  const filtered = getFilteredSections();
+  const visibleCount = filtered.reduce((sum, s) => sum + s.questions.length, 0);
+
+  mainEl.classList.toggle("hide-para-tags", !state.showParaTags);
+  document.getElementById("paraTagsBtn").setAttribute("aria-pressed", String(state.showParaTags));
+  document.getElementById("paraTagsBtn").classList.toggle("active", state.showParaTags);
+  document.getElementById("remainingFilterBtn").setAttribute("aria-pressed", String(state.onlyRemaining));
+  document.getElementById("remainingFilterBtn").classList.toggle("active", state.onlyRemaining);
+  document.getElementById("recallToggle").setAttribute("aria-pressed", String(state.recallMode));
+
+  document.getElementById("resultMeta").textContent =
+    visibleCount === 1 ? "Showing 1 question" : `Showing ${visibleCount} questions`;
+
+  renderNav();
+  renderProgress();
+  renderJumpList(filtered);
+
+  if (!filtered.length) {
+    root.innerHTML = `
+      <div class="empty-state">
+        <h3>No matching questions</h3>
+        <p>Try clearing your search or switching the active filter chips.</p>
+        <button type="button" class="chip active" id="clearAllFiltersBtn">Reset Filters</button>
+      </div>
+    `;
+    document.getElementById("clearAllFiltersBtn").addEventListener("click", () => {
+      state.section = "all";
+      state.marks = "all";
+      state.onlyRemaining = false;
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchWrap").classList.remove("has-value");
+      document.querySelectorAll(".chip[data-marks]").forEach(c =>
+        c.classList.toggle("active", c.dataset.marks === "all"));
+      render();
+    });
+    return;
+  }
+
+  root.innerHTML = filtered.map(sec => {
+    const accent = getSectionAccent(sec);
+    const doneInSec = sec.questions.filter(q => state.done.has(q.id)).length;
+    return `
+      <section class="chapter-block" id="sec-${sec.id}">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker" style="color:${accent}">
+              <span class="nav-dot" style="background:${accent}"></span>
+              ${sec.book} · ${sec.author}
+            </div>
+            <h2 class="chapter-title">${sec.short}</h2>
+            <p class="chapter-desc">${sec.desc}</p>
+          </div>
+          <span class="wc-pill">${doneInSec} / ${sec.questions.length} revised</span>
+        </div>
+        ${sec.note ? `<div class="chapter-note">${sec.note}</div>` : ""}
+        ${sec.questions.map(q => renderCard(sec, q)).join("")}
+      </section>
+    `;
+  }).join("");
+}
+
+function findQuestionById(id) {
+  for (const s of BLUEPRINT_DATA) {
+    const q = s.questions.find(item => item.id === id);
+    if (q) return q;
+  }
+  return null;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (__) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+}
+
+// Mobile sidebar helpers
+const sidebar = document.getElementById("sidebar");
+const backdrop = document.getElementById("backdrop");
+function closeSidebar() {
+  sidebar.classList.remove("open");
+  backdrop.classList.remove("open");
+}
+document.getElementById("menuBtn").addEventListener("click", () => {
+  sidebar.classList.toggle("open");
+  backdrop.classList.toggle("open");
+});
+backdrop.addEventListener("click", closeSidebar);
+
+// Event delegation for nav & mobile tabs
+function handleSectionClick(e) {
+  const btn = e.target.closest("[data-section]");
+  if (!btn) return;
+  state.section = btn.dataset.section;
+  render();
+  closeSidebar();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.getElementById("sidebarNav").addEventListener("click", handleSectionClick);
+document.getElementById("mobileTabs").addEventListener("click", handleSectionClick);
+
+document.getElementById("brandHome").addEventListener("click", (e) => {
+  e.preventDefault();
+  state.section = "all";
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Close mobile drawer when clicking a jump link
+document.getElementById("jumpList").addEventListener("click", (e) => {
+  if (e.target.closest("[data-jump]")) closeSidebar();
+});
+
+// Marks chips
+document.querySelectorAll(".chip[data-marks]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.marks = btn.dataset.marks;
+    document.querySelectorAll(".chip[data-marks]").forEach(c =>
+      c.classList.toggle("active", c === btn));
+    render();
+  });
+});
+
+// Unrevised filter
+document.getElementById("remainingFilterBtn").addEventListener("click", () => {
+  state.onlyRemaining = !state.onlyRemaining;
+  render();
+});
+
+// Para labels toggle
+document.getElementById("paraTagsBtn").addEventListener("click", () => {
+  state.showParaTags = !state.showParaTags;
+  try { localStorage.setItem(STORAGE_KEYS.paraTags, String(state.showParaTags)); } catch (_) {}
+  render();
+});
+
+// Recall mode
+document.getElementById("recallToggle").addEventListener("click", () => {
+  state.recallMode = !state.recallMode;
+  state.revealed.clear();
+  render();
+  showToast(state.recallMode ? "Recall mode on — answers hidden" : "Recall mode off");
+});
+
+// Content root actions (copy, done, reveal)
+document.getElementById("contentRoot").addEventListener("click", async (e) => {
+  const copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn) {
+    const q = findQuestionById(copyBtn.dataset.copy);
+    if (!q) return;
+    const text = q.paragraphsPlain.join("\n\n");
+    const ok = await copyText(text);
+    showToast(ok ? "Answer copied to clipboard" : "Could not copy");
+    return;
+  }
+  const doneBtn = e.target.closest("[data-done]");
+  if (doneBtn) {
+    const id = doneBtn.dataset.done;
+    if (state.done.has(id)) {
+      state.done.delete(id);
+    } else {
+      state.done.add(id);
+    }
+    saveDone();
+    render();
+    return;
+  }
+  const revealBtn = e.target.closest("[data-reveal]");
+  if (revealBtn) {
+    state.revealed.add(revealBtn.dataset.reveal);
+    const card = document.getElementById(revealBtn.dataset.reveal);
+    if (card) card.classList.remove("answer-hidden");
+  }
+});
+
+// Reset progress
+document.getElementById("resetProgressBtn").addEventListener("click", () => {
+  if (state.done.size === 0) return;
+  if (!confirm("Reset all revision checkmarks?")) return;
+  state.done.clear();
+  saveDone();
+  render();
+  showToast("Progress reset");
+});
+
+// Search
+const searchInput = document.getElementById("searchInput");
+const searchWrap = document.getElementById("searchWrap");
+let searchDebounce = null;
+searchInput.addEventListener("input", () => {
+  searchWrap.classList.toggle("has-value", searchInput.value.length > 0);
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => {
+    state.search = searchInput.value;
+    render();
+  }, 90);
+});
+document.getElementById("searchClear").addEventListener("click", () => {
+  searchInput.value = "";
+  state.search = "";
+  searchWrap.classList.remove("has-value");
+  searchInput.focus();
+  render();
+});
+
+// Print & Theme
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const next = isDarkMode() ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem(STORAGE_KEYS.theme, next); } catch (_) {}
+  updateThemeIcons();
+  render();
+});
+
+// Keyboard shortcuts
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    e.preventDefault();
+    searchInput.focus();
+  } else if (e.key === "Escape") {
+    if (sidebar.classList.contains("open")) {
+      closeSidebar();
+    } else if (document.activeElement === searchInput && searchInput.value) {
+      searchInput.value = "";
+      state.search = "";
+      searchWrap.classList.remove("has-value");
+      render();
+    } else if (document.activeElement === searchInput) {
+      searchInput.blur();
+    }
+  }
+});
+
+// Back to top FAB
+const topFab = document.getElementById("topFab");
+window.addEventListener("scroll", () => {
+  topFab.classList.toggle("visible", window.scrollY > 420);
+}, { passive: true });
+topFab.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+// Boot
+loadState();
+render();
+</script>
+</body>
+</html>

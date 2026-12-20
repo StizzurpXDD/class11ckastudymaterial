@@ -1,0 +1,2832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 Biology – Chapter 10: Cell Cycle and Cell Division | Complete Mastery Notes</title>
+
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem('bio-notes-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Visualization Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #1e293b;
+      --text-strong: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --sidebar-w: 278px;
+      --topbar-h: 60px;
+      --card-bg: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.95);
+      --table-hover: #fafcff;
+      --ar-bg: #f0fdf4;
+      --ar-border: #bbf7d0;
+      --ar-accent: #16a34a;
+      --qa-answer: #0f766e;
+      --formula-bg: #f8fafc;
+      --formula-text: #1e3a8a;
+      --overlay-bg: rgba(15, 23, 42, 0.35);
+      /* SVG Theme Tokens */
+      --svg-panel: #f8fafc;
+      --svg-cell: #ffffff;
+      --svg-border: #cbd5e1;
+      --svg-grid: #e2e8f0;
+      --svg-text: #0f172a;
+      --svg-sub: #334155;
+      --svg-muted: #475569;
+      --svg-tint-blue: #eff6ff;
+      --svg-tint-sky: #f0f9ff;
+      --svg-tint-teal: #f0fdfa;
+      --svg-tint-amber: #fffbeb;
+      --svg-tint-rose: #fff1f2;
+      --svg-tint-green: #f0fdf4;
+      --svg-border-blue: #bfdbfe;
+      --svg-border-sky: #bae6fd;
+      --svg-border-teal: #5eead4;
+      --svg-border-amber: #fcd34d;
+      --svg-border-rose: #fb7185;
+      --svg-border-green: #bbf7d0;
+      --svg-blue: #1d4ed8;
+      --svg-blue-deep: #1e3a8a;
+      --svg-teal: #0f766e;
+      --svg-teal-deep: #115e59;
+      --svg-amber: #b45309;
+      --svg-amber-deep: #78350f;
+      --svg-rose: #be123c;
+      --svg-rose-deep: #881337;
+      --svg-green: #15803d;
+      --svg-purple: #7c3aed;
+      --svg-sky: #0369a1;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #243044;
+      --border-strong: #334155;
+      --text: #cbd5e1;
+      --text-strong: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-border: rgba(96, 165, 250, 0.35);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --teal-border: rgba(45, 212, 191, 0.35);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.13);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --purple: #c4b5fd;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.38);
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(251, 113, 133, 0.35);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --card-bg: #0f172a;
+      --topbar-bg: rgba(11, 17, 32, 0.92);
+      --table-hover: #162033;
+      --ar-bg: rgba(22, 163, 74, 0.12);
+      --ar-border: rgba(74, 222, 128, 0.3);
+      --ar-accent: #4ade80;
+      --qa-answer: #5eead4;
+      --formula-bg: #111827;
+      --formula-text: #93c5fd;
+      --overlay-bg: rgba(2, 6, 23, 0.65);
+      --svg-panel: #162032;
+      --svg-cell: #0f172a;
+      --svg-border: #334155;
+      --svg-grid: #1e293b;
+      --svg-text: #f1f5f9;
+      --svg-sub: #cbd5e1;
+      --svg-muted: #94a3b8;
+      --svg-tint-blue: #172554;
+      --svg-tint-sky: #0c2238;
+      --svg-tint-teal: #0b2928;
+      --svg-tint-amber: #281f0d;
+      --svg-tint-rose: #2d121d;
+      --svg-tint-green: #0f291a;
+      --svg-border-blue: #1d4ed8;
+      --svg-border-sky: #0369a1;
+      --svg-border-teal: #0f766e;
+      --svg-border-amber: #b45309;
+      --svg-border-rose: #be123c;
+      --svg-border-green: #15803d;
+      --svg-blue: #60a5fa;
+      --svg-blue-deep: #93c5fd;
+      --svg-teal: #2dd4bf;
+      --svg-teal-deep: #5eead4;
+      --svg-amber: #fbbf24;
+      --svg-amber-deep: #fcd34d;
+      --svg-rose: #fb7185;
+      --svg-rose-deep: #fda4af;
+      --svg-green: #4ade80;
+      --svg-purple: #a78bfa;
+      --svg-sky: #38bdf8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 18px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Reading Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Mobile/Tablet Topbar */
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: var(--topbar-h);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .theme-toggle-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .desktop-theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      z-index: 950;
+      backdrop-filter: blur(10px);
+    }
+
+    .mobile-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-strong);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toc-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .toc-toggle-btn:hover { background: var(--surface-alt); }
+
+    /* App Layout */
+    .layout {
+      display: flex;
+      max-width: 1380px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      padding: 28px 20px 36px 24px;
+      background: var(--bg);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .sidebar-close {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list li { margin: 2px 0; }
+
+    .toc-link {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border-left: 2.5px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      color: var(--primary);
+      background: var(--surface);
+    }
+
+    .toc-link.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-left-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .toc-sub {
+      padding-left: 22px;
+      font-size: 0.83rem;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-bg);
+      z-index: 940;
+    }
+
+    /* Main Column */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 44px clamp(20px, 4.5vw, 60px) 96px;
+      max-width: 980px;
+    }
+
+    /* Hero */
+    .hero {
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-strong);
+      margin: 0 0 12px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    section { margin-bottom: 52px; }
+
+    h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.5rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      color: var(--text-strong);
+      margin: 48px 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      letter-spacing: -0.015em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.24rem, 2vw, 1.44rem);
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 34px 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 26px 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p { margin: 0 0 14px; }
+
+    ul, ol {
+      margin: 0 0 18px;
+      padding-left: 26px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    li > ul, li > ol {
+      margin-top: 8px;
+      margin-bottom: 6px;
+    }
+
+    strong {
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+
+    /* Inline Tags */
+    .extra-ctx {
+      display: inline;
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1px solid var(--purple-border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.92em;
+      line-height: 1.6;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .fig-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8em;
+      background: var(--surface-alt);
+      color: var(--text-strong);
+      border: 1px solid var(--border-strong);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      color: var(--text-strong);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .formula-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: var(--formula-bg);
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      color: var(--formula-text);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px 0 16px;
+      text-align: center;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin: 20px 0 24px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .callout-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      border-left: 4px solid var(--primary);
+    }
+
+    .callout-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      border-left: 4px solid #d97706;
+    }
+
+    .callout-ar {
+      background: var(--ar-bg);
+      border-color: var(--ar-border);
+      border-left: 4px solid var(--ar-accent);
+    }
+
+    .callout-role {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      padding: 13px 18px;
+      border-radius: 10px;
+      margin: 10px 0 18px;
+      font-size: 0.98rem;
+    }
+
+    .callout-role strong { color: var(--teal); }
+
+    .callout ul:last-child, .callout ol:last-child, .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      background: var(--card-bg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    thead { background: var(--surface-alt); }
+
+    th {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      color: var(--text-strong);
+      text-align: left;
+      padding: 13px 15px;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--table-hover); }
+    .td-center { text-align: center; }
+
+    .table-footnotes {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: -14px 0 26px;
+      padding: 0 4px;
+      line-height: 1.65;
+    }
+
+    /* Diagram Cards */
+    .diagram-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 24px 0 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .diagram-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .diagram-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-strong);
+      margin: 0;
+    }
+
+    .lib-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    .viz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 20px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .viz-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .viz-btn:hover {
+      background: var(--surface);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .viz-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .diagram-body {
+      padding: 18px 16px;
+      background: var(--card-bg);
+      position: relative;
+    }
+
+    .diagram-body svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-info-bar {
+      padding: 12px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.91rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      min-height: 46px;
+    }
+
+    .diagram-info-bar strong { color: var(--primary); }
+
+    /* Three.js & Cytoscape Containers */
+    #three-mitosis-wrap {
+      width: 100%;
+      height: 410px;
+      position: relative;
+      background: var(--card-bg);
+      cursor: grab;
+      touch-action: none;
+    }
+    #three-mitosis-wrap:active { cursor: grabbing; }
+
+    #cy-meiosis {
+      width: 100%;
+      height: 510px;
+      background: var(--card-bg);
+    }
+
+    .svg-part {
+      cursor: pointer;
+      transition: opacity 0.15s ease, filter 0.15s ease;
+    }
+    .svg-part:hover { filter: brightness(0.92); }
+    html[data-theme="dark"] .svg-part:hover { filter: brightness(1.15); }
+
+    /* Interactive Quiz */
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quiz-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .qa-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--card-bg);
+      padding: 15px 18px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .qa-card:hover {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qa-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      font-weight: 500;
+      color: var(--text-strong);
+    }
+
+    .qa-sec {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+      font-weight: 600;
+    }
+
+    .qa-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .qa-a {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      color: var(--qa-answer);
+      font-size: 0.97rem;
+    }
+
+    .qa-card.open .qa-a { display: block; }
+    .qa-card.open .qa-pill { background: var(--teal-soft); color: var(--teal); }
+    .trap-card { border-left: 4px solid var(--rose); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1100px) {
+      .desktop-theme-toggle { display: none; }
+      .mobile-topbar { display: flex; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 960;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-close { display: inline-block; }
+      .sidebar-overlay.open { display: block; }
+      .main { padding: 28px 24px 72px; max-width: 100%; }
+    }
+
+    @media (max-width: 680px) {
+      body { font-size: 16.8px; line-height: 1.75; }
+      .main { padding: 22px 16px 64px; }
+      .callout { padding: 15px 16px; }
+      .diagram-header { padding: 12px 14px; }
+      .diagram-body { padding: 12px 8px; }
+      #three-mitosis-wrap { height: 330px; }
+      #cy-meiosis { height: 440px; }
+      th, td { padding: 10px 12px; font-size: 0.9rem; }
+    }
+
+    @media print {
+      :root, html[data-theme="dark"] {
+        --bg: #ffffff; --surface: #f8fafc; --surface-alt: #f1f5f9;
+        --border: #e2e8f0; --border-strong: #cbd5e1;
+        --text: #1e293b; --text-strong: #0f172a; --text-muted: #475569;
+        --card-bg: #ffffff;
+      }
+      .sidebar, .mobile-topbar, .desktop-theme-toggle, #progress-bar, .viz-controls, .quiz-toolbar { display: none !important; }
+      .main { max-width: 100%; padding: 0; }
+      .qa-a { display: block !important; }
+      .diagram-card, .table-wrap, .callout { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Top Theme Toggle (Desktop) -->
+  <button class="theme-toggle-btn desktop-theme-toggle" id="theme-toggle-desktop" type="button" aria-label="Toggle dark mode">
+    <span class="theme-icon" aria-hidden="true">🌙</span>
+    <span class="theme-label">Dark</span>
+  </button>
+
+  <!-- Mobile & Tablet Sticky Header -->
+  <header class="mobile-topbar">
+    <span class="mobile-brand">Ch. 10: Cell Cycle &amp; Cell Division</span>
+    <div class="topbar-actions">
+      <button class="theme-toggle-btn" id="theme-toggle-mobile" type="button" aria-label="Toggle dark mode">
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span class="theme-label">Dark</span>
+      </button>
+      <button class="toc-toggle-btn" id="open-toc-btn" aria-label="Open Contents">☰ Contents</button>
+    </div>
+  </header>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="layout">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="sidebar" id="sidebar" aria-label="Table of Contents">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Chapter Contents</span>
+        <button class="sidebar-close" id="close-toc-btn" aria-label="Close Contents">✕</button>
+      </div>
+      <nav>
+        <ul class="toc-list">
+          <li><a class="toc-link" href="#survival-key">🔑 5-Term Survival Key</a></li>
+          <li><a class="toc-link" href="#sec-10-1">10.1 Cell Cycle</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-10-1-1">10.1.1 Phases of Cell Cycle</a></li>
+          <li><a class="toc-link" href="#sec-10-2">10.2 M Phase (3D Mitosis)</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-10-2-1">10.2.1 Prophase</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-10-2-2">10.2.2 Metaphase</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-10-2-3">10.2.3 Anaphase</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-10-2-4">10.2.4 Telophase</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-10-2-5">10.2.5 Cytokinesis</a></li>
+          <li><a class="toc-link" href="#sec-10-3">10.3 Significance of Mitosis</a></li>
+          <li><a class="toc-link" href="#sec-10-4">10.4 Meiosis (1&rarr;2&rarr;4 Map)</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-10-4-1">10.4.1 Meiosis I (L–Z–P–D–D)</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-10-4-2">10.4.2 Meiosis II</a></li>
+          <li><a class="toc-link" href="#sec-10-5">10.5 Significance of Meiosis</a></li>
+          <li><a class="toc-link" href="#synthesis">📊 Master Synthesis &amp; Recall Test</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="hero">
+        <div class="hero-kicker">Class 11 Biology • NCERT Chapter 10 • CBSE &amp; NEET</div>
+        <h1>Cell Cycle and Cell Division</h1>
+        <p class="hero-subtitle">Complete Self-Contained Mastery Notes — NCERT-Exact + Beginner-Proof Visual Edition</p>
+      </div>
+
+      <!-- Safety Rule Callout -->
+      <div class="callout callout-info">
+        <div class="callout-title">How to Read These Notes Safely for NEET &amp; CBSE</div>
+        <ul>
+          <li><strong>Plain &amp; bold text = 100% NCERT Class 11 Chapter 10</strong> (including exact <strong>NCERT figure labels</strong>, marked like <span class="fig-tag">Fig. 10.1</span>).</li>
+          <li><span class="extra-ctx">[Extra Context: ...]</span> / <span class="extra-ctx">[Ch. 3 / Ch. 8 Link: ...]</span> tags and <em>italicised intuition / "Why" notes</em> = <strong>non-NCERT clarity aids</strong> added so you understand <em>why</em> every stage works without mistaking them for verbatim NCERT claims in NEET Statement I/II questions.</li>
+          <li>Every stage opens with a <strong>1-line plain-English role</strong> before zooming into NCERT details and exam traps.</li>
+        </ul>
+      </div>
+
+      <!-- 5-Term Survival Key -->
+      <section id="survival-key">
+        <h2>🔑 5-Term Survival Key <em>(Read This Once — Unlocks the Entire Chapter!)</em></h2>
+        <ol>
+          <li><strong>Diploid (2n) vs. Haploid (n):</strong> <em>The symbol <strong>n</strong> represents <strong>one complete haploid set</strong> of chromosomes. A <strong>haploid (n)</strong> cell has one single set (e.g., human gametes: n = 23). A <strong>diploid (2n)</strong> cell has two sets—one maternal set from the mother + one paternal set from the father (e.g., human body cells: 2n = 46, or 23 pairs).</em></li>
+          <li><strong>Homologous vs. Non-Homologous Chromosomes:</strong> <em>Two chromosomes form a <strong>homologous pair</strong> if one came from the mother and one from the father AND they match in <strong>length, centromere position, and genes for the same traits</strong> at identical positions (though they may carry different versions/alleles, e.g., tall vs. dwarf). By contrast, Chromosome 1 and Chromosome 2 carry completely different genes—they are <strong>non-homologous</strong> and never pair up.</em></li>
+          <li><strong>Chromosome Number vs. DNA Content (C):</strong> <em>This is the #1 NEET numerical rule!</em>
+            <ul>
+              <li><strong>To count Chromosome Number:</strong> <strong>Count the centromeres!</strong> A single-chromatid chromosome (<code>|</code>) has 1 centromere = <strong>1 chromosome</strong>. After <em>S</em> phase, a two-chromatid chromosome (<code>X</code>) STILL has only 1 centromere = <strong>STILL 1 chromosome</strong>!</li>
+              <li><strong>To count DNA Content (C):</strong> <strong>1C = the total DNA content of one haploid set (n) of unreplicated chromosomes</strong> <em>(remember: each chromatid is <strong>one double-stranded DNA molecule</strong>)</em>. For example, in onion (n = 8, 2n = 16): 1C = 8 DNA molecules, 2C = 16 DNA molecules, and 4C = 32 DNA molecules! When each <code>|</code> duplicates into <code>X</code> during <em>S</em> phase, DNA content <strong>doubles (2C &rarr; 4C)</strong> even though the chromosome number stays unchanged!</li>
+            </ul>
+          </li>
+          <li><strong>Karyokinesis vs. Cytokinesis:</strong> <em>Karyon = nucleus, kyto = cell/cytoplasm, kinesis = movement/division.</em> So <strong>karyokinesis</strong> = nuclear division, and <strong>cytokinesis</strong> = cytoplasmic division.</li>
+          <li><strong>Equational vs. Reductional Division:</strong> <strong>Mitosis</strong> is <em>equational</em> (2n &rarr; 2n or n &rarr; n, chromosome number stays equal). <strong>Meiosis</strong> is <em>reductional</em> (2n &rarr; n, chromosome number is halved).</li>
+        </ol>
+      </section>
+
+      <!-- 10.1 -->
+      <section id="sec-10-1">
+        <h2>10.1 Cell Cycle</h2>
+        <ul>
+          <li><strong>Starting Point of Life:</strong> All organisms—even the largest—start life from a <strong>single cell</strong>. <strong>Growth and reproduction</strong> are characteristics of cells, indeed of all living organisms.</li>
+          <li>All cells reproduce by dividing into two (<strong>one parental cell &rarr; two daughter cells</strong>). Repeated cycles of growth and division allow a single cell to build a structure of millions of cells.</li>
+          <li><strong>Coordination Rule:</strong> During cell division, <strong>DNA replication</strong> and <strong>cell growth</strong> also occur in a <strong>coordinated way</strong> to ensure correct division and progeny cells containing <strong>intact genomes</strong> <em>(complete, undamaged sets of DNA)</em>.</li>
+          <li><strong>Definition of Cell Cycle:</strong> The sequence of events by which a cell <strong>duplicates its genome</strong>, <strong>synthesises the other constituents of the cell</strong>, and eventually <strong>divides into two daughter cells</strong>.</li>
+        </ul>
+
+        <div class="callout callout-ar">
+          <strong>⭐ High-Yield Assertion–Reason Line:</strong> <em><strong>"Although cell growth (in terms of cytoplasmic increase) is a continuous process, DNA synthesis occurs only during one specific stage in the cell cycle."</strong></em>
+        </div>
+
+        <ul>
+          <li>The replicated chromosomes (DNA) are then distributed to daughter nuclei by a complex series of events during cell division. These events are themselves <strong>under genetic control</strong>.</li>
+        </ul>
+
+        <!-- 10.1.1 -->
+        <h3 id="sec-10-1-1">10.1.1 Phases of Cell Cycle</h3>
+        <ul>
+          <li><strong>Typical Duration:</strong> Illustrated by <strong>human cells in culture</strong>, which divide once approximately every <strong>24 hours</strong> (<span class="fig-tag">Fig. 10.1</span>).</li>
+          <li><strong>Duration Varies by Organism &amp; Cell Type:</strong> <strong>Yeast</strong>, for example, progresses through the cell cycle in only about <strong>90 minutes</strong>.</li>
+          <li><strong>Two Basic Phases:</strong>
+            <ol>
+              <li><strong>Interphase:</strong> The phase between two successive M phases. Lasts <strong>more than 95%</strong> of the duration of the cell cycle <em>(~23 hours out of 24 in human cells)</em>.
+                <ul>
+                  <li>Often called the <strong>resting phase</strong>, <em>not because the cell is idle, but because no visible division is occurring under a light microscope!</em> In fact, it is the busy preparation time where the cell undergoes both <strong>cell growth</strong> and <strong>DNA replication</strong> in an orderly manner.</li>
+                </ul>
+              </li>
+              <li><strong>M Phase (Mitosis Phase):</strong> The phase when <strong>actual cell division</strong> (mitosis) occurs. In a 24-hour human cell cycle, cell division proper lasts for only about <strong>an hour</strong> <em>(&lt;5% of the cycle)</em>.
+                <ul>
+                  <li>Starts with nuclear division (<strong>karyokinesis</strong> — separation of daughter chromosomes) and usually ends with cytoplasmic division (<strong>cytokinesis</strong>).</li>
+                </ul>
+              </li>
+            </ol>
+          </li>
+        </ul>
+
+        <!-- D3 DIAGRAM 1: PROPORTIONAL CELL CYCLE WHEEL (FIG. 10.1) -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Proportional Cell Cycle Wheel — Interphase (&gt;95%) vs. M Phase (&lt;5%) (NCERT Fig. 10.1)</h4>
+            <span class="lib-tag">D3.js Interactive Arc Chart</span>
+          </div>
+          <div class="diagram-body" id="d3-cellcycle"></div>
+          <div class="diagram-info-bar" id="info-cellcycle">
+            <strong>Inspect:</strong> Hover or tap any phase arc (G<sub>1</sub>, S, G<sub>2</sub>, M Phase, or the G<sub>0</sub> exit branch) to inspect its duration, DNA content, and NCERT events!
+          </div>
+        </div>
+
+        <h4>The 3 Sub-Phases of Interphase + G<sub>0</sub> Stage <em>(Assuming a Diploid Parent Cell at 2n, 2C)</em></h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>1-Line Role</th>
+                <th class="td-center">DNA Replication?</th>
+                <th class="td-center">DNA Content (C)</th>
+                <th class="td-center">Chromosome No.</th>
+                <th>Key NCERT Events</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>G<sub>1</sub> Phase</strong> <em>(Gap 1)</em></td>
+                <td>Growth gap between mitosis &amp; DNA copying</td>
+                <td class="td-center"><strong>No</strong></td>
+                <td class="td-center">2C</td>
+                <td class="td-center">2n</td>
+                <td><strong>Metabolically active</strong>; continuously <strong>grows</strong>, does <strong>not</strong> replicate DNA</td>
+              </tr>
+              <tr>
+                <td><strong>S Phase</strong> <em>(Synthesis)</em></td>
+                <td>DNA copying &amp; centriole duplication</td>
+                <td class="td-center"><strong>YES</strong></td>
+                <td class="td-center"><strong>2C &rarr; 4C</strong> <em>(doubles)</em></td>
+                <td class="td-center"><strong>2n</strong> <em>(NO increase!)</em></td>
+                <td>DNA synthesis in <strong>nucleus</strong>; in <strong>animal cells</strong>, <strong>centriole duplicates in cytoplasm</strong></td>
+              </tr>
+              <tr>
+                <td><strong>G<sub>2</sub> Phase</strong> <em>(Gap 2)</em></td>
+                <td>Final prep before mitosis</td>
+                <td class="td-center"><strong>No</strong></td>
+                <td class="td-center">4C</td>
+                <td class="td-center">2n</td>
+                <td><strong>Proteins are synthesised</strong> in preparation for mitosis; <strong>cell growth continues</strong></td>
+              </tr>
+              <tr>
+                <td><strong>G<sub>0</sub> Stage</strong> <em>(Quiescent)</em></td>
+                <td>Exit from active division</td>
+                <td class="td-center"><strong>No</strong></td>
+                <td class="td-center">2C</td>
+                <td class="td-center">2n</td>
+                <td>Cells <strong>exit G<sub>1</sub></strong> into an <strong>inactive stage</strong>; <strong>remain metabolically active</strong>, do <strong>not proliferate unless called on</strong> (e.g., <strong>adult animal heart cells</strong>; repair after <strong>injury/cell death</strong>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>⚠️ Classic NEET Statement Trap on G<sub>0</sub>:</strong> NCERT calls G<sub>0</sub> an <strong>"inactive stage"</strong> <em>(meaning inactive for cell division)</em>, and immediately adds that cells in G<sub>0</sub> <strong>remain metabolically active</strong>! Also note NCERT specifies <strong>adult animals</strong> when stating <strong>heart cells</strong> do not appear to exhibit division <em>(embryonic heart cells do divide)</em>.
+        </div>
+
+        <!-- SOLVED NCERT IN-TEXT QUESTIONS + D3 S-PHASE VISUAL -->
+        <div class="callout callout-info">
+          <div class="callout-title">⭐ Two Solved NCERT In-Text Conceptual Questions (Section 10.1.1)</div>
+          <p><strong>Question 1 (Onion Root Tip Numerical):</strong> <em>An onion root tip cell has <strong>16 chromosomes</strong> (2n = 16). How many chromosomes will it have at G<sub>1</sub>, after S, and after M phase? And what will be its DNA content at G<sub>1</sub>, after S, and at G<sub>2</sub>, if DNA content after M phase is 2C?</em></p>
+          <ul>
+            <li><strong>Chromosome number:</strong> G<sub>1</sub> = <strong>16</strong> &rarr; after S = <strong>16</strong> &rarr; after M = <strong>16</strong> <em>(per daughter cell; note that during <strong>Anaphase</strong> inside the single undivided cell, centromere splitting transiently doubles the count to <strong>32</strong> before cytokinesis splits it back into 16 + 16!)</em>.</li>
+            <li><strong>DNA content:</strong> G<sub>1</sub> = <strong>2C</strong> &rarr; after S = <strong>4C</strong> &rarr; at G<sub>2</sub> = <strong>4C</strong> <em>(returns to 2C per daughter cell after M phase)</em>.</li>
+          </ul>
+          <p style="margin-top: 12px;"><strong>Question 2 (Plants vs. Animals Growth &amp; Meristems):</strong> <em>Do all cells in plants and animals divide all their lives? Which higher-plant tissues divide throughout life, and do animals have similar meristematic tissues?</em></p>
+          <ul>
+            <li><strong>Answer:</strong> No—not all cells divide continuously. In <strong>higher plants</strong>, specialised <strong>meristematic tissues</strong> (located at the <strong>apical and lateral cambium</strong>, Section 10.3) divide continuously for lifelong growth. <strong>Animals do NOT have localised meristematic tissues</strong>; instead, specific populations (upper epidermis, gut lining, blood cells) divide continually for repair, while cells like adult heart cells exit to G<sub>0</sub>.</li>
+          </ul>
+        </div>
+
+        <!-- D3 DIAGRAM 2: S-PHASE DNA DOUBLING VS CHROMOSOME NUMBER -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Why DNA Doubles (2C &rarr; 4C) While Chromosome Number Stays 2n in S Phase</h4>
+            <span class="lib-tag">D3.js Centromere Counter</span>
+          </div>
+          <div class="diagram-body" id="d3-sphase"></div>
+          <div class="diagram-info-bar">
+            <strong>Rule of Thumb:</strong> Always count <strong>orange centromeres</strong> for Chromosome Number, and count <strong>blue chromatid DNA molecules</strong> for DNA Content (C)!
+          </div>
+        </div>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">⚠️ Ploidy &amp; Mitosis Trap (Animals vs. Plants)</div>
+          <ul>
+            <li><strong>In Animals:</strong> Mitotic cell division is seen <strong>only in diploid somatic cells</strong> <em>(body cells)</em> — <strong>WITH A FEW EXCEPTIONS</strong> where <strong>haploid cells divide by mitosis</strong>, e.g., <strong>male honey bees</strong> <em>(drones)</em>.</li>
+            <li><strong>In Plants:</strong> Plants show mitotic divisions in <strong>BOTH haploid and diploid cells</strong> <span class="extra-ctx">[Ch. 3 Link: e.g., haploid gametophyte stages in bryophytes, pteridophytes, gymnosperms, and angiosperms divide by mitosis]</span>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 10.2 -->
+      <section id="sec-10-2">
+        <h2>10.2 M Phase (Mitosis)</h2>
+        <div class="callout-role"><strong>1-Line Role:</strong> The <strong>most dramatic period</strong> of the cell cycle—a major reorganisation of virtually all cellular components producing <strong>two genetically identical daughter cells</strong>.</div>
+        <ul>
+          <li>Called <strong>equational division</strong> because chromosome number in parent and progeny cells remains <strong>equal</strong> (2n &rarr; 2n or n &rarr; n).</li>
+          <li>Divided for convenience into <strong>4 stages of nuclear division (karyokinesis)</strong> <em>(Mnemonic: <strong>P–M–A–T</strong>)</em>: <strong>Prophase, Metaphase, Anaphase, Telophase</strong>.
+            <ul>
+              <li><strong>⚠️ Important NCERT Caveat:</strong> <em>Cell division is a <strong>progressive (continuous) process</strong>, and very clear-cut lines cannot be drawn between various stages.</em></li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- THREE.JS 3D INTERACTIVE MITOSIS STAGE EXPLORER -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Interactive 3D Mitosis Stage Explorer (Drag 360° &amp; Step Through P–M–A–T)</h4>
+            <span class="lib-tag">Three.js WebGL 3D</span>
+          </div>
+          <div class="viz-controls">
+            <button class="viz-btn active" data-stage="0">1. Prophase</button>
+            <button class="viz-btn" data-stage="1">2. Metaphase</button>
+            <button class="viz-btn" data-stage="2">3. Anaphase</button>
+            <button class="viz-btn" data-stage="3">4. Telophase</button>
+            <button class="viz-btn" id="btn-mitosis-play">▶ Auto-Play Cycle</button>
+            <button class="viz-btn" id="btn-mitosis-spin">⏸ Pause Spin</button>
+            <button class="viz-btn" id="btn-mitosis-reset">↺ Reset View</button>
+          </div>
+          <div id="three-mitosis-wrap" aria-label="Interactive 3D Mitosis Stages"></div>
+          <div class="diagram-info-bar" id="info-three-mitosis">
+            <strong>Prophase (3D):</strong> Chromatin condenses into 2-chromatid chromosomes; duplicated centrosomes move to opposite poles radiating asters while nuclear envelope dissolves.
+          </div>
+        </div>
+
+        <!-- 10.2.1 -->
+        <h3 id="sec-10-2-1">10.2.1 Prophase (<span class="fig-tag">Fig. 10.2 a</span>: <em>Early Prophase</em> &amp; <em>Late Prophase</em>)</h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> DNA packs up into visible chromosomes, the mitotic spindle begins assembling, and the nuclear envelope &amp; organelles vanish to clear the workspace.</div>
+        <ul>
+          <li>First stage of karyokinesis; follows S and G<sub>2</sub> phases <em>(where newly formed DNA molecules are <strong>not distinct but intertwined</strong>)</em>.</li>
+          <li><strong>Early vs. Late Prophase (<span class="fig-tag">Fig. 10.2 a</span>):</strong>
+            <ul>
+              <li><strong>Early Prophase:</strong> <strong>Initiation of condensation</strong> of chromosomal material &rarr; chromatin starts untangling into thread-like strands while the nuclear envelope is still intact and duplicated centrosomes begin separating.</li>
+              <li><strong>Late Prophase (Completion of Prophase):</strong>
+                <ol>
+                  <li>Chromosomal material condenses into compact mitotic chromosomes, each seen as <strong>two chromatids attached together at the centromere</strong>.</li>
+                  <li><strong>Centrosome</strong> <em>(duplicated during S phase)</em> moves toward <strong>opposite poles</strong>, radiating out <strong>microtubules called asters</strong> <em>(star-like rays)</em>. <strong>Two asters + spindle fibres = Mitotic apparatus</strong>.</li>
+                  <li><strong>Spindle Assembly:</strong> Initiation of assembly of the mitotic spindle is aided by <strong>microtubules</strong> and <strong>proteinaceous components of the cell cytoplasm</strong>.
+                    <ul>
+                      <li><span class="extra-ctx">[Extra Context — Reconciling Ch. 8: Almost all higher plant cells lack centrosomes/centrioles, yet still assemble a mitotic spindle from cytoplasmic microtubules without asters—called anastral mitosis.]</span></li>
+                    </ul>
+                  </li>
+                </ol>
+              </li>
+            </ul>
+          </li>
+          <li><strong>End of Prophase (Under Microscope):</strong> Cells do <strong>NOT</strong> show:
+            <ol>
+              <li><strong>Golgi complexes</strong></li>
+              <li><strong>Endoplasmic reticulum (ER)</strong></li>
+              <li><strong>Nucleolus</strong></li>
+              <li><strong>Nuclear envelope</strong></li>
+            </ol>
+          </li>
+        </ul>
+
+        <!-- 10.2.2 -->
+        <h3 id="sec-10-2-2">10.2.2 Metaphase (<span class="fig-tag">Fig. 10.2 b</span>: <em>Transition to Metaphase</em> &amp; <em>Metaphase</em>)</h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Fully condensed chromosomes hook onto spindle fibres and line up neatly in one flat equatorial plane.</div>
+        <ul>
+          <li><strong>Transition to Metaphase (<span class="fig-tag">Fig. 10.2 b</span>):</strong> <strong>Complete disintegration of the nuclear envelope</strong> marks the start of metaphase &rarr; chromosomes spread through the cytoplasm and spindle fibres begin capturing their kinetochores.</li>
+          <li><strong>⭐ BEST Stage to Study Chromosome Morphology:</strong> By this stage, <strong>condensation of chromosomes is completed</strong>, making them clearly observable under a microscope.</li>
+          <li><strong>Metaphase Chromosome Structure:</strong> Made of <strong>two sister chromatids</strong> held together by the <strong>centromere</strong>.
+            <ul>
+              <li><strong>Kinetochores:</strong> Small <strong>disc-shaped structures</strong> on the surface of centromeres serving as <strong>attachment sites for spindle fibres</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>Alignment at Metaphase Plate:</strong> One chromatid connects via its kinetochore to spindle fibres from <strong>one pole</strong>, and its sister chromatid connects via its kinetochore to spindle fibres from the <strong>opposite pole</strong>. The equatorial plane of alignment = <strong>metaphase plate</strong>.</li>
+          <li><strong>Two Key Features (NCERT Summary):</strong>
+            <ol>
+              <li><strong>Spindle fibres attach to kinetochores</strong> of chromosomes.</li>
+              <li>Chromosomes move to the spindle equator and align along the <strong>metaphase plate</strong> through spindle fibres to both poles.</li>
+            </ol>
+          </li>
+        </ul>
+
+        <!-- 10.2.3 -->
+        <h3 id="sec-10-2-3">10.2.3 Anaphase (<span class="fig-tag">Fig. 10.2 c</span>)</h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Centromeres split simultaneously and separated chromatids are pulled to opposite poles.</div>
+        <ul>
+          <li><strong>Onset &amp; Temporary Doubling:</strong> Each chromosome at the metaphase plate <strong>splits simultaneously</strong>. The two separated sister chromatids are now called <strong>daughter chromosomes</strong> of the future daughter nuclei!
+            <ul>
+              <li><em>Why the chromosome count temporarily doubles inside the cell: Remember the centromere rule! Once each centromere splits, one 2-chromatid chromosome instantly becomes TWO independent 1-chromatid chromosomes. Thus, inside the undivided Anaphase cell, chromosome number briefly doubles (e.g., 16 &rarr; 32) until cytokinesis halves it back to 16 per daughter cell!</em></li>
+            </ul>
+          </li>
+          <li><strong>Posture During Migration:</strong> As each chromosome moves away from the equatorial plate, its <strong>centromere remains directed toward the pole (at the leading edge)</strong>, with the <strong>arms trailing behind</strong> <span class="extra-ctx">[Ch. 8 Link: produces V-shaped (Metacentric), L-shaped (Sub-metacentric), J-shaped (Acrocentric), or I-shaped (Telocentric) chromosomes]</span>.</li>
+          <li><strong>Two Key Events (NCERT Summary):</strong>
+            <ol>
+              <li><strong>Centromeres split and chromatids separate.</strong></li>
+              <li><strong>Chromatids move to opposite poles.</strong></li>
+            </ol>
+          </li>
+        </ul>
+
+        <!-- 10.2.4 -->
+        <h3 id="sec-10-2-4">10.2.4 Telophase (<span class="fig-tag">Fig. 10.2 d</span>)</h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Exact reverse of Prophase—chromosomes uncoil at both poles and two new daughter nuclei reform.</div>
+        <ul>
+          <li>Final stage of karyokinesis. Chromosomes at respective poles <strong>decondense</strong> and <strong>lose their individuality</strong> <em>(individual chromosomes can no longer be seen; chromatin collects at each pole)</em>.</li>
+          <li><strong>Three Key Events (NCERT Summary):</strong>
+            <ol>
+              <li>Chromosomes cluster at opposite spindle poles and lose identity as discrete elements.</li>
+              <li><strong>Nuclear envelope develops</strong> around chromosome clusters at each pole, forming <strong>two daughter nuclei</strong>.</li>
+              <li><strong>Nucleolus, Golgi complex, and ER reform.</strong></li>
+            </ol>
+          </li>
+        </ul>
+
+        <!-- D3 DIAGRAM 3: CONSISTENT 2-CHROMOSOME MITOSIS PROGRESSION -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Consistent 2-Chromosome Mitosis Progression (1. Prophase &rarr; 2. Metaphase &rarr; 3. Anaphase &rarr; 4. Telophase)</h4>
+            <span class="lib-tag">D3.js 4-Panel Schematic</span>
+          </div>
+          <div class="diagram-body" id="d3-mitosis"></div>
+          <div class="diagram-info-bar" id="info-mitosis">
+            <strong>Track the Count:</strong> Strictly <strong>2 chromosomes</strong> in Prophase &amp; Metaphase &rarr; briefly <strong>4 daughter chromosomes</strong> inside 1 cell in Anaphase &rarr; <strong>2 per daughter nucleus</strong> in Telophase!
+          </div>
+        </div>
+
+        <!-- 10.2.5 -->
+        <h3 id="sec-10-2-5">10.2.5 Cytokinesis (<span class="fig-tag">Fig. 10.2 e</span>: <em>Interphase — shows the two newly separated daughter cells entering interphase</em>)</h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Physical division of cytoplasm following karyokinesis into two separate daughter cells.</div>
+        <ul>
+          <li><em>Why Animal and Plant Cytokinesis Differ: Soft animal membranes can pinch inward; plant cells are enclosed by a <strong>relatively inextensible (rigid) cell wall</strong>, so they must build a new dividing wall from the centre outward!</em></li>
+        </ul>
+
+        <!-- D3 DIAGRAM 4: ANIMAL FURROW VS PLANT CELL-PLATE -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Animal Cell Furrow (Outside &rarr; In) vs. Plant Cell-Plate (Centre &rarr; Out)</h4>
+            <span class="lib-tag">D3.js Interactive Comparison</span>
+          </div>
+          <div class="diagram-body" id="d3-cytokinesis"></div>
+          <div class="diagram-info-bar" id="info-cytokinesis">
+            <strong>Inspect:</strong> Hover or tap Animal Cell or Plant Cell to contrast centripetal furrow cleavage vs. centrifugal cell-plate formation.
+          </div>
+        </div>
+
+        <h4>Comparison Table 1: Animal Cell vs. Plant Cell Cytokinesis</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Animal Cell Cytokinesis</th>
+                <th>Plant Cell Cytokinesis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Mechanism</strong></td>
+                <td>Appearance of a <strong>furrow in the plasma membrane</strong> that deepens and joins in the centre</td>
+                <td>Wall formation begins in the centre with a <strong>simple precursor</strong> called the <strong>cell-plate</strong>, growing outward to meet existing lateral walls</td>
+              </tr>
+              <tr>
+                <td><strong>Direction</strong></td>
+                <td><strong>Outside &rarr; Inside</strong> <span class="extra-ctx">[Extra Context: Centripetal]</span></td>
+                <td><strong>Centre &rarr; Outward</strong> <span class="extra-ctx">[Extra Context: Centrifugal]</span></td>
+              </tr>
+              <tr>
+                <td><strong>Middle Lamella</strong></td>
+                <td>Absent</td>
+                <td>The <strong>cell-plate</strong> represents the <strong>middle lamella</strong> between the walls of two adjacent cells</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul>
+          <li><strong>Organelle Distribution:</strong> During cytoplasmic division, organelles like <strong>mitochondria and plastids get distributed</strong> between the two daughter cells.</li>
+          <li><strong>Syncytium <em>(Exception — Very High Yield!)</em>:</strong> In some organisms, <strong>karyokinesis is NOT followed by cytokinesis</strong> &rarr; a <strong>multinucleate condition</strong> arises leading to the formation of a <strong>syncytium</strong>, e.g., <strong>liquid endosperm in coconut</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- 10.3 -->
+      <section id="sec-10-3">
+        <h2>10.3 Significance of Mitosis</h2>
+        <ul>
+          <li>Mitosis (equational division) is usually restricted to diploid cells only; <em>however, in <strong>some lower plants</strong> and in <strong>some social insects</strong>, haploid cells also divide by mitosis</em>.</li>
+          <li>Mitosis <strong>usually</strong> results in the production of diploid daughter cells with an <strong>identical genetic complement</strong>.</li>
+          <li><strong>Major Biological Roles:</strong>
+            <ol>
+              <li><strong>Growth of multicellular organisms:</strong> Cell growth disturbs the <strong>ratio between the nucleus and the cytoplasm (nucleo-cytoplasmic ratio)</strong> <em>(cytoplasmic volume expands faster than a single nucleus can efficiently regulate)</em> &rarr; it becomes essential for the cell to divide to <strong>restore the nucleo-cytoplasmic ratio</strong>.</li>
+              <li><strong>Cell repair:</strong> Very significant contribution—cells of the <strong>upper layer of the epidermis</strong>, <strong>cells of the lining of the gut</strong>, and <strong>blood cells</strong> are constantly being replaced by mitosis.</li>
+              <li><strong>Continuous growth of plants throughout life:</strong> Mitotic divisions in <strong>meristematic tissues — the apical and the lateral cambium</strong> — enable lifelong growth.</li>
+            </ol>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 10.4 -->
+      <section id="sec-10-4">
+        <h2>10.4 Meiosis <em>(Reduction Division)</em></h2>
+        <div class="callout-role"><strong>1-Line Role:</strong> Specialised two-step division in sexually reproducing organisms that <strong>reduces chromosome number by half</strong> (2n &rarr; n) to produce <strong>four haploid daughter cells</strong>.</div>
+        <ul>
+          <li><strong>Why Meiosis Exists:</strong> Sexual reproduction fuses two gametes; meiosis ensures production of the <strong>haploid (n) phase</strong> in the life cycle, whereas <strong>fertilisation restores the diploid (2n) phase</strong>. Occurs during <strong>gametogenesis</strong> in plants and animals <span class="extra-ctx">[Ch. 3 Link: in most plants, meiosis first forms haploid spores (sporogenesis), which then divide by mitosis to produce gametes]</span>.</li>
+        </ul>
+
+        <h4>4 Key Features of Meiosis <em>(NCERT Summary List)</em></h4>
+        <ol>
+          <li>Involves <strong>two sequential cycles</strong> of nuclear and cell division (<strong>Meiosis I</strong> and <strong>Meiosis II</strong>), <strong>but ONLY a SINGLE cycle of DNA replication</strong>.</li>
+          <li>Meiosis I is initiated after parental chromosomes replicate to produce identical sister chromatids at the <strong>S phase</strong>.</li>
+          <li>Involves <strong>pairing of homologous chromosomes</strong> and <strong>recombination between non-sister chromatids of homologous chromosomes</strong>.</li>
+          <li><strong>Four haploid cells</strong> are formed at the end of Meiosis II.</li>
+        </ol>
+
+        <!-- CYTOSCAPE.JS INTERACTIVE 1 -> 2 -> 4 MEIOSIS LINEAGE NETWORK -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Complete Meiosis Lineage Map (1 Cell &rarr; 2 Dyad Cells &rarr; 4 Haploid Tetrad Cells)</h4>
+            <span class="lib-tag">Cytoscape.js Interactive Network</span>
+          </div>
+          <div class="viz-controls">
+            <button class="viz-btn" id="btn-cy-meiosis-fit">⌖ Fit Graph</button>
+            <button class="viz-btn" id="btn-cy-meiosis-anim">▶ Animate 1 &rarr; 2 &rarr; 4 Reduction</button>
+          </div>
+          <div id="cy-meiosis" aria-label="Meiosis 1 to 2 to 4 Lineage Graph"></div>
+          <div class="diagram-info-bar" id="info-cy-meiosis">
+            <strong>Inspect:</strong> Tap any cell node to view its exact ploidy (2n vs. n), DNA content (4C &rarr; 2C &rarr; 1C), and NCERT stage details.
+          </div>
+        </div>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">⚠️ Watch Out — Two Different Meanings of "Tetrad" in Chapter 10!</div>
+          <ol>
+            <li><strong>In Prophase I (Zygotene/Pachytene):</strong> <strong>Tetrad</strong> = <strong>4 chromatids</strong> of a single synapsed homologous pair (1 bivalent).</li>
+            <li><strong>In Telophase II (End of Meiosis II):</strong> <strong>Tetrad of cells</strong> = <strong>4 haploid daughter cells</strong> formed after cytokinesis II.</li>
+          </ol>
+        </div>
+
+        <!-- 10.4.1 -->
+        <h3 id="sec-10-4-1">10.4.1 Meiosis I (<span class="fig-tag">Fig. 10.3</span>) — <em>The Reductional Division</em></h3>
+
+        <h4>1. Prophase I <em>(Typically <strong>longer and more complex</strong> than mitotic prophase)</em></h4>
+        <p>Subdivided into <strong>5 phases based on chromosomal behaviour</strong> <em>(Mnemonic: <strong>L–Z–P–D–D</strong> — "<strong>L</strong>azy <strong>Z</strong>ebra <strong>P</strong>lays <strong>D</strong>rums <strong>D</strong>aily")</em>:</p>
+        <ol>
+          <li><strong>Leptotene:</strong>
+            <ul>
+              <li>Chromosomes become <strong>gradually visible under the light microscope</strong>; <strong>compaction</strong> continues throughout leptotene.</li>
+            </ul>
+          </li>
+          <li><strong>Zygotene:</strong>
+            <ul>
+              <li>Homologous chromosomes start pairing together &rarr; <strong>synapsis</strong>.</li>
+              <li>Electron micrographs show synapsis is accompanied by formation of a complex structure called the <strong>synaptonemal complex</strong> <em>(protein zipper holding homologues together)</em>.</li>
+              <li>Complex formed by a pair of synapsed homologous chromosomes = <strong>bivalent</strong> or <strong>tetrad</strong> <em>(formed here, though <strong>clearly visible</strong> at the next stage — pachytene!)</em>.</li>
+            </ul>
+            <div class="formula-box">
+              ⭐ NEET Formula (Zygotene / Pachytene / Metaphase I):<br />
+              Bivalents = Tetrads = n &nbsp;|&nbsp; Chromosomes = 2n &nbsp;|&nbsp; Chromatids = 4n<br />
+              <span style="font-size:0.84rem; font-weight:500; color:#475569;">Worked Example (2n = 16): 8 bivalents = 8 tetrads = 16 chromosomes = 32 chromatids</span>
+            </div>
+          </li>
+          <li><strong>Pachytene:</strong> <em>(First two stages are relatively short-lived compared to pachytene).</em>
+            <ul>
+              <li>The <strong>four chromatids</strong> of each bivalent become <strong>distinct and clearly appear as tetrads</strong>.</li>
+              <li>Characterised by appearance of <strong>recombination nodules</strong> — the exact sites where <strong>crossing over</strong> occurs between <strong>non-sister chromatids of homologous chromosomes</strong>.</li>
+              <li><strong>Crossing over:</strong> Exchange of genetic material between two homologous chromosomes; an <strong>enzyme-mediated process</strong> involving the enzyme <strong>recombinase</strong>.</li>
+              <li>Leads to <strong>recombination</strong> of genetic material; <strong>completed by the end of pachytene</strong>, leaving chromosomes <strong>linked at the sites of crossing over</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>Diplotene:</strong>
+            <ul>
+              <li>Beginning recognised by <strong>dissolution of the synaptonemal complex</strong> and the tendency of recombined homologous chromosomes of bivalents to <strong>separate from each other EXCEPT at the sites of crossovers</strong>.</li>
+              <li>These <strong>X-shaped structures</strong> are called <strong>chiasmata</strong> (sing. <em>chiasma</em>).</li>
+              <li><strong>⭐ High-Yield NEET Fact:</strong> In <strong>oocytes of some vertebrates</strong>, diplotene can last for <strong>months or years</strong>!</li>
+            </ul>
+          </li>
+          <li><strong>Diakinesis:</strong>
+            <ul>
+              <li>Final stage of meiotic Prophase I; marked by <strong>terminalisation of chiasmata</strong> <em>(chiasmata shift toward chromosome tips)</em>.</li>
+              <li>Chromosomes are <strong>fully condensed</strong> and the <strong>meiotic spindle is assembled</strong> to prepare homologous chromosomes for separation.</li>
+              <li>By the end of diakinesis, <strong>nucleolus disappears</strong> and <strong>nuclear envelope breaks down</strong>.</li>
+              <li>Diakinesis represents <strong>transition to metaphase</strong>.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h4>Comparison Table 2: The 5 Sub-Stages of Prophase I (<code>L–Z–P–D–D</code>)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sub-Stage</th>
+                <th>Defining Event</th>
+                <th>Key Structure / Enzyme</th>
+                <th>Exam Trigger Phrase</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Leptotene</strong></td>
+                <td>Gradual visibility &amp; <strong>compaction</strong></td>
+                <td>Condensing chromosomes</td>
+                <td>Gradually visible under light microscope</td>
+              </tr>
+              <tr>
+                <td><strong>2. Zygotene</strong></td>
+                <td>Pairing of homologues (<strong>synapsis</strong>)</td>
+                <td><strong>Synaptonemal complex</strong>; <strong>Bivalent / Tetrad</strong></td>
+                <td>Synapsis + synaptonemal complex</td>
+              </tr>
+              <tr>
+                <td><strong>3. Pachytene</strong></td>
+                <td><strong>Crossing over</strong> (non-sister chromatids)</td>
+                <td><strong>Recombination nodules</strong>; <strong>Recombinase</strong> enzyme</td>
+                <td>4 chromatids <strong>clearly appear as tetrads</strong>; crossing over completes</td>
+              </tr>
+              <tr>
+                <td><strong>4. Diplotene</strong></td>
+                <td><strong>Dissolution</strong> of synaptonemal complex</td>
+                <td><strong>X-shaped chiasmata</strong></td>
+                <td>Lasts <strong>months or years</strong> in oocytes of some vertebrates</td>
+              </tr>
+              <tr>
+                <td><strong>5. Diakinesis</strong></td>
+                <td><strong>Terminalisation of chiasmata</strong>; nuclear envelope &amp; nucleolus vanish</td>
+                <td><strong>Meiotic spindle</strong>; <strong>terminalised chiasmata</strong></td>
+                <td><strong>Transition to metaphase</strong>; fully condensed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- D3 DIAGRAM 5: 4-CHROMATID PROPHASE I + BEFORE/AFTER CROSSING OVER -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">4-Chromatid Prophase I Progression (1&rarr;2&rarr;3&rarr;4&rarr;5) &amp; Outcome of Crossing Over</h4>
+            <span class="lib-tag">D3.js Interactive 4-Chromatid Model</span>
+          </div>
+          <div class="diagram-body" id="d3-prophase1"></div>
+          <div class="diagram-info-bar" id="info-prophase1">
+            <strong>Key Colour Code:</strong> Blue = Maternal sister chromatids (1 &amp; 2); Coral/Red = Paternal sister chromatids (3 &amp; 4). Crossing over happens ONLY between <strong>non-sister chromatids (2 &amp; 3)</strong>, yielding 2 parental + 2 recombinant chromatids!
+          </div>
+        </div>
+
+        <h4>2. Metaphase I (<span class="fig-tag">Fig. 10.3</span>)</h4>
+        <ul>
+          <li><strong>Bivalent chromosomes</strong> align on the <strong>equatorial plate</strong> <em>(forming two parallel rows)</em>.</li>
+          <li>Microtubules from opposite poles attach to the <strong>kinetochore of homologous chromosomes</strong> <em>(one whole homologue connects to one pole, its partner connects to the opposite pole)</em>.</li>
+          <li><em>Why this drives genetic variation (links to 10.5): Whether the maternal or paternal homologue of each pair faces north vs. south on the equator is completely random, so parental chromosomes assort independently into daughter cells!</em></li>
+        </ul>
+
+        <h4>3. Anaphase I (<span class="fig-tag">Fig. 10.3</span>) — <em>⚠️ #1 Exam Trap!</em></h4>
+        <ul>
+          <li><strong>Homologous chromosomes separate</strong>, while <strong>sister chromatids remain associated at their centromeres</strong>!</li>
+          <li><strong>NO centromere splitting happens in Anaphase I!</strong> <em>(Whole chromosomes separate &rarr; chromosome number halves 2n &rarr; n.)</em></li>
+        </ul>
+
+        <h4>4. Telophase I (<span class="fig-tag">Fig. 10.3</span>)</h4>
+        <ul>
+          <li><strong>Nuclear membrane and nucleolus reappear</strong>; cytokinesis follows &rarr; called a <strong>dyad of cells</strong> <em>(2 haploid cells)</em>.</li>
+          <li>Although chromosomes often undergo some dispersion, they <strong>do NOT reach the extremely extended state of the interphase nucleus</strong> <em>(saves time and energy because Meiosis II starts almost immediately without DNA replication)</em>.</li>
+        </ul>
+
+        <h4>5. Interkinesis <em>(Bridge Between Meiosis I &amp; Meiosis II)</em></h4>
+        <ul>
+          <li>Stage between the two meiotic divisions; generally <strong>short-lived</strong>.</li>
+          <li><strong>⭐ Crucial Rule:</strong> <strong>There is NO replication of DNA during interkinesis.</strong> Followed by <strong>Prophase II</strong> (much simpler than Prophase I).</li>
+        </ul>
+
+        <!-- 10.4.2 -->
+        <h3 id="sec-10-4-2">10.4.2 Meiosis II (<span class="fig-tag">Fig. 10.4</span>) — <em>Resembles Normal Mitosis</em></h3>
+        <p>Initiated <strong>immediately after cytokinesis</strong>, usually before chromosomes have fully elongated. In contrast to Meiosis I, Meiosis II <strong>resembles a normal mitosis</strong>:</p>
+        <ol>
+          <li><strong>Prophase II:</strong> Nuclear membrane disappears by end of prophase II; chromosomes again become compact.</li>
+          <li><strong>Metaphase II:</strong> Chromosomes align at the equator; microtubules from opposite poles attach to the <strong>kinetochores of sister chromatids</strong>.</li>
+          <li><strong>Anaphase II:</strong> Begins with <strong>simultaneous splitting of the centromere</strong> of each chromosome <em>(which was holding sister chromatids together)</em>, allowing them to move toward opposite poles by <strong>shortening of microtubules attached to kinetochores</strong>. <em>(Like mitotic Anaphase, splitting centromeres briefly doubles the chromosome count inside each undivided dyad cell before cytokinesis II!)</em></li>
+          <li><strong>Telophase II:</strong> Meiosis ends with telophase II; two groups of chromosomes get enclosed by a <strong>nuclear envelope</strong>; <strong>cytokinesis</strong> follows resulting in a <strong>tetrad of cells</strong>, i.e., <strong>four haploid daughter cells</strong> (<span class="fig-tag">Fig. 10.4</span>).</li>
+        </ol>
+
+        <!-- D3 DIAGRAM 6: TRAP BUSTER METAPHASE I/ANAPHASE I VS METAPHASE II/ANAPHASE II -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Visual Trap Buster: Metaphase I / Anaphase I vs. Metaphase II / Anaphase II</h4>
+            <span class="lib-tag">D3.js Side-by-Side Mechanics</span>
+          </div>
+          <div class="diagram-body" id="d3-trapbuster"></div>
+          <div class="diagram-info-bar" id="info-trapbuster">
+            <strong>Core Contrast:</strong> In <strong>Meiosis I</strong>, one pole grabs each whole homologue (centromeres do NOT split). In <strong>Meiosis II</strong>, BOTH poles grab sister chromatids of the same chromosome (centromeres SPLIT simultaneously!).
+          </div>
+        </div>
+
+        <h4>Comparison Table 3: Meiosis I vs. Meiosis II</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Meiosis I</th>
+                <th>Meiosis II</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Type of Division</strong></td>
+                <td><strong>Reductional</strong> (2n &rarr; n)</td>
+                <td><strong>Equational</strong> (n &rarr; n; resembles mitosis)</td>
+              </tr>
+              <tr>
+                <td><strong>Prophase</strong></td>
+                <td>Long &amp; complex (<strong>5 sub-stages</strong>: L–Z–P–D–D); crossing over occurs</td>
+                <td>Short &amp; simple; <strong>no</strong> synapsis or crossing over</td>
+              </tr>
+              <tr>
+                <td><strong>Metaphase Alignment</strong></td>
+                <td><strong>Bivalents</strong> align; spindle attaches to kinetochores of <strong>homologues</strong></td>
+                <td>Single chromosomes align; spindle attaches to kinetochores of <strong>sister chromatids</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Anaphase Event</strong></td>
+                <td><strong>Homologous chromosomes separate</strong>; centromeres <strong>do NOT split</strong></td>
+                <td><strong>Centromeres split simultaneously</strong>; <strong>sister chromatids separate</strong> (microtubule shortening)</td>
+              </tr>
+              <tr>
+                <td><strong>Result</strong></td>
+                <td><strong>Dyad of cells</strong> (2 haploid cells)</td>
+                <td><strong>Tetrad of cells</strong> (4 haploid cells)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 10.5 -->
+      <section id="sec-10-5">
+        <h2>10.5 Significance of Meiosis</h2>
+        <ol>
+          <li><strong>Conservation of Specific Chromosome Number:</strong> Meiosis is the mechanism by which conservation of the specific chromosome number of each species is achieved across generations in sexually reproducing organisms—even though the process <em>per se</em>, <strong>paradoxically</strong>, reduces chromosome number by half <em>(restored back to 2n by fertilisation)</em>.</li>
+          <li><strong>Genetic Variability &amp; Evolution:</strong> Increases <strong>genetic variability</strong> in the population from one generation to the next <em>(via crossing over in Pachytene + independent random alignment of homologues in Metaphase I)</em> — <strong>variations are very important for the process of evolution</strong>.</li>
+        </ol>
+      </section>
+
+      <!-- MASTER SYNTHESIS -->
+      <section id="synthesis">
+        <h2>📊 Master Synthesis &amp; High-Yield Exam Toolkit</h2>
+
+        <h3>1. Comparison Table 4: Mitosis vs. Meiosis <em>(Master Contrast)</em></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Mitosis</th>
+                <th>Meiosis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Other Name</strong></td>
+                <td><strong>Equational division</strong></td>
+                <td><strong>Reductional division</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Where it Occurs</strong></td>
+                <td>Diploid somatic cells (animals, <em>except haploid male honey bees</em>); both haploid &amp; diploid cells (plants)</td>
+                <td>Specialised diploid cells during <strong>gametogenesis</strong> in plants &amp; animals <span class="extra-ctx">[Ch. 3 Link: spore formation in most plants]</span></td>
+              </tr>
+              <tr>
+                <td><strong>Divisions per 1 DNA Replication</strong></td>
+                <td><strong>1</strong> nuclear &amp; cell division</td>
+                <td><strong>2</strong> sequential divisions (<strong>Meiosis I &amp; II</strong>) after <strong>1</strong> DNA replication</td>
+              </tr>
+              <tr>
+                <td><strong>Synapsis &amp; Crossing Over</strong></td>
+                <td><strong>Absent</strong></td>
+                <td><strong>Present</strong> (Zygotene = synapsis; Pachytene = crossing over)</td>
+              </tr>
+              <tr>
+                <td><strong>Centromere Splitting</strong></td>
+                <td>Splits in <strong>Anaphase</strong></td>
+                <td>Does <strong>NOT</strong> split in Anaphase I; splits in <strong>Anaphase II</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Daughter Cells Produced</strong></td>
+                <td><strong>2</strong> cells, genetically <strong>identical</strong> to parent</td>
+                <td><strong>4</strong> haploid (n) cells, genetically <strong>variable</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Main Roles</strong></td>
+                <td>Growth, restoring nucleo-cytoplasmic ratio, cell repair, plant meristematic growth</td>
+                <td>Gamete formation, conserving species chromosome number, genetic variation for evolution</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Comparison Table 5: Complete Chromosome, Chromatid &amp; DNA (C) Numerical Solver</h3>
+        <p><em>Worked example for a diploid parent cell starting with <strong>2n = 16 chromosomes</strong>, <strong>16 DNA-molecule units</strong>, <strong>2C DNA</strong> at G<sub>1</sub>:</em></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Stage <em>(Counts = Per Single Cell)</em></th>
+                <th class="td-center">Mitosis: Chrom.</th>
+                <th class="td-center">Mitosis: Chromatids&dagger;</th>
+                <th class="td-center">Mitosis: DNA</th>
+                <th class="td-center">Meiosis: Chrom.</th>
+                <th class="td-center">Meiosis: Chromatids&dagger;</th>
+                <th class="td-center">Meiosis: DNA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>G<sub>1</sub> Phase</strong></td>
+                <td class="td-center">16 (2n)</td>
+                <td class="td-center">16</td>
+                <td class="td-center">2C</td>
+                <td class="td-center">16 (2n)</td>
+                <td class="td-center">16</td>
+                <td class="td-center">2C</td>
+              </tr>
+              <tr>
+                <td><strong>After S Phase &amp; G<sub>2</sub></strong></td>
+                <td class="td-center">16 (2n)</td>
+                <td class="td-center"><strong>32</strong></td>
+                <td class="td-center"><strong>4C</strong></td>
+                <td class="td-center">16 (2n)</td>
+                <td class="td-center"><strong>32</strong></td>
+                <td class="td-center"><strong>4C</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Prophase / Metaphase (or I)</strong></td>
+                <td class="td-center">16 (2n)</td>
+                <td class="td-center">32</td>
+                <td class="td-center">4C</td>
+                <td class="td-center">16 <em>(8 bivalents)</em></td>
+                <td class="td-center">32</td>
+                <td class="td-center">4C</td>
+              </tr>
+              <tr>
+                <td><strong>Anaphase (or Anaphase I)</strong></td>
+                <td class="td-center"><strong>32*</strong> <em>(transient!)</em></td>
+                <td class="td-center">32</td>
+                <td class="td-center">4C</td>
+                <td class="td-center">16 <em>(8/pole)</em></td>
+                <td class="td-center">32</td>
+                <td class="td-center">4C</td>
+              </tr>
+              <tr>
+                <td><strong>After Cytokinesis (or Meiosis I)</strong></td>
+                <td class="td-center"><strong>16 (2n)</strong></td>
+                <td class="td-center"><strong>16</strong></td>
+                <td class="td-center"><strong>2C</strong></td>
+                <td class="td-center"><strong>8 (n)</strong> <em>(dyad)</em></td>
+                <td class="td-center"><strong>16</strong></td>
+                <td class="td-center"><strong>2C</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Interkinesis / Prophase II / Metaphase II</strong></td>
+                <td class="td-center">—</td>
+                <td class="td-center">—</td>
+                <td class="td-center">—</td>
+                <td class="td-center">8 (n)</td>
+                <td class="td-center">16</td>
+                <td class="td-center">2C <em>(NO copy!)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Anaphase II</strong> <em>(undivided dyad cell)</em></td>
+                <td class="td-center">—</td>
+                <td class="td-center">—</td>
+                <td class="td-center">—</td>
+                <td class="td-center"><strong>16*</strong> <em>(transient!)</em></td>
+                <td class="td-center">16</td>
+                <td class="td-center">2C</td>
+              </tr>
+              <tr>
+                <td><strong>After Meiosis II (Tetrad of Cells)</strong></td>
+                <td class="td-center">—</td>
+                <td class="td-center">—</td>
+                <td class="td-center">—</td>
+                <td class="td-center"><strong>8 (n)</strong></td>
+                <td class="td-center"><strong>8</strong></td>
+                <td class="td-center"><strong>1C</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footnotes">
+          <em>*Transient doubling occurs in Anaphase &amp; Anaphase II right after centromeres split inside the single undivided cell, before cytokinesis halves it between two daughter cells.</em><br />
+          <em>&dagger;The Chromatids column counts individual chromatid / DNA-molecule units per cell (1 unit per unreplicated chromosome in G<sub>1</sub> and post-cytokinesis; 2 sister chromatids per replicated chromosome from S phase through Metaphase).</em>
+        </div>
+
+        <!-- D3 DIAGRAM 7: INTERACTIVE NUMERICAL TRACKER CHART -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Interactive Chromosome Number vs. DNA Content (C) Curve (2n = 16, 2C Parent)</h4>
+            <span class="lib-tag">D3.js Live Step-Line Chart</span>
+          </div>
+          <div class="viz-controls">
+            <button class="viz-btn active" id="btn-curve-meiosis">📉 Meiosis Curve (2n&rarr;n, 4C&rarr;2C&rarr;1C)</button>
+            <button class="viz-btn" id="btn-curve-mitosis">📈 Mitosis Curve (2n&rarr;2n, 2C&rarr;4C&rarr;2C)</button>
+          </div>
+          <div class="diagram-body" id="d3-numcurve"></div>
+          <div class="diagram-info-bar" id="info-numcurve">
+            <strong>Notice the Spikes:</strong> Blue solid line = <strong>Chromosome count</strong> (jumps ONLY when centromeres split in Anaphase / Anaphase II!). Orange dashed line = <strong>DNA Content (C)</strong> (doubles in S phase, halves at every cytokinesis).
+          </div>
+        </div>
+
+        <h3>3. Quick Numbers, Examples &amp; Mnemonics Box</h3>
+        <div class="callout">
+          <ul>
+            <li><strong>Cell Cycle Durations:</strong> Human cells in culture = <strong>~24 hours</strong> (M phase = <strong>~1 hour</strong>; Interphase = <strong>&gt;95%</strong>); Yeast = <strong>~90 minutes</strong>.</li>
+            <li><strong>Key NCERT Examples:</strong>
+              <ul>
+                <li><strong>G<sub>0</sub> (Quiescent / inactive stage):</strong> <strong>Adult animal heart cells</strong> <em>(do not appear to exhibit division)</em> &amp; cells dividing occasionally to replace <strong>injury/cell death</strong>.</li>
+                <li><strong>Haploid mitosis:</strong> <strong>Male honey bees</strong> (social insects) &amp; some lower plants.</li>
+                <li><strong>Syncytium:</strong> <strong>Liquid endosperm in coconut</strong> (karyokinesis not followed by cytokinesis).</li>
+                <li><strong>Mitotic cell repair:</strong> <strong>Upper layer of epidermis</strong>, <strong>lining of the gut</strong>, and <strong>blood cells</strong>.</li>
+                <li><strong>Continuous plant growth:</strong> <strong>Apical and lateral cambium</strong> (meristematic tissues).</li>
+                <li><strong>Prolonged Diplotene:</strong> <strong>Oocytes of some vertebrates</strong> (months or years).</li>
+              </ul>
+            </li>
+            <li><strong>Mnemonics:</strong>
+              <ul>
+                <li><strong>Mitosis Stages:</strong> <strong>P–M–A–T</strong> (<em>Prophase, Metaphase, Anaphase, Telophase</em>).</li>
+                <li><strong>Prophase I Sub-Stages:</strong> <strong>L–Z–P–D–D</strong> (<em>"<strong>L</strong>azy <strong>Z</strong>ebra <strong>P</strong>lays <strong>D</strong>rums <strong>D</strong>aily"</em> &rarr; Leptotene, Zygotene, Pachytene, Diplotene, Diakinesis).</li>
+                <li><strong>Cytokinesis Direction:</strong> <strong>Animal = Furrow (outside &rarr; in)</strong>; <strong>Plant = Plate (centre &rarr; out)</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <h3>4. 24-Question Complete Active Recall Test</h3>
+        <div class="quiz-toolbar">
+          <span style="color: var(--text-muted); font-size: 0.94rem;">Tap any card to reveal or hide its answer for active self-testing.</span>
+          <div style="display:flex; gap:8px;">
+            <button class="viz-btn" id="btn-reveal-all">Show All Answers</button>
+            <button class="viz-btn" id="btn-hide-all">Hide All Answers</button>
+          </div>
+        </div>
+
+        <h4>Part A: Rapid-Fire Concept &amp; Fact Check <em>(Covers Every Single Subsection)</em></h4>
+        <div class="quiz-grid" id="quiz-part-a"></div>
+
+        <h4>Part B: 5 NEET-Style Statement / Assertion–Reason Traps</h4>
+        <div class="quiz-grid" id="quiz-part-b"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* =========================================================
+         0. THEME TOGGLE (LIGHT / DARK MODE)
+         ========================================================= */
+      const themeBtns = [
+        document.getElementById('theme-toggle-desktop'),
+        document.getElementById('theme-toggle-mobile')
+      ].filter(Boolean);
+
+      function isDarkMode() {
+        return document.documentElement.getAttribute('data-theme') === 'dark';
+      }
+
+      function syncThemeUI() {
+        const dark = isDarkMode();
+        themeBtns.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(dark));
+          btn.querySelector('.theme-icon').textContent = dark ? '☀️' : '🌙';
+          btn.querySelector('.theme-label').textContent = dark ? 'Light' : 'Dark';
+        });
+      }
+
+      function setTheme(dark) {
+        if (dark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try { localStorage.setItem('bio-notes-theme', dark ? 'dark' : 'light'); } catch (e) {}
+        syncThemeUI();
+        window.dispatchEvent(new CustomEvent('themechange', { detail: { dark } }));
+      }
+
+      syncThemeUI();
+      themeBtns.forEach(btn => btn.addEventListener('click', () => setTheme(!isDarkMode())));
+
+      /* =========================================================
+         1. READING PROGRESS, MOBILE TOC DRAWER & SCROLLSPY
+         ========================================================= */
+      const progressBar = document.getElementById('progress-bar');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      const openTocBtn = document.getElementById('open-toc-btn');
+      const closeTocBtn = document.getElementById('close-toc-btn');
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+
+      function toggleDrawer(open) {
+        sidebar.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+      }
+      if (openTocBtn) openTocBtn.addEventListener('click', () => toggleDrawer(true));
+      if (closeTocBtn) closeTocBtn.addEventListener('click', () => toggleDrawer(false));
+      if (overlay) overlay.addEventListener('click', () => toggleDrawer(false));
+      tocLinks.forEach(l => l.addEventListener('click', () => toggleDrawer(false)));
+
+      const targets = tocLinks.map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+      window.addEventListener('scroll', () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0) + '%';
+        let currentId = targets[0]?.id;
+        for (const el of targets) {
+          if (el.getBoundingClientRect().top <= 130) currentId = el.id;
+        }
+        tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + currentId));
+      }, { passive: true });
+
+      function setInfo(id, title, text) {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = `<strong>${title}:</strong> ${text}`;
+      }
+
+      /* =========================================================
+         2. D3.JS: PROPORTIONAL CELL CYCLE WHEEL (NCERT FIG. 10.1)
+         ========================================================= */
+      (function drawCellCycleWheel() {
+        const host = d3.select('#d3-cellcycle');
+        if (host.empty()) return;
+        const W = 840, H = 380;
+        const cx = 248, cy = 198, outerR = 134, innerR = 74;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        // Realistic proportions: Interphase >95% (~23h: G1 42%, S 33%, G2 20.5%), M phase <5% (~4.5%)
+        const phases = [
+          { key: 'G1', label: 'G₁ Phase', pct: 42, color: '#3b82f6', desc: 'Gap 1 (~10 hr): Metabolically active, continuously grows, does NOT replicate DNA (2n, 2C).' },
+          { key: 'S', label: 'S Phase', pct: 33, color: '#0d9488', desc: 'Synthesis (~8 hr): DNA doubles (2C → 4C) in nucleus; chromosome count stays 2n; centriole duplicates in animal cytoplasm.' },
+          { key: 'G2', label: 'G₂ Phase', pct: 20.5, color: '#7c3aed', desc: 'Gap 2 (~5 hr): Proteins synthesised in preparation for mitosis while cell growth continues (2n, 4C).' },
+          { key: 'M', label: 'M Phase', pct: 4.5, color: '#ef4444', desc: 'Mitosis (~1 hr, <5%): Karyokinesis (P → M → A → T) followed by Cytokinesis.' }
+        ];
+
+        const pie = d3.pie().value(d => d.pct).sort(null).startAngle(-Math.PI * 0.05);
+        const pieData = pie(phases);
+        const arc = d3.arc().innerRadius(innerR).outerRadius(outerR).padAngle(0.015).cornerRadius(6);
+
+        const g = svg.append('g').attr('transform', `translate(${cx},${cy})`);
+
+        // Outer Interphase bracket arc (G1 -> S -> G2)
+        const interArc = d3.arc().innerRadius(outerR + 10).outerRadius(outerR + 10)
+          .startAngle(pieData[0].startAngle + 0.03)
+          .endAngle(pieData[2].endAngle - 0.03);
+        g.append('path').attr('d', interArc()).attr('fill', 'none').attr('stroke', 'var(--svg-teal)').attr('stroke-width', 2.4).attr('stroke-dasharray', '4,3');
+        svg.append('text').attr('x', cx).attr('y', cy + outerR + 30).attr('text-anchor', 'middle').attr('fill', 'var(--svg-teal)').attr('font-size', 11.8).attr('font-weight', 800)
+          .text('INTERPHASE (>95% of Cycle: G₁ + S + G₂)');
+
+        g.selectAll('path.slice').data(pieData).enter()
+          .append('path')
+          .attr('class', 'svg-part slice')
+          .attr('d', arc)
+          .attr('fill', d => d.data.color)
+          .attr('stroke', 'var(--svg-cell)')
+          .attr('stroke-width', 2)
+          .on('mouseenter click', (e, d) => setInfo('info-cellcycle', d.data.label, d.data.desc));
+
+        g.selectAll('text.arc-lbl').data(pieData).enter()
+          .append('text')
+          .attr('transform', d => `translate(${arc.centroid(d)})`)
+          .attr('text-anchor', 'middle')
+          .attr('dy', '0.35em')
+          .attr('fill', '#ffffff')
+          .attr('font-size', d => d.data.key === 'M' ? 10 : 13.5)
+          .attr('font-weight', 800)
+          .style('pointer-events', 'none')
+          .text(d => d.data.key);
+
+        // Centre summary
+        g.append('text').attr('y', -10).attr('text-anchor', 'middle').attr('fill', 'var(--svg-text)').attr('font-size', 14).attr('font-weight', 800).text('24 Hours');
+        g.append('text').attr('y', 10).attr('text-anchor', 'middle').attr('fill', 'var(--svg-muted)').attr('font-size', 11.5).attr('font-weight', 600).text('Human Cell');
+        g.append('text').attr('y', 26).attr('text-anchor', 'middle').attr('fill', 'var(--svg-teal)').attr('font-size', 11).attr('font-weight', 700).text('>95% Interphase');
+
+        // Exact M-slice outer edge midpoint & G1 exit point
+        const mDatum = pieData[3];
+        const mMidAngle = (mDatum.startAngle + mDatum.endAngle) / 2;
+        const mX = cx + outerR * Math.sin(mMidAngle);
+        const mY = cy - outerR * Math.cos(mMidAngle);
+
+        const g1ExitAngle = pieData[0].startAngle + (pieData[0].endAngle - pieData[0].startAngle) * 0.42;
+        const g1X = cx + outerR * Math.sin(g1ExitAngle);
+        const g1Y = cy - outerR * Math.cos(g1ExitAngle);
+
+        // G0 Exit Branch curving out of G1
+        const g0 = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-cellcycle', 'G₀ (Quiescent / Inactive Stage)', 'Cells exit G₁ into an inactive stage for division; they remain metabolically active but do not proliferate unless called upon (e.g., adult animal heart cells).'));
+        g0.append('path').attr('d', `M ${g1X},${g1Y} Q ${g1X + 52},${g1Y - 38} 488,72`).attr('fill', 'none').attr('stroke', '#d97706').attr('stroke-width', 3).attr('stroke-dasharray', '5,3');
+        g0.append('polygon').attr('points', '484,65 497,70 487,80').attr('fill', '#d97706');
+        g0.append('rect').attr('x', 502).attr('y', 44).attr('width', 310).attr('height', 54).attr('rx', 10).attr('fill', 'var(--svg-tint-amber)').attr('stroke', '#f59e0b').attr('stroke-width', 2);
+        g0.append('text').attr('x', 518).attr('y', 66).attr('fill', 'var(--svg-amber)').attr('font-size', 13).attr('font-weight', 800).text('G₀ Stage (Quiescent / Inactive)');
+        g0.append('text').attr('x', 518).attr('y', 85).attr('fill', 'var(--svg-amber-deep)').attr('font-size', 11.5).text('Exits G₁ • Metabolically active • No division');
+
+        // Right-hand proportional legend & M phase zoom box
+        svg.append('rect').attr('x', 502).attr('y', 118).attr('width', 310).attr('height', 72).attr('rx', 10).attr('fill', 'var(--svg-tint-rose)').attr('stroke', 'var(--svg-border-rose)').attr('stroke-width', 1.8);
+        svg.append('text').attr('x', 518).attr('y', 142).attr('fill', 'var(--svg-rose)').attr('font-size', 13).attr('font-weight', 800).text('M Phase (~1 hr, <5% of cycle)');
+        svg.append('text').attr('x', 518).attr('y', 162).attr('fill', 'var(--svg-rose-deep)').attr('font-size', 11.8).text('Karyokinesis: Prophase → Metaphase →');
+        svg.append('text').attr('x', 518).attr('y', 178).attr('fill', 'var(--svg-rose-deep)').attr('font-size', 11.8).text('Anaphase → Telophase  +  Cytokinesis');
+
+        // Exact pointer from M slice to M zoom box
+        svg.append('path').attr('d', `M ${mX},${mY} Q ${(mX + 502) / 2},${mY - 26} 502,136`)
+          .attr('fill', 'none').attr('stroke', '#ef4444').attr('stroke-width', 1.8).attr('stroke-dasharray', '4,3');
+        svg.append('circle').attr('cx', mX).attr('cy', mY).attr('r', 3.5).attr('fill', '#ef4444');
+
+        // Proportion Bar on bottom right
+        svg.append('text').attr('x', 502).attr('y', 228).attr('fill', 'var(--svg-text)').attr('font-size', 12.5).attr('font-weight', 800).text('True Linear Time Scale (24 Hours):');
+        const bx = 502, by = 240, bw = 310, bh = 28;
+        svg.append('rect').attr('x', bx).attr('y', by).attr('width', bw * 0.42).attr('height', bh).attr('rx', 4).attr('fill', '#3b82f6');
+        svg.append('rect').attr('x', bx + bw * 0.42).attr('y', by).attr('width', bw * 0.33).attr('height', bh).attr('fill', '#0d9488');
+        svg.append('rect').attr('x', bx + bw * 0.75).attr('y', by).attr('width', bw * 0.205).attr('height', bh).attr('fill', '#7c3aed');
+        svg.append('rect').attr('x', bx + bw * 0.955).attr('y', by).attr('width', bw * 0.045).attr('height', bh).attr('rx', 3).attr('fill', '#ef4444');
+        svg.append('text').attr('x', bx + bw * 0.47).attr('y', by + 48).attr('text-anchor', 'middle').attr('fill', 'var(--svg-teal)').attr('font-size', 12).attr('font-weight', 700).text('◄──── Interphase (>95%, ~23 hr) ────►');
+        svg.append('text').attr('x', bx + bw - 4).attr('y', by + 64).attr('text-anchor', 'end').attr('fill', '#ef4444').attr('font-size', 11.5).attr('font-weight', 700).text('M (<5%) ▲');
+
+        // Yeast note
+        svg.append('text').attr('x', 502).attr('y', 338).attr('fill', 'var(--svg-muted)').attr('font-size', 12).attr('font-style', 'italic').text('Note: Yeast completes one cell cycle in ~90 minutes!');
+      })();
+
+      /* =========================================================
+         3. D3.JS: S-PHASE CENTROMERE VS DNA CONTENT VISUAL
+         ========================================================= */
+      (function drawSPhase() {
+        const host = d3.select('#d3-sphase');
+        if (host.empty()) return;
+        const W = 820, H = 225;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        // Left Box: Before S (G1)
+        svg.append('rect').attr('x', 24).attr('y', 18).attr('width', 320).attr('height', 190).attr('rx', 12).attr('fill', 'var(--svg-panel)').attr('stroke', 'var(--svg-border)').attr('stroke-width', 1.8);
+        svg.append('text').attr('x', 184).attr('y', 44).attr('text-anchor', 'middle').attr('fill', 'var(--svg-text)').attr('font-size', 14).attr('font-weight', 800).text('Before S Phase (G₁)');
+        [95, 155, 215, 275].forEach(x => {
+          svg.append('rect').attr('x', x - 6).attr('y', 64).attr('width', 12).attr('height', 76).attr('rx', 6).attr('fill', '#3b82f6').attr('stroke', '#1d4ed8').attr('stroke-width', 1.6);
+          svg.append('circle').attr('cx', x).attr('cy', 102).attr('r', 6.5).attr('fill', '#f59e0b').attr('stroke', '#b45309').attr('stroke-width', 1.5);
+        });
+        svg.append('text').attr('x', 184).attr('y', 166).attr('text-anchor', 'middle').attr('fill', 'var(--svg-blue-deep)').attr('font-size', 13).attr('font-weight', 700).text('Onion Example: 16 Centromeres = 16 Chromosomes');
+        svg.append('text').attr('x', 184).attr('y', 188).attr('text-anchor', 'middle').attr('fill', 'var(--svg-teal)').attr('font-size', 13).attr('font-weight', 700).text('16 DNA Molecules (1 per chrom.) = 2C DNA');
+
+        // Middle Arrow
+        svg.append('line').attr('x1', 358).attr('y1', 110).attr('x2', 452).attr('y2', 110).attr('stroke', '#0d9488').attr('stroke-width', 4);
+        svg.append('polygon').attr('points', '448,101 464,110 448,119').attr('fill', '#0d9488');
+        svg.append('text').attr('x', 410).attr('y', 92).attr('text-anchor', 'middle').attr('fill', 'var(--svg-teal)').attr('font-size', 13).attr('font-weight', 800).text('S Phase');
+        svg.append('text').attr('x', 410).attr('y', 134).attr('text-anchor', 'middle').attr('fill', 'var(--svg-muted)').attr('font-size', 11.5).text('DNA Replicates');
+
+        // Right Box: After S (G2)
+        svg.append('rect').attr('x', 476).attr('y', 18).attr('width', 320).attr('height', 190).attr('rx', 12).attr('fill', 'var(--svg-tint-teal)').attr('stroke', 'var(--svg-border-teal)').attr('stroke-width', 1.8);
+        svg.append('text').attr('x', 636).attr('y', 44).attr('text-anchor', 'middle').attr('fill', 'var(--svg-text)').attr('font-size', 14).attr('font-weight', 800).text('After S Phase (G₂)');
+        [547, 607, 667, 727].forEach(x => {
+          svg.append('rect').attr('x', x - 13).attr('y', 64).attr('width', 11).attr('height', 76).attr('rx', 5.5).attr('fill', '#3b82f6').attr('stroke', '#1d4ed8').attr('stroke-width', 1.5);
+          svg.append('rect').attr('x', x + 2).attr('y', 64).attr('width', 11).attr('height', 76).attr('rx', 5.5).attr('fill', '#60a5fa').attr('stroke', '#1d4ed8').attr('stroke-width', 1.5);
+          svg.append('circle').attr('cx', x).attr('cy', 102).attr('r', 7).attr('fill', '#f59e0b').attr('stroke', '#b45309').attr('stroke-width', 1.5);
+        });
+        svg.append('text').attr('x', 636).attr('y', 166).attr('text-anchor', 'middle').attr('fill', 'var(--svg-blue-deep)').attr('font-size', 13).attr('font-weight', 700).text('STILL 16 Centromeres = 16 Chromosomes (2n)');
+        svg.append('text').attr('x', 636).attr('y', 188).attr('text-anchor', 'middle').attr('fill', 'var(--svg-rose)').attr('font-size', 13).attr('font-weight', 800).text('32 DNA Molecules (2 chromatids each) = 4C DNA!');
+      })();
+
+      /* =========================================================
+         4. THREE.JS: INTERACTIVE 3D MITOSIS STAGE EXPLORER
+         ========================================================= */
+      (function initThreeMitosis() {
+        const container = document.getElementById('three-mitosis-wrap');
+        const infoEl = document.getElementById('info-three-mitosis');
+        if (!container || typeof THREE === 'undefined') return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        } catch (e) {
+          container.innerHTML = '<div style="padding:32px;text-align:center;color:var(--text-muted);">WebGL unavailable on this device. Refer to the interactive 2D D3 Mitosis diagram below.</div>';
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(isDarkMode() ? 0x0f172a : 0xffffff);
+        const initW = container.clientWidth || 720;
+        const initH = container.clientHeight || 410;
+        const camera = new THREE.PerspectiveCamera(42, initW / initH, 0.1, 100);
+        const spherical = new THREE.Spherical(11.2, Math.PI / 2.25, Math.PI / 6);
+        const updateCam = () => { camera.position.setFromSpherical(spherical); camera.lookAt(0, 0, 0); };
+        updateCam();
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(initW, initH);
+        container.appendChild(renderer.domElement);
+
+        const amb = new THREE.AmbientLight(0xffffff, isDarkMode() ? 0.88 : 0.78);
+        scene.add(amb);
+        const d1 = new THREE.DirectionalLight(0xffffff, 0.72); d1.position.set(8, 10, 10); scene.add(d1);
+        const d2 = new THREE.DirectionalLight(0xdbeafe, 0.45); d2.position.set(-8, -6, -8); scene.add(d2);
+
+        window.addEventListener('themechange', e => {
+          scene.background.setHex(e.detail.dark ? 0x0f172a : 0xffffff);
+          amb.intensity = e.detail.dark ? 0.9 : 0.78;
+        });
+
+        const stageGroup = new THREE.Group();
+        scene.add(stageGroup);
+
+        const stageDescs = [
+          '<strong>1. Prophase (3D):</strong> Chromatin condenses into compact 2-chromatid chromosomes (X); duplicated centrosomes migrate toward opposite poles radiating asters while the nuclear envelope dissolves.',
+          '<strong>2. Metaphase (3D):</strong> Nuclear envelope completely gone! Fully condensed chromosomes align cleanly on the equatorial metaphase plate with spindle fibres attached to red kinetochore discs from BOTH poles.',
+          '<strong>3. Anaphase (3D):</strong> Centromeres split simultaneously! Separated sister chromatids (daughter chromosomes) move toward opposite poles with centromeres leading and arms trailing behind.',
+          '<strong>4. Telophase (3D):</strong> Chromosomes cluster & decondense at opposite poles; two new nuclear envelopes reform around daughter nuclei and the animal plasma membrane begins its inward cleavage furrow.'
+        ];
+
+        function makeChromatid(color, bendDir) {
+          const g = new THREE.Group();
+          const armGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.72, 10);
+          const mat = new THREE.MeshPhongMaterial({ color, shininess: 60 });
+          const topArm = new THREE.Mesh(armGeo, mat);
+          topArm.position.set(bendDir * 0.16, 0.34, 0);
+          topArm.rotation.z = -bendDir * 0.42;
+          const botArm = new THREE.Mesh(armGeo, mat);
+          botArm.position.set(bendDir * 0.16, -0.34, 0);
+          botArm.rotation.z = bendDir * 0.42;
+          const cen = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), new THREE.MeshPhongMaterial({ color: 0xf59e0b, shininess: 70 }));
+          g.add(topArm, botArm, cen);
+          return g;
+        }
+
+        function makeXChromosome(color, withKinetochores) {
+          const g = new THREE.Group();
+          g.add(makeChromatid(color, -1));
+          g.add(makeChromatid(color, 1));
+          if (withKinetochores) {
+            const kMat = new THREE.MeshPhongMaterial({ color: 0xe11d48, shininess: 70 });
+            const kGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.06, 12);
+            const kL = new THREE.Mesh(kGeo, kMat); kL.rotation.z = Math.PI / 2; kL.position.x = -0.17;
+            const kR = new THREE.Mesh(kGeo, kMat); kR.rotation.z = Math.PI / 2; kR.position.x = 0.17;
+            g.add(kL, kR);
+          }
+          return g;
+        }
+
+        function addPoleCentrosome(x, y, z) {
+          const g = new THREE.Group();
+          g.position.set(x, y, z);
+          const core = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), new THREE.MeshPhongMaterial({ color: 0xec4899 }));
+          g.add(core);
+          const rayMat = new THREE.LineBasicMaterial({ color: 0xf472b6 });
+          for (let i = 0; i < 10; i++) {
+            const theta = (i / 10) * Math.PI * 2;
+            const pts = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(Math.cos(theta) * 0.7, Math.sin(theta) * 0.7, (i % 2 ? 0.3 : -0.3))];
+            g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), rayMat));
+          }
+          stageGroup.add(g);
+        }
+
+        function addSpindleLine(p1, p2, color = 0x94a3b8) {
+          const geo = new THREE.BufferGeometry().setFromPoints([p1, p2]);
+          stageGroup.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.78 })));
+        }
+
+        let currentStage = 0;
+        const colors = [0x2563eb, 0x0d9488, 0x7c3aed, 0xe11d48];
+
+        function buildMitosisStage(idx) {
+          currentStage = idx;
+          while (stageGroup.children.length) stageGroup.remove(stageGroup.children[0]);
+
+          if (idx < 3) {
+            const cellGeo = new THREE.SphereGeometry(3.2, 32, 24);
+            if (idx === 2) cellGeo.scale(1.18, 0.94, 0.94);
+            const cellMat = new THREE.MeshPhongMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false });
+            stageGroup.add(new THREE.Mesh(cellGeo, cellMat));
+          } else {
+            [-1.7, 1.7].forEach(cx => {
+              const lobe = new THREE.Mesh(
+                new THREE.SphereGeometry(2.3, 28, 22),
+                new THREE.MeshPhongMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.15, side: THREE.DoubleSide, depthWrite: false })
+              );
+              lobe.position.x = cx;
+              stageGroup.add(lobe);
+            });
+          }
+
+          if (idx === 0) {
+            const nuc = new THREE.Mesh(
+              new THREE.SphereGeometry(1.75, 24, 18),
+              new THREE.MeshBasicMaterial({ color: 0x6366f1, wireframe: true, transparent: true, opacity: 0.35 })
+            );
+            stageGroup.add(nuc);
+            const cL = new THREE.Vector3(-1.6, 1.9, 0.4), cR = new THREE.Vector3(1.6, 1.9, -0.4);
+            addPoleCentrosome(cL.x, cL.y, cL.z);
+            addPoleCentrosome(cR.x, cR.y, cR.z);
+            addSpindleLine(cL, cR, 0x94a3b8);
+            const pos = [[-0.6, 0.5, 0.3], [0.6, -0.4, 0.5], [-0.4, -0.6, -0.4], [0.5, 0.5, -0.4]];
+            pos.forEach((p, i) => {
+              const ch = makeXChromosome(colors[i], false);
+              ch.position.set(...p);
+              ch.rotation.set(i * 0.8, i * 0.6, i * 0.5);
+              stageGroup.add(ch);
+            });
+          } else if (idx === 1) {
+            const pL = new THREE.Vector3(-2.75, 0, 0), pR = new THREE.Vector3(2.75, 0, 0);
+            addPoleCentrosome(pL.x, pL.y, pL.z);
+            addPoleCentrosome(pR.x, pR.y, pR.z);
+            const eq = new THREE.Mesh(
+              new THREE.RingGeometry(1.8, 1.88, 36),
+              new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide, transparent: true, opacity: 0.45 })
+            );
+            eq.rotation.y = Math.PI / 2;
+            stageGroup.add(eq);
+
+            const eqPos = [[0, 1.15, 0.3], [0, 0.38, -0.55], [0, -0.42, 0.55], [0, -1.18, -0.25]];
+            eqPos.forEach((p, i) => {
+              const ch = makeXChromosome(colors[i], true);
+              ch.position.set(...p);
+              stageGroup.add(ch);
+              addSpindleLine(pL, new THREE.Vector3(p[0] - 0.17, p[1], p[2]), 0x64748b);
+              addSpindleLine(pR, new THREE.Vector3(p[0] + 0.17, p[1], p[2]), 0x64748b);
+            });
+          } else if (idx === 2) {
+            const pL = new THREE.Vector3(-3.05, 0, 0), pR = new THREE.Vector3(3.05, 0, 0);
+            addPoleCentrosome(pL.x, pL.y, pL.z);
+            addPoleCentrosome(pR.x, pR.y, pR.z);
+
+            const ys = [1.05, 0.35, -0.35, -1.05];
+            const zs = [0.3, -0.45, 0.45, -0.25];
+            ys.forEach((y, i) => {
+              const cL = makeChromatid(colors[i], 1);
+              cL.position.set(-1.35, y, zs[i]);
+              stageGroup.add(cL);
+              addSpindleLine(pL, cL.position, 0x3b82f6);
+
+              const cR = makeChromatid(colors[i], -1);
+              cR.position.set(1.35, y, zs[i]);
+              stageGroup.add(cR);
+              addSpindleLine(pR, cR.position, 0x3b82f6);
+            });
+          } else {
+            [-1.75, 1.75].forEach(nx => {
+              const env = new THREE.Mesh(
+                new THREE.SphereGeometry(1.15, 24, 18),
+                new THREE.MeshPhongMaterial({ color: 0x4f46e5, transparent: true, opacity: 0.35 })
+              );
+              env.position.x = nx;
+              stageGroup.add(env);
+              const nuc = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 12), new THREE.MeshPhongMaterial({ color: 0x1e1b4b }));
+              nuc.position.set(nx, 0.1, 0);
+              stageGroup.add(nuc);
+              colors.forEach((col, i) => {
+                const knot = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.05, 8, 18), new THREE.MeshPhongMaterial({ color: col }));
+                knot.position.set(nx + (i % 2 ? 0.25 : -0.25), (i < 2 ? 0.28 : -0.28), (i % 2 ? -0.2 : 0.2));
+                knot.rotation.set(i, i * 1.2, 0.5);
+                stageGroup.add(knot);
+              });
+            });
+          }
+
+          infoEl.innerHTML = stageDescs[idx];
+          document.querySelectorAll('[data-stage]').forEach(b => b.classList.toggle('active', Number(b.dataset.stage) === idx));
+        }
+
+        buildMitosisStage(0);
+
+        document.querySelectorAll('[data-stage]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            stopAutoPlay();
+            buildMitosisStage(Number(btn.dataset.stage));
+          });
+        });
+
+        let playTimer = null, autoSpin = true;
+        const playBtn = document.getElementById('btn-mitosis-play');
+        const spinBtn = document.getElementById('btn-mitosis-spin');
+        const resetBtn = document.getElementById('btn-mitosis-reset');
+
+        function stopAutoPlay() {
+          if (playTimer) { clearInterval(playTimer); playTimer = null; playBtn.textContent = '▶ Auto-Play Cycle'; playBtn.classList.remove('active'); }
+        }
+        playBtn.addEventListener('click', () => {
+          if (playTimer) { stopAutoPlay(); return; }
+          playBtn.textContent = '⏸ Stop Cycle';
+          playBtn.classList.add('active');
+          playTimer = setInterval(() => buildMitosisStage((currentStage + 1) % 4), 2400);
+        });
+        if (spinBtn) {
+          spinBtn.addEventListener('click', () => {
+            autoSpin = !autoSpin;
+            spinBtn.textContent = autoSpin ? '⏸ Pause Spin' : '▶ Resume Spin';
+          });
+        }
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            spherical.set(11.2, Math.PI / 2.25, Math.PI / 6);
+            updateCam();
+          });
+        }
+
+        let dragging = false, px = 0, py = 0;
+        container.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; py = e.clientY; container.setPointerCapture(e.pointerId); });
+        container.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          spherical.theta -= (e.clientX - px) * 0.008;
+          spherical.phi = Math.max(0.25, Math.min(Math.PI - 0.25, spherical.phi - (e.clientY - py) * 0.008));
+          px = e.clientX; py = e.clientY;
+          updateCam();
+        });
+        container.addEventListener('pointerup', () => { dragging = false; });
+        container.addEventListener('pointercancel', () => { dragging = false; });
+
+        let inView = true;
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(entries => { inView = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(container);
+        }
+
+        function loop() {
+          requestAnimationFrame(loop);
+          if (!inView || document.hidden) return;
+          if (autoSpin && !dragging) { spherical.theta += 0.004; updateCam(); }
+          renderer.render(scene, camera);
+        }
+        loop();
+
+        new ResizeObserver(() => {
+          const w = container.clientWidth, h = container.clientHeight;
+          if (w > 0 && h > 0) { camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); }
+        }).observe(container);
+      })();
+
+      /* =========================================================
+         5. D3.JS: CONSISTENT 2-CHROMOSOME MITOSIS 4-PANEL SCHEMATIC
+         ========================================================= */
+      (function drawMitosis4Panel() {
+        const host = d3.select('#d3-mitosis');
+        if (host.empty()) return;
+        const W = 840, H = 250;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        const panels = [
+          { x: 14, title: '1. Prophase', sub: '2 chromosomes (X)\nCondense; env. vanishes', info: 'Prophase: Chromatin condenses into 2 distinct two-chromatid chromosomes; ER, Golgi, nucleolus & nuclear envelope disappear by end of prophase.' },
+          { x: 222, title: '2. Metaphase', sub: '2 chromosomes on\nmetaphase plate', info: 'Metaphase: Best stage for chromosome morphology! Both 2-chromatid chromosomes align at equator with kinetochores hooked to both poles.' },
+          { x: 430, title: '3. Anaphase', sub: '2→4 transiently!\nCentromere leads', info: 'Anaphase: Centromeres split simultaneously! 2 sister chromatids pull up + 2 pull down (= 4 daughter chromosomes transiently inside 1 undivided cell!).' },
+          { x: 638, title: '4. Telophase', sub: '2 chrom. in EACH\nreforming nucleus', info: 'Telophase: Chromosomes cluster & decondense at opposite poles; nuclear envelope, nucleolus, Golgi & ER reform forming 2 identical nuclei.' }
+        ];
+
+        const drawMiniX = (g, cx, cy, col) => {
+          g.append('line').attr('x1', cx - 10).attr('y1', cy - 14).attr('x2', cx + 10).attr('y2', cy + 14).attr('stroke', col).attr('stroke-width', 5).attr('stroke-linecap', 'round');
+          g.append('line').attr('x1', cx + 10).attr('y1', cy - 14).attr('x2', cx - 10).attr('y2', cy + 14).attr('stroke', col).attr('stroke-width', 5).attr('stroke-linecap', 'round');
+          g.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 4.5).attr('fill', '#f59e0b').attr('stroke', '#b45309').attr('stroke-width', 1.2);
+        };
+
+        panels.forEach((p, idx) => {
+          const g = svg.append('g').attr('class', 'svg-part')
+            .on('mouseenter click', () => setInfo('info-mitosis', p.title, p.info));
+          g.append('rect').attr('x', p.x).attr('y', 14).attr('width', 186).attr('height', 222).attr('rx', 12).attr('fill', 'var(--svg-panel)').attr('stroke', 'var(--svg-border)').attr('stroke-width', 1.5);
+          g.append('text').attr('x', p.x + 93).attr('y', 36).attr('text-anchor', 'middle').attr('fill', 'var(--svg-text)').attr('font-size', 13).attr('font-weight', 800).text(p.title);
+
+          const cx = p.x + 93, cy = 118;
+          g.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 62).attr('fill', 'var(--svg-cell)').attr('stroke', '#38bdf8').attr('stroke-width', 2.5);
+
+          if (idx === 0) {
+            g.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 40).attr('fill', 'var(--svg-tint-blue)').attr('stroke', '#6366f1').attr('stroke-width', 1.8).attr('stroke-dasharray', '5,4');
+            g.append('circle').attr('cx', cx - 32).attr('cy', cy - 42).attr('r', 4.5).attr('fill', '#ec4899');
+            g.append('circle').attr('cx', cx + 32).attr('cy', cy - 42).attr('r', 4.5).attr('fill', '#ec4899');
+            drawMiniX(g, cx - 16, cy + 2, '#3b82f6');
+            drawMiniX(g, cx + 16, cy - 2, '#14b8a6');
+          } else if (idx === 1) {
+            g.append('line').attr('x1', cx - 54).attr('y1', cy).attr('x2', cx + 54).attr('y2', cy).attr('stroke', '#f59e0b').attr('stroke-width', 1.4).attr('stroke-dasharray', '4,3');
+            const pTop = cy - 48, pBot = cy + 48;
+            [[cx - 22, '#3b82f6'], [cx + 22, '#14b8a6']].forEach(([kx, col]) => {
+              g.append('line').attr('x1', cx).attr('y1', pTop).attr('x2', kx).attr('y2', cy).attr('stroke', '#94a3b8').attr('stroke-width', 1.6);
+              g.append('line').attr('x1', cx).attr('y1', pBot).attr('x2', kx).attr('y2', cy).attr('stroke', '#94a3b8').attr('stroke-width', 1.6);
+              drawMiniX(g, kx, cy, col);
+            });
+            g.append('circle').attr('cx', cx).attr('cy', pTop).attr('r', 4.5).attr('fill', '#ec4899');
+            g.append('circle').attr('cx', cx).attr('cy', pBot).attr('r', 4.5).attr('fill', '#ec4899');
+          } else if (idx === 2) {
+            const pTop = cy - 50, pBot = cy + 50;
+            g.append('circle').attr('cx', cx).attr('cy', pTop).attr('r', 4.5).attr('fill', '#ec4899');
+            g.append('circle').attr('cx', cx).attr('cy', pBot).attr('r', 4.5).attr('fill', '#ec4899');
+            [[cx - 22, '#3b82f6'], [cx + 22, '#14b8a6']].forEach(([kx, col]) => {
+              g.append('line').attr('x1', cx).attr('y1', pTop).attr('x2', kx).attr('y2', cy - 22).attr('stroke', '#94a3b8').attr('stroke-width', 1.6);
+              g.append('path').attr('d', `M${kx - 9},${cy - 8} L${kx},${cy - 22} L${kx + 9},${cy - 8}`).attr('fill', 'none').attr('stroke', col).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+              g.append('circle').attr('cx', kx).attr('cy', cy - 22).attr('r', 3.8).attr('fill', '#f59e0b');
+              g.append('line').attr('x1', cx).attr('y1', pBot).attr('x2', kx).attr('y2', cy + 22).attr('stroke', '#94a3b8').attr('stroke-width', 1.6);
+              g.append('path').attr('d', `M${kx - 9},${cy + 8} L${kx},${cy + 22} L${kx + 9},${cy + 8}`).attr('fill', 'none').attr('stroke', col).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+              g.append('circle').attr('cx', kx).attr('cy', cy + 22).attr('r', 3.8).attr('fill', '#f59e0b');
+            });
+          } else {
+            [cy - 27, cy + 27].forEach(ny => {
+              g.append('circle').attr('cx', cx).attr('cy', ny).attr('r', 22).attr('fill', 'var(--svg-tint-blue)').attr('stroke', '#6366f1').attr('stroke-width', 2);
+              g.append('path').attr('d', `M${cx - 12},${ny - 4} Q${cx - 6},${ny - 11} ${cx},${ny - 4} T${cx + 12},${ny - 4}`).attr('fill', 'none').attr('stroke', '#3b82f6').attr('stroke-width', 2.4);
+              g.append('path').attr('d', `M${cx - 12},${ny + 6} Q${cx - 6},${ny - 1} ${cx},${ny + 6} T${cx + 12},${ny + 6}`).attr('fill', 'none').attr('stroke', '#14b8a6').attr('stroke-width', 2.4);
+            });
+          }
+
+          p.sub.split('\n').forEach((line, li) => {
+            g.append('text').attr('x', cx).attr('y', 202 + li * 16).attr('text-anchor', 'middle').attr('fill', 'var(--svg-sub)').attr('font-size', 11.5).attr('font-weight', 600).text(line);
+          });
+
+          if (idx < 3) {
+            const ax = p.x + 190;
+            svg.append('line').attr('x1', ax).attr('y1', 118).attr('x2', ax + 14).attr('y2', 118).attr('stroke', '#2563eb').attr('stroke-width', 2.5);
+            svg.append('polygon').attr('points', `${ax + 12},113 ${ax + 20},118 ${ax + 12},123`).attr('fill', '#2563eb');
+          }
+        });
+      })();
+
+      /* =========================================================
+         6. D3.JS: ANIMAL FURROW VS PLANT CELL-PLATE CYTOKINESIS
+         ========================================================= */
+      (function drawCytokinesis() {
+        const host = d3.select('#d3-cytokinesis');
+        if (host.empty()) return;
+        const W = 820, H = 220;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        // Left: Animal Cell Furrow (Centripetal: Outside -> Inside)
+        const aG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-cytokinesis', 'Animal Cell Cytokinesis', 'A furrow appears in the flexible plasma membrane, deepens inward (outside → inside / centripetal), and joins in the centre dividing cytoplasm into two.'));
+        aG.append('rect').attr('x', 18).attr('y', 14).attr('width', 376).attr('height', 192).attr('rx', 12).attr('fill', 'var(--svg-tint-sky)').attr('stroke', 'var(--svg-border-sky)').attr('stroke-width', 1.6);
+        aG.append('text').attr('x', 206).attr('y', 38).attr('text-anchor', 'middle').attr('fill', 'var(--svg-sky)').attr('font-size', 13.5).attr('font-weight', 800).text('Animal Cell: Plasma Membrane Furrow');
+        aG.append('path')
+          .attr('d', 'M 110,68 C 60,68 58,158 110,158 C 165,158 188,128 206,128 C 224,128 247,158 302,158 C 354,158 352,68 302,68 C 247,68 224,98 206,98 C 188,98 165,68 110,68 Z')
+          .attr('fill', 'var(--svg-cell)').attr('stroke', '#0284c7').attr('stroke-width', 3.5);
+        aG.append('circle').attr('cx', 124).attr('cy', 113).attr('r', 22).attr('fill', 'var(--svg-tint-blue)').attr('stroke', '#2563eb').attr('stroke-width', 2);
+        aG.append('circle').attr('cx', 288).attr('cy', 113).attr('r', 22).attr('fill', 'var(--svg-tint-blue)').attr('stroke', '#2563eb').attr('stroke-width', 2);
+        aG.append('line').attr('x1', 206).attr('y1', 56).attr('x2', 206).attr('y2', 88).attr('stroke', '#dc2626').attr('stroke-width', 3);
+        aG.append('polygon').attr('points', '200,84 212,84 206,95').attr('fill', '#dc2626');
+        aG.append('line').attr('x1', 206).attr('y1', 170).attr('x2', 206).attr('y2', 138).attr('stroke', '#dc2626').attr('stroke-width', 3);
+        aG.append('polygon').attr('points', '200,142 212,142 206,131').attr('fill', '#dc2626');
+        aG.append('text').attr('x', 206).attr('y', 193).attr('text-anchor', 'middle').attr('fill', 'var(--svg-text)').attr('font-size', 12).attr('font-weight', 700).text('Direction: Outside → Inside (Centripetal)');
+
+        // Right: Plant Cell-Plate (Centrifugal: Centre -> Outward)
+        const pG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-cytokinesis', 'Plant Cell Cytokinesis', 'Because of the inextensible cell wall, wall formation starts in the centre as a simple precursor called the cell-plate (representing the middle lamella) and grows outward (centrifugal) to meet existing lateral walls.'));
+        pG.append('rect').attr('x', 426).attr('y', 14).attr('width', 376).attr('height', 192).attr('rx', 12).attr('fill', 'var(--svg-tint-green)').attr('stroke', 'var(--svg-border-green)').attr('stroke-width', 1.6);
+        pG.append('text').attr('x', 614).attr('y', 38).attr('text-anchor', 'middle').attr('fill', 'var(--svg-green)').attr('font-size', 13.5).attr('font-weight', 800).text('Plant Cell: Cell-Plate (Middle Lamella)');
+        // Rigid outer cell wall + inner plasma membrane lining
+        pG.append('rect').attr('x', 476).attr('y', 60).attr('width', 276).attr('height', 106).attr('rx', 10).attr('fill', 'var(--svg-cell)').attr('stroke', '#15803d').attr('stroke-width', 5);
+        pG.append('rect').attr('x', 483).attr('y', 67).attr('width', 262).attr('height', 92).attr('rx', 6).attr('fill', 'none').attr('stroke', '#38bdf8').attr('stroke-width', 1.6);
+        pG.append('circle').attr('cx', 538).attr('cy', 113).attr('r', 22).attr('fill', 'var(--svg-tint-green)').attr('stroke', '#16a34a').attr('stroke-width', 2);
+        pG.append('circle').attr('cx', 690).attr('cy', 113).attr('r', 22).attr('fill', 'var(--svg-tint-green)').attr('stroke', '#16a34a').attr('stroke-width', 2);
+        // Growing central Cell-Plate (fused vesicles in centre)
+        pG.append('rect').attr('x', 609).attr('y', 86).attr('width', 10).attr('height', 54).attr('rx', 4).attr('fill', '#f59e0b').attr('stroke', '#b45309').attr('stroke-width', 1.8);
+        // Outward arrows (centre -> outward toward existing lateral walls)
+        pG.append('line').attr('x1', 614).attr('y1', 86).attr('x2', 614).attr('y2', 71).attr('stroke', '#d97706').attr('stroke-width', 2.8);
+        pG.append('polygon').attr('points', '608,76 620,76 614,67').attr('fill', '#d97706');
+        pG.append('line').attr('x1', 614).attr('y1', 140).attr('x2', 614).attr('y2', 155).attr('stroke', '#d97706').attr('stroke-width', 2.8);
+        pG.append('polygon').attr('points', '608,150 620,150 614,159').attr('fill', '#d97706');
+        pG.append('text').attr('x', 614).attr('y', 193).attr('text-anchor', 'middle').attr('fill', 'var(--svg-text)').attr('font-size', 12).attr('font-weight', 700).text('Direction: Centre → Outward (Centrifugal)');
+      })();
+
+      /* =========================================================
+         7. CYTOSCAPE.JS: MEIOSIS 1 -> 2 -> 4 LINEAGE NETWORK
+         ========================================================= */
+      (function initCyMeiosis() {
+        const el = document.getElementById('cy-meiosis');
+        if (!el || typeof cytoscape === 'undefined') return;
+
+        function getMeiosisStyle(dark) {
+          return [
+            {
+              selector: 'node',
+              style: {
+                'label': 'data(label)',
+                'text-wrap': 'wrap',
+                'text-valign': 'center',
+                'text-halign': 'center',
+                'font-family': 'Inter, sans-serif',
+                'font-size': 12.5,
+                'font-weight': 700,
+                'color': dark ? '#f1f5f9' : '#0f172a',
+                'background-color': dark ? '#172554' : '#eff6ff',
+                'border-width': 2.2,
+                'border-color': dark ? '#60a5fa' : '#2563eb',
+                'shape': 'round-rectangle',
+                'width': 220,
+                'height': 54
+              }
+            },
+            { selector: '#d1, #d2', style: { 'background-color': dark ? '#291e0b' : '#fffbeb', 'border-color': dark ? '#fbbf24' : '#d97706', 'width': 176 } },
+            { selector: '#t1, #t2, #t3, #t4', style: { 'background-color': dark ? '#0b2928' : '#f0fdfa', 'border-color': dark ? '#2dd4bf' : '#0d9488', 'width': 142, 'height': 50, 'font-size': 12 } },
+            {
+              selector: 'edge',
+              style: {
+                'width': 2.5,
+                'line-color': '#64748b',
+                'target-arrow-color': '#64748b',
+                'target-arrow-shape': 'triangle',
+                'curve-style': 'bezier',
+                'label': 'data(label)',
+                'font-size': 11,
+                'font-weight': 600,
+                'color': dark ? '#cbd5e1' : '#334155',
+                'text-background-color': dark ? '#0f172a' : '#ffffff',
+                'text-background-opacity': 0.92,
+                'text-background-padding': 3
+              }
+            },
+            {
+              selector: '.lit',
+              style: { 'background-color': '#2563eb', 'border-color': '#60a5fa', 'color': '#ffffff', 'line-color': '#3b82f6', 'target-arrow-color': '#3b82f6', 'width': 4 }
+            }
+          ];
+        }
+
+        const cy = cytoscape({
+          container: el,
+          userZoomingEnabled: false,
+          userPanningEnabled: true,
+          boxSelectionEnabled: false,
+          elements: [
+            { data: { id: 'p0', label: 'Parent Diploid Cell\n(2n = 16, 2C DNA)', desc: 'Specialised diploid cell at G₁ before gametogenesis: 16 unreplicated chromosomes (2n), 2C DNA.' }, position: { x: 340, y: 48 } },
+            { data: { id: 'g2', label: 'G₂ Cell (Ready for Meiosis)\n(2n = 16, 4C DNA, 32 chromatids)', desc: 'After ONLY ONE S phase: DNA doubled to 4C (32 chromatids), chromosome number remains 2n = 16.' }, position: { x: 340, y: 158 } },
+            { data: { id: 'd1', label: 'Dyad Cell 1\n(n = 8, 2C DNA)', desc: 'End of Meiosis I (Reductional): Homologous chromosomes separated! Haploid (n = 8), each chromosome still has 2 sister chromatids (2C). Enters Interkinesis with NO DNA replication.' }, position: { x: 170, y: 292 } },
+            { data: { id: 'd2', label: 'Dyad Cell 2\n(n = 8, 2C DNA)', desc: 'End of Meiosis I (Reductional): Haploid (n = 8), 2C DNA. Enters short-lived Interkinesis (NO DNA replication!).' }, position: { x: 510, y: 292 } },
+            { data: { id: 't1', label: 'Haploid Cell 1\n(n = 8, 1C)', desc: 'End of Meiosis II (Tetrad of 4 haploid cells): Sister chromatids split in Anaphase II → n = 8 chromosomes, 1C DNA, genetically variable!' }, position: { x: 85, y: 432 } },
+            { data: { id: 't2', label: 'Haploid Cell 2\n(n = 8, 1C)', desc: 'Tetrad of cells: Haploid (n = 8), 1C DNA, genetically variable due to crossing over + independent assortment.' }, position: { x: 255, y: 432 } },
+            { data: { id: 't3', label: 'Haploid Cell 3\n(n = 8, 1C)', desc: 'Tetrad of cells: Haploid (n = 8), 1C DNA, genetically variable.' }, position: { x: 425, y: 432 } },
+            { data: { id: 't4', label: 'Haploid Cell 4\n(n = 8, 1C)', desc: 'Tetrad of cells: Haploid (n = 8), 1C DNA, genetically variable.' }, position: { x: 595, y: 432 } },
+            { data: { id: 'm1', source: 'p0', target: 'g2', label: 'S Phase (ONLY 1 DNA Replication!)' } },
+            { data: { id: 'm2', source: 'g2', target: 'd1', label: 'Meiosis I (Reductional)' } },
+            { data: { id: 'm3', source: 'g2', target: 'd2', label: 'Homologues Separate' } },
+            { data: { id: 'm4', source: 'd1', target: 't1', label: 'Interkinesis (NO DNA copy) → Meiosis II' } },
+            { data: { id: 'm5', source: 'd1', target: 't2' } },
+            { data: { id: 'm6', source: 'd2', target: 't3', label: 'Meiosis II (Equational: Chromatids Split)' } },
+            { data: { id: 'm7', source: 'd2', target: 't4' } }
+          ],
+          layout: { name: 'preset', padding: 24 },
+          style: getMeiosisStyle(isDarkMode())
+        });
+
+        window.addEventListener('themechange', e => {
+          cy.style().fromJson(getMeiosisStyle(e.detail.dark)).update();
+        });
+
+        cy.fit(undefined, 20);
+        cy.on('tap', 'node', evt => {
+          const d = evt.target.data();
+          if (d.desc) setInfo('info-cy-meiosis', d.label.replace(/\n/g, ' '), d.desc);
+        });
+
+        let animTimers = [];
+        function clearAnimTimers() { animTimers.forEach(t => clearTimeout(t)); animTimers = []; }
+
+        document.getElementById('btn-cy-meiosis-fit').addEventListener('click', () => {
+          clearAnimTimers();
+          cy.elements().removeClass('lit');
+          cy.fit(undefined, 20);
+        });
+
+        document.getElementById('btn-cy-meiosis-anim').addEventListener('click', () => {
+          clearAnimTimers();
+          cy.elements().removeClass('lit');
+          const waves = [['p0'], ['m1', 'g2'], ['m2', 'm3', 'd1', 'd2'], ['m4', 'm5', 'm6', 'm7', 't1', 't2', 't3', 't4']];
+          waves.forEach((ids, i) => {
+            animTimers.push(setTimeout(() => ids.forEach(id => cy.getElementById(id).addClass('lit')), i * 420));
+          });
+          setInfo('info-cy-meiosis', '1 → 2 → 4 Meiosis Summary', 'ONE S phase (2C→4C) → Meiosis I reduces 2n→n (2 dyad cells, 2C) → Interkinesis (NO DNA replication!) → Meiosis II splits chromatids (4 haploid tetrad cells, 1C).');
+        });
+
+        let lastW = el.clientWidth, lastH = el.clientHeight;
+        new ResizeObserver(() => {
+          const w = el.clientWidth, h = el.clientHeight;
+          if (w > 0 && h > 0 && (w !== lastW || h !== lastH)) {
+            lastW = w; lastH = h;
+            cy.resize(); cy.fit(undefined, 18);
+          }
+        }).observe(el);
+      })();
+
+      /* =========================================================
+         8. D3.JS: 4-CHROMATID PROPHASE I + BEFORE/AFTER CROSSING OVER
+         ========================================================= */
+      (function drawProphase1() {
+        const host = d3.select('#d3-prophase1');
+        if (host.empty()) return;
+        const W = 840, H = 435;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        const stages = [
+          { x: 14, y: 14, w: 152, title: '1. Leptotene', sub: 'Compaction\n4 chromatids', info: 'Leptotene: Chromosomes become gradually visible under light microscope; compaction continues.' },
+          { x: 178, y: 14, w: 152, title: '2. Zygotene', sub: 'Synapsis +\nSynaptonemal', info: 'Zygotene: Homologous chromosomes pair (synapsis) forming synaptonemal complex & bivalent/tetrad.' },
+          { x: 342, y: 14, w: 156, title: '3. Pachytene', sub: 'Crossing Over\n(Recombinase)', info: 'Pachytene: 4 chromatids clearly visible as tetrads; crossing over between NON-SISTER chromatids via recombinase at recombination nodules.' },
+          { x: 510, y: 14, w: 152, title: '4. Diplotene', sub: 'X-Chiasmata\n(Complex gone)', info: 'Diplotene: Dissolution of synaptonemal complex; homologues separate EXCEPT at X-shaped chiasmata (can last months/years in vertebrate oocytes).' },
+          { x: 674, y: 14, w: 152, title: '5. Diakinesis', sub: 'Terminalisation\nEnv. breaks', info: 'Diakinesis: Terminalisation of chiasmata; chromosomes fully condensed; meiotic spindle assembles; nucleolus & nuclear envelope vanish.' }
+        ];
+
+        const M = '#3b82f6', P = '#f43f5e';
+
+        stages.forEach((s, i) => {
+          const g = svg.append('g').attr('class', 'svg-part')
+            .on('mouseenter click', () => setInfo('info-prophase1', s.title, s.info));
+          g.append('rect').attr('x', s.x).attr('y', s.y).attr('width', s.w).attr('height', 240).attr('rx', 11).attr('fill', 'var(--svg-panel)').attr('stroke', 'var(--svg-border)').attr('stroke-width', 1.5);
+          g.append('text').attr('x', s.x + s.w / 2).attr('y', 38).attr('text-anchor', 'middle').attr('fill', 'var(--svg-text)').attr('font-size', 12.8).attr('font-weight', 800).text(s.title);
+
+          const cx = s.x + s.w / 2, topY = 58, botY = 190, cenY = 98;
+
+          if (i === 0) {
+            [cx - 32, cx - 22].forEach(lx => g.append('line').attr('x1', lx).attr('y1', topY).attr('x2', lx).attr('y2', botY).attr('stroke', M).attr('stroke-width', 4.5).attr('stroke-linecap', 'round'));
+            [cx + 22, cx + 32].forEach(lx => g.append('line').attr('x1', lx).attr('y1', topY).attr('x2', lx).attr('y2', botY).attr('stroke', P).attr('stroke-width', 4.5).attr('stroke-linecap', 'round'));
+            g.append('circle').attr('cx', cx - 27).attr('cy', cenY).attr('r', 5.5).attr('fill', '#f59e0b');
+            g.append('circle').attr('cx', cx + 27).attr('cy', cenY).attr('r', 5.5).attr('fill', '#f59e0b');
+          } else if (i === 1) {
+            for (let ly = topY + 12; ly <= botY - 12; ly += 16) {
+              g.append('line').attr('x1', cx - 12).attr('y1', ly).attr('x2', cx + 12).attr('y2', ly).attr('stroke', '#10b981').attr('stroke-width', 2.4);
+            }
+            [cx - 22, cx - 12].forEach(lx => g.append('line').attr('x1', lx).attr('y1', topY).attr('x2', lx).attr('y2', botY).attr('stroke', M).attr('stroke-width', 4.5).attr('stroke-linecap', 'round'));
+            [cx + 12, cx + 22].forEach(lx => g.append('line').attr('x1', lx).attr('y1', topY).attr('x2', lx).attr('y2', botY).attr('stroke', P).attr('stroke-width', 4.5).attr('stroke-linecap', 'round'));
+            g.append('circle').attr('cx', cx - 17).attr('cy', cenY).attr('r', 5.5).attr('fill', '#f59e0b');
+            g.append('circle').attr('cx', cx + 17).attr('cy', cenY).attr('r', 5.5).attr('fill', '#f59e0b');
+          } else if (i === 2) {
+            g.append('line').attr('x1', cx - 28).attr('y1', topY).attr('x2', cx - 28).attr('y2', botY).attr('stroke', M).attr('stroke-width', 4.5).attr('stroke-linecap', 'round');
+            g.append('line').attr('x1', cx + 28).attr('y1', topY).attr('x2', cx + 28).attr('y2', botY).attr('stroke', P).attr('stroke-width', 4.5).attr('stroke-linecap', 'round');
+            g.append('path').attr('d', `M${cx - 16},${topY} L${cx - 16},128 L${cx + 14},164 L${cx + 14},${botY}`).attr('fill', 'none').attr('stroke', M).attr('stroke-width', 4.5).attr('stroke-linecap', 'round');
+            g.append('path').attr('d', `M${cx + 16},${topY} L${cx + 16},128 L${cx - 14},164 L${cx - 14},${botY}`).attr('fill', 'none').attr('stroke', P).attr('stroke-width', 4.5).attr('stroke-linecap', 'round');
+            g.append('circle').attr('cx', cx).attr('cy', 146).attr('r', 8).attr('fill', '#22c55e').attr('stroke', '#14532d').attr('stroke-width', 2);
+            g.append('circle').attr('cx', cx - 22).attr('cy', cenY).attr('r', 5.5).attr('fill', '#f59e0b');
+            g.append('circle').attr('cx', cx + 22).attr('cy', cenY).attr('r', 5.5).attr('fill', '#f59e0b');
+          } else if (i === 3) {
+            // Diplotene: Sister chromatids pass cleanly through shared centromeres (cx ± 30, cenY) then open into X-chiasma
+            g.append('path').attr('d', `M${cx - 38},${topY} L${cx - 33},${cenY} L${cx - 40},${botY}`).attr('fill', 'none').attr('stroke', M).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+            g.append('path').attr('d', `M${cx + 38},${topY} L${cx + 33},${cenY} L${cx + 40},${botY}`).attr('fill', 'none').attr('stroke', P).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+            g.append('path').attr('d', `M${cx - 24},${topY} L${cx - 27},${cenY} L${cx},146`).attr('fill', 'none').attr('stroke', M).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+            g.append('path').attr('d', `M${cx},146 L${cx - 24},${botY}`).attr('fill', 'none').attr('stroke', P).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+            g.append('path').attr('d', `M${cx + 24},${topY} L${cx + 27},${cenY} L${cx},146`).attr('fill', 'none').attr('stroke', P).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+            g.append('path').attr('d', `M${cx},146 L${cx + 24},${botY}`).attr('fill', 'none').attr('stroke', M).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+            g.append('circle').attr('cx', cx - 30).attr('cy', cenY).attr('r', 5.5).attr('fill', '#f59e0b');
+            g.append('circle').attr('cx', cx + 30).attr('cy', cenY).attr('r', 5.5).attr('fill', '#f59e0b');
+          } else {
+            // Diakinesis: Sister chromatids joined at centromeres; chiasma terminalised to tip
+            g.append('path').attr('d', `M${cx - 40},${topY + 10} L${cx - 35},${cenY + 4} L${cx - 24},${botY - 4}`).attr('fill', 'none').attr('stroke', M).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+            g.append('path').attr('d', `M${cx + 40},${topY + 10} L${cx + 35},${cenY + 4} L${cx + 24},${botY - 4}`).attr('fill', 'none').attr('stroke', P).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+            g.append('path').attr('d', `M${cx - 26},${topY + 10} L${cx - 29},${cenY + 4} L${cx},${botY - 12}`).attr('fill', 'none').attr('stroke', M).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+            g.append('path').attr('d', `M${cx},${botY - 12} L${cx - 8},${botY}`).attr('fill', 'none').attr('stroke', P).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+            g.append('path').attr('d', `M${cx + 26},${topY + 10} L${cx + 29},${cenY + 4} L${cx},${botY - 12}`).attr('fill', 'none').attr('stroke', P).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+            g.append('path').attr('d', `M${cx},${botY - 12} L${cx + 8},${botY}`).attr('fill', 'none').attr('stroke', M).attr('stroke-width', 4.2).attr('stroke-linecap', 'round');
+            g.append('circle').attr('cx', cx - 32).attr('cy', cenY + 4).attr('r', 5.5).attr('fill', '#f59e0b');
+            g.append('circle').attr('cx', cx + 32).attr('cy', cenY + 4).attr('r', 5.5).attr('fill', '#f59e0b');
+          }
+
+          s.sub.split('\n').forEach((line, li) => {
+            g.append('text').attr('x', cx).attr('y', 220 + li * 16).attr('text-anchor', 'middle').attr('fill', 'var(--svg-sub)').attr('font-size', 11.4).attr('font-weight', 700).text(line);
+          });
+
+          if (i < 4) {
+            const ax = s.x + s.w + 2;
+            svg.append('polygon').attr('points', `${ax},122 ${ax + 9},128 ${ax},134`).attr('fill', '#2563eb');
+          }
+        });
+
+        // Standalone Bottom Box: BEFORE vs. AFTER CROSSING OVER
+        svg.append('rect').attr('x', 14).attr('y', 274).attr('width', 812).attr('height', 146).attr('rx', 12).attr('fill', 'var(--svg-tint-amber)').attr('stroke', 'var(--svg-border-amber)').attr('stroke-width', 1.8);
+        svg.append('text').attr('x', 34).attr('y', 300).attr('fill', 'var(--svg-amber)').attr('font-size', 13.5).attr('font-weight', 800).text('Outcome of Crossing Over (Before vs. After Pachytene — 4 Chromatids of 1 Bivalent):');
+
+        svg.append('text').attr('x', 155).attr('y', 324).attr('text-anchor', 'middle').attr('fill', 'var(--svg-muted)').attr('font-size', 12).attr('font-weight', 700).text('BEFORE Crossing Over');
+        [95, 125].forEach((x, idx) => {
+          svg.append('rect').attr('x', x).attr('y', 334).attr('width', 12).attr('height', 56).attr('rx', 6).attr('fill', M);
+          svg.append('circle').attr('cx', x + 6).attr('cy', 352).attr('r', 3.5).attr('fill', '#f59e0b');
+          svg.append('text').attr('x', x + 6).attr('y', 406).attr('text-anchor', 'middle').attr('fill', M).attr('font-size', 11).attr('font-weight', 700).text('M' + (idx + 1));
+        });
+        [175, 205].forEach((x, idx) => {
+          svg.append('rect').attr('x', x).attr('y', 334).attr('width', 12).attr('height', 56).attr('rx', 6).attr('fill', P);
+          svg.append('circle').attr('cx', x + 6).attr('cy', 352).attr('r', 3.5).attr('fill', '#f59e0b');
+          svg.append('text').attr('x', x + 6).attr('y', 406).attr('text-anchor', 'middle').attr('fill', P).attr('font-size', 11).attr('font-weight', 700).text('P' + (idx + 3));
+        });
+
+        svg.append('line').attr('x1', 260).attr('y1', 362).attr('x2', 368).attr('y2', 362).attr('stroke', '#16a34a').attr('stroke-width', 4);
+        svg.append('polygon').attr('points', '364,354 380,362 364,370').attr('fill', '#16a34a');
+        svg.append('text').attr('x', 318).attr('y', 348).attr('text-anchor', 'middle').attr('fill', 'var(--svg-green)').attr('font-size', 11.8).attr('font-weight', 800).text('Recombinase');
+
+        svg.append('text').attr('x', 575).attr('y', 324).attr('text-anchor', 'middle').attr('fill', 'var(--svg-text)').attr('font-size', 12).attr('font-weight', 800).text('AFTER Crossing Over = 2 Parental + 2 Recombinant Chromatids!');
+        svg.append('rect').attr('x', 435).attr('y', 334).attr('width', 14).attr('height', 56).attr('rx', 7).attr('fill', M);
+        svg.append('circle').attr('cx', 442).attr('cy', 352).attr('r', 3.5).attr('fill', '#f59e0b');
+        svg.append('text').attr('x', 442).attr('y', 406).attr('text-anchor', 'middle').attr('fill', M).attr('font-size', 11).attr('font-weight', 700).text('Parental');
+
+        svg.append('rect').attr('x', 515).attr('y', 334).attr('width', 14).attr('height', 30).attr('rx', 5).attr('fill', M);
+        svg.append('rect').attr('x', 515).attr('y', 362).attr('width', 14).attr('height', 28).attr('rx', 5).attr('fill', P);
+        svg.append('circle').attr('cx', 522).attr('cy', 352).attr('r', 3.5).attr('fill', '#f59e0b');
+        svg.append('text').attr('x', 522).attr('y', 406).attr('text-anchor', 'middle').attr('fill', 'var(--svg-purple)').attr('font-size', 11).attr('font-weight', 800).text('Recombinant');
+
+        svg.append('rect').attr('x', 615).attr('y', 334).attr('width', 14).attr('height', 30).attr('rx', 5).attr('fill', P);
+        svg.append('rect').attr('x', 615).attr('y', 362).attr('width', 14).attr('height', 28).attr('rx', 5).attr('fill', M);
+        svg.append('circle').attr('cx', 622).attr('cy', 352).attr('r', 3.5).attr('fill', '#f59e0b');
+        svg.append('text').attr('x', 622).attr('y', 406).attr('text-anchor', 'middle').attr('fill', 'var(--svg-purple)').attr('font-size', 11).attr('font-weight', 800).text('Recombinant');
+
+        svg.append('rect').attr('x', 705).attr('y', 334).attr('width', 14).attr('height', 56).attr('rx', 7).attr('fill', P);
+        svg.append('circle').attr('cx', 712).attr('cy', 352).attr('r', 3.5).attr('fill', '#f59e0b');
+        svg.append('text').attr('x', 712).attr('y', 406).attr('text-anchor', 'middle').attr('fill', P).attr('font-size', 11).attr('font-weight', 700).text('Parental');
+      })();
+
+      /* =========================================================
+         9. D3.JS: TRAP BUSTER (METAPHASE/ANAPHASE I vs II)
+         ========================================================= */
+      (function drawTrapBuster() {
+        const host = d3.select('#d3-trapbuster');
+        if (host.empty()) return;
+        const W = 820, H = 315;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        const drawX = (g, cx, cy, col) => {
+          g.append('line').attr('x1', cx - 12).attr('y1', cy - 16).attr('x2', cx + 12).attr('y2', cy + 16).attr('stroke', col).attr('stroke-width', 5.5).attr('stroke-linecap', 'round');
+          g.append('line').attr('x1', cx + 12).attr('y1', cy - 16).attr('x2', cx - 12).attr('y2', cy + 16).attr('stroke', col).attr('stroke-width', 5.5).attr('stroke-linecap', 'round');
+          g.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 5.5).attr('fill', '#f59e0b').attr('stroke', '#b45309').attr('stroke-width', 1.5);
+        };
+
+        // LEFT CARD: MEIOSIS I
+        const L = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-trapbuster', 'Meiosis I (Metaphase I → Anaphase I)', 'Bivalents align as 2 rows; Pole A hooks ONLY maternal homologue, Pole B hooks ONLY paternal homologue. Centromeres DO NOT split → whole homologues separate (2n → n)!'));
+        L.append('rect').attr('x', 16).attr('y', 14).attr('width', 384).attr('height', 286).attr('rx', 12).attr('fill', 'var(--svg-tint-amber)').attr('stroke', 'var(--svg-border-amber)').attr('stroke-width', 1.8);
+        L.append('text').attr('x', 208).attr('y', 38).attr('text-anchor', 'middle').attr('fill', 'var(--svg-amber)').attr('font-size', 14).attr('font-weight', 800).text('MEIOSIS I: Centromeres DO NOT Split!');
+
+        const m1x = 112, cy = 148;
+        L.append('circle').attr('cx', m1x).attr('cy', cy).attr('r', 74).attr('fill', 'var(--svg-cell)').attr('stroke', '#d97706').attr('stroke-width', 2.2);
+        L.append('line').attr('x1', m1x - 66).attr('y1', cy).attr('x2', m1x + 66).attr('y2', cy).attr('stroke', '#94a3b8').attr('stroke-dasharray', '4,3');
+        L.append('line').attr('x1', m1x).attr('y1', cy - 60).attr('x2', m1x).attr('y2', cy - 22).attr('stroke', 'var(--svg-muted)').attr('stroke-width', 2);
+        L.append('line').attr('x1', m1x).attr('y1', cy + 60).attr('x2', m1x).attr('y2', cy + 22).attr('stroke', 'var(--svg-muted)').attr('stroke-width', 2);
+        drawX(L, m1x, cy - 22, '#3b82f6');
+        drawX(L, m1x, cy + 22, '#f43f5e');
+        L.append('circle').attr('cx', m1x).attr('cy', cy - 60).attr('r', 5).attr('fill', '#ec4899');
+        L.append('circle').attr('cx', m1x).attr('cy', cy + 60).attr('r', 5).attr('fill', '#ec4899');
+        L.append('text').attr('x', m1x).attr('y', 244).attr('text-anchor', 'middle').attr('fill', 'var(--svg-amber-deep)').attr('font-size', 12).attr('font-weight', 700).text('Metaphase I (Bivalent)');
+
+        L.append('polygon').attr('points', '196,142 208,148 196,154').attr('fill', '#d97706');
+
+        const a1x = 300;
+        L.append('circle').attr('cx', a1x).attr('cy', cy).attr('r', 74).attr('fill', 'var(--svg-cell)').attr('stroke', '#d97706').attr('stroke-width', 2.2);
+        L.append('line').attr('x1', a1x).attr('y1', cy - 60).attr('x2', a1x).attr('y2', cy - 34).attr('stroke', 'var(--svg-muted)').attr('stroke-width', 2);
+        L.append('line').attr('x1', a1x).attr('y1', cy + 60).attr('x2', a1x).attr('y2', cy + 34).attr('stroke', 'var(--svg-muted)').attr('stroke-width', 2);
+        drawX(L, a1x, cy - 34, '#3b82f6');
+        drawX(L, a1x, cy + 34, '#f43f5e');
+        L.append('circle').attr('cx', a1x).attr('cy', cy - 60).attr('r', 5).attr('fill', '#ec4899');
+        L.append('circle').attr('cx', a1x).attr('cy', cy + 60).attr('r', 5).attr('fill', '#ec4899');
+        L.append('text').attr('x', a1x).attr('y', 244).attr('text-anchor', 'middle').attr('fill', 'var(--svg-amber-deep)').attr('font-size', 12).attr('font-weight', 700).text('Anaphase I (Whole X moves!)');
+        L.append('text').attr('x', 208).attr('y', 278).attr('text-anchor', 'middle').attr('fill', 'var(--svg-amber)').attr('font-size', 12.2).attr('font-weight', 800).text('Homologues separate • Sister chromatids stay joined!');
+
+        // RIGHT CARD: MEIOSIS II / MITOSIS
+        const R = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-trapbuster', 'Meiosis II (Metaphase II → Anaphase II)', 'Single chromosome sits right ON the equator with BOTH poles attached to sister chromatid kinetochores. Centromeres SPLIT simultaneously & microtubules shorten!'));
+        R.append('rect').attr('x', 420).attr('y', 14).attr('width', 384).attr('height', 286).attr('rx', 12).attr('fill', 'var(--svg-tint-teal)').attr('stroke', 'var(--svg-border-teal)').attr('stroke-width', 1.8);
+        R.append('text').attr('x', 612).attr('y', 38).attr('text-anchor', 'middle').attr('fill', 'var(--svg-teal)').attr('font-size', 14).attr('font-weight', 800).text('MEIOSIS II ( & Mitosis ): Centromeres SPLIT!');
+
+        const m2x = 516;
+        R.append('circle').attr('cx', m2x).attr('cy', cy).attr('r', 74).attr('fill', 'var(--svg-cell)').attr('stroke', '#0d9488').attr('stroke-width', 2.2);
+        R.append('line').attr('x1', m2x - 66).attr('y1', cy).attr('x2', m2x + 66).attr('y2', cy).attr('stroke', '#94a3b8').attr('stroke-dasharray', '4,3');
+        R.append('line').attr('x1', m2x).attr('y1', cy - 60).attr('x2', m2x).attr('y2', cy).attr('stroke', 'var(--svg-muted)').attr('stroke-width', 2);
+        R.append('line').attr('x1', m2x).attr('y1', cy + 60).attr('x2', m2x).attr('y2', cy).attr('stroke', 'var(--svg-muted)').attr('stroke-width', 2);
+        drawX(R, m2x, cy, '#3b82f6');
+        R.append('circle').attr('cx', m2x).attr('cy', cy - 60).attr('r', 5).attr('fill', '#ec4899');
+        R.append('circle').attr('cx', m2x).attr('cy', cy + 60).attr('r', 5).attr('fill', '#ec4899');
+        R.append('text').attr('x', m2x).attr('y', 244).attr('text-anchor', 'middle').attr('fill', 'var(--svg-teal-deep)').attr('font-size', 12).attr('font-weight', 700).text('Metaphase II (On Equator)');
+
+        R.append('polygon').attr('points', '600,142 612,148 600,154').attr('fill', '#0d9488');
+
+        const a2x = 704;
+        R.append('circle').attr('cx', a2x).attr('cy', cy).attr('r', 74).attr('fill', 'var(--svg-cell)').attr('stroke', '#0d9488').attr('stroke-width', 2.2);
+        R.append('line').attr('x1', a2x).attr('y1', cy - 60).attr('x2', a2x).attr('y2', cy - 34).attr('stroke', 'var(--svg-muted)').attr('stroke-width', 2);
+        R.append('path').attr('d', `M${a2x - 14},${cy - 14} L${a2x},${cy - 34} L${a2x + 14},${cy - 14}`).attr('fill', 'none').attr('stroke', '#3b82f6').attr('stroke-width', 5).attr('stroke-linecap', 'round');
+        R.append('circle').attr('cx', a2x).attr('cy', cy - 34).attr('r', 5).attr('fill', '#f59e0b');
+
+        R.append('line').attr('x1', a2x).attr('y1', cy + 60).attr('x2', a2x).attr('y2', cy + 34).attr('stroke', 'var(--svg-muted)').attr('stroke-width', 2);
+        R.append('path').attr('d', `M${a2x - 14},${cy + 14} L${a2x},${cy + 34} L${a2x + 14},${cy + 14}`).attr('fill', 'none').attr('stroke', '#3b82f6').attr('stroke-width', 5).attr('stroke-linecap', 'round');
+        R.append('circle').attr('cx', a2x).attr('cy', cy + 34).attr('r', 5).attr('fill', '#f59e0b');
+
+        R.append('circle').attr('cx', a2x).attr('cy', cy - 60).attr('r', 5).attr('fill', '#ec4899');
+        R.append('circle').attr('cx', a2x).attr('cy', cy + 60).attr('r', 5).attr('fill', '#ec4899');
+        R.append('text').attr('x', a2x).attr('y', 244).attr('text-anchor', 'middle').attr('fill', 'var(--svg-teal-deep)').attr('font-size', 12).attr('font-weight', 700).text('Anaphase II (Chromatids Split!)');
+        R.append('text').attr('x', 612).attr('y', 278).attr('text-anchor', 'middle').attr('fill', 'var(--svg-teal)').attr('font-size', 12.2).attr('font-weight', 800).text('Sister chromatids separate via microtubule shortening!');
+      })();
+
+      /* =========================================================
+         10. D3.JS: INTERACTIVE CHROMOSOME VS DNA CONTENT CURVE
+         ========================================================= */
+      (function initNumCurve() {
+        const host = d3.select('#d3-numcurve');
+        if (host.empty()) return;
+
+        const datasets = {
+          meiosis: [
+            { stage: 'G₁', chrom: 16, dna: 2 },
+            { stage: 'S / G₂', chrom: 16, dna: 4 },
+            { stage: 'Meta I', chrom: 16, dna: 4 },
+            { stage: 'Ana I', chrom: 16, dna: 4 },
+            { stage: 'Dyad', chrom: 8, dna: 2 },
+            { stage: 'Meta II', chrom: 8, dna: 2 },
+            { stage: 'Ana II*', chrom: 16, dna: 2 },
+            { stage: 'Tetrad', chrom: 8, dna: 1 }
+          ],
+          mitosis: [
+            { stage: 'G₁', chrom: 16, dna: 2 },
+            { stage: 'S Phase', chrom: 16, dna: 4 },
+            { stage: 'G₂', chrom: 16, dna: 4 },
+            { stage: 'Prophase', chrom: 16, dna: 4 },
+            { stage: 'Metaphase', chrom: 16, dna: 4 },
+            { stage: 'Anaphase*', chrom: 32, dna: 4 },
+            { stage: 'After Cyto.', chrom: 16, dna: 2 }
+          ]
+        };
+
+        function renderCurve(mode) {
+          host.html('');
+          const data = datasets[mode];
+          const W = 820, H = 300;
+          const m = { top: 36, right: 72, bottom: 48, left: 66 };
+          const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+          const x = d3.scalePoint().domain(data.map(d => d.stage)).range([m.left, W - m.right]).padding(0.25);
+          // Offset yDna domain ([0, 5.4] vs [0, 36]) so Chromosome & DNA lines NEVER sit pixel-for-pixel on top of each other!
+          const yChrom = d3.scaleLinear().domain([0, 36]).range([H - m.bottom, m.top]);
+          const yDna = d3.scaleLinear().domain([0, 5.4]).range([H - m.bottom, m.top]);
+
+          [0, 8, 16, 24, 32].forEach(v => {
+            svg.append('line').attr('x1', m.left).attr('x2', W - m.right).attr('y1', yChrom(v)).attr('y2', yChrom(v)).attr('stroke', 'var(--svg-grid)').attr('stroke-dasharray', '3,3');
+          });
+
+          const axBot = svg.append('g').attr('transform', `translate(0,${H - m.bottom})`).call(d3.axisBottom(x));
+          axBot.selectAll('path, line').attr('stroke', 'var(--svg-border)');
+          axBot.selectAll('text').attr('font-size', 12).attr('font-weight', 700).attr('fill', 'var(--svg-text)');
+
+          const axLeft = svg.append('g').attr('transform', `translate(${m.left},0)`).call(d3.axisLeft(yChrom).tickValues([0, 8, 16, 24, 32]));
+          axLeft.selectAll('path, line').attr('stroke', 'var(--svg-border)');
+          axLeft.selectAll('text').attr('font-size', 11.5).attr('fill', 'var(--svg-blue)').attr('font-weight', 700);
+
+          const axRight = svg.append('g').attr('transform', `translate(${W - m.right},0)`).call(d3.axisRight(yDna).tickValues([0, 1, 2, 3, 4]).tickFormat(d => d + 'C'));
+          axRight.selectAll('path, line').attr('stroke', 'var(--svg-border)');
+          axRight.selectAll('text').attr('font-size', 11.5).attr('fill', 'var(--svg-amber)').attr('font-weight', 700);
+
+          svg.append('text').attr('x', 18).attr('y', 20).attr('fill', 'var(--svg-blue)').attr('font-size', 12.5).attr('font-weight', 800).text('● Chromosomes / cell');
+          svg.append('text').attr('x', W - 20).attr('y', 20).attr('text-anchor', 'end').attr('fill', 'var(--svg-amber)').attr('font-size', 12.5).attr('font-weight', 800).text('◆ DNA Content (C)');
+
+          const lineC = d3.line().x(d => x(d.stage)).y(d => yChrom(d.chrom));
+          const lineD = d3.line().x(d => x(d.stage)).y(d => yDna(d.dna));
+
+          svg.append('path').datum(data).attr('fill', 'none').attr('stroke', '#3b82f6').attr('stroke-width', 3.5).attr('d', lineC);
+          svg.append('path').datum(data).attr('fill', 'none').attr('stroke', '#f59e0b').attr('stroke-width', 3).attr('stroke-dasharray', '7,4').attr('d', lineD);
+
+          data.forEach(d => {
+            svg.append('circle').attr('cx', x(d.stage)).attr('cy', yChrom(d.chrom)).attr('r', 6).attr('fill', '#3b82f6').attr('stroke', 'var(--svg-cell)').attr('stroke-width', 2);
+            svg.append('text').attr('x', x(d.stage)).attr('y', yChrom(d.chrom) - 11).attr('text-anchor', 'middle').attr('fill', 'var(--svg-blue-deep)').attr('font-size', 11.5).attr('font-weight', 800).text(d.chrom);
+
+            svg.append('rect').attr('x', x(d.stage) - 5).attr('y', yDna(d.dna) - 5).attr('width', 10).attr('height', 10).attr('transform', `rotate(45 ${x(d.stage)} ${yDna(d.dna)})`).attr('fill', '#f59e0b').attr('stroke', 'var(--svg-cell)').attr('stroke-width', 1.5);
+            svg.append('text').attr('x', x(d.stage)).attr('y', yDna(d.dna) + 21).attr('text-anchor', 'middle').attr('fill', 'var(--svg-amber)').attr('font-size', 11.2).attr('font-weight', 800).text(d.dna + 'C');
+          });
+        }
+
+        renderCurve('meiosis');
+        const bMei = document.getElementById('btn-curve-meiosis');
+        const bMit = document.getElementById('btn-curve-mitosis');
+        bMei.addEventListener('click', () => { bMei.classList.add('active'); bMit.classList.remove('active'); renderCurve('meiosis'); });
+        bMit.addEventListener('click', () => { bMit.classList.add('active'); bMei.classList.remove('active'); renderCurve('mitosis'); });
+      })();
+
+      /* =========================================================
+         11. INTERACTIVE ACTIVE RECALL QUIZ (24 Qs + 5 NEET TRAPS)
+         ========================================================= */
+      const partAData = [
+        ['10.1', 'Is cytoplasmic growth continuous or stage-specific, and what about DNA synthesis?', 'Cytoplasmic growth is <strong>continuous</strong>; DNA synthesis occurs only in <strong>one specific stage (S phase)</strong>.'],
+        ['10.1.1', 'How long is a typical human cell cycle in culture vs. a yeast cell cycle?', 'Human = <strong>~24 hours</strong> (M phase ~1 hr; Interphase &gt;95%); Yeast = <strong>~90 minutes</strong>.'],
+        ['10.1.1', 'During S phase in animal cells, what duplicates in the nucleus vs. the cytoplasm?', '<strong>DNA</strong> replicates in the <strong>nucleus</strong>; <strong>centriole</strong> duplicates in the <strong>cytoplasm</strong>.'],
+        ['10.1.1', 'An onion root tip cell (2n = 16, 2C) passes through S phase. What are its chromosome number, chromatid count, and DNA content at G<sub>2</sub>?', '<strong>16 chromosomes</strong>, <strong>32 chromatids</strong>, <strong>4C DNA</strong>.'],
+        ['10.1.1', 'From which phase do cells exit into G<sub>0</sub> (inactive/quiescent stage), and are they metabolically dead?', 'Exit <strong>G<sub>1</sub> phase</strong>; <strong>NO</strong>, they remain <strong>metabolically active</strong>.'],
+        ['10.1.1', 'Give NCERT\'s exception where haploid cells divide by mitosis in animals.', '<strong>Male honey bees</strong>.'],
+        ['10.2.1', 'What forms the <strong>mitotic apparatus</strong>?', '<strong>Two asters together with spindle fibres</strong> <em>(plus cytoplasmic proteinaceous components aid spindle assembly)</em>.'],
+        ['10.2.1', 'Which 4 structures are NOT visible under the microscope at the end of Prophase?', '<strong>Golgi complexes, ER, nucleolus, and nuclear envelope</strong>.'],
+        ['10.2.2', 'What marks the <em>start</em> of Metaphase, and why is Metaphase best for studying chromosome morphology?', '<strong>Complete disintegration of nuclear envelope</strong>; condensation is <strong>completed</strong>.'],
+        ['10.2.3', 'During mitotic Anaphase, which part of the chromosome leads, and what happens transiently to chromosome count inside the undivided cell?', '<strong>Centromere leads</strong> (arms trail); chromosome number <strong>transiently doubles</strong> (e.g., 16 &rarr; 32 chromosomes) upon centromere splitting.'],
+        ['10.2.4', 'What happens to chromosomes and organelles in mitotic Telophase?', 'Chromosomes <strong>decondense and lose individuality</strong>; <strong>nuclear envelope, nucleolus, Golgi, and ER reform</strong>.'],
+        ['10.2.5', 'What simple precursor represents the middle lamella in plant cytokinesis?', 'The <strong>cell-plate</strong> (grows centre &rarr; outward).'],
+        ['10.2.5', 'Give NCERT\'s classic example of a <strong>syncytium</strong>.', '<strong>Liquid endosperm in coconut</strong> (karyokinesis without cytokinesis).'],
+        ['10.3', 'Name the 3 tissues/cell types cited for mitotic repair, and the 2 plant meristems for lifelong growth.', 'Repair: <strong>upper epidermis, gut lining, blood cells</strong>; Meristems: <strong>apical and lateral cambium</strong>.'],
+        ['10.4.1', 'For a diploid cell with 2n = 16, how many bivalents, tetrads, and chromatids exist at Pachytene?', '<strong>8 bivalents = 8 tetrads = 32 chromatids</strong>.'],
+        ['10.4.1', 'In which sub-stage does synapsis occur, and in which sub-stage do 4 chromatids <em>clearly</em> appear as tetrads?', 'Synapsis = <strong>Zygotene</strong>; clearly appear as tetrads = <strong>Pachytene</strong>.'],
+        ['10.4.1', 'Name the exact chromatids and enzyme involved in crossing over.', '<strong>Non-sister chromatids of homologous chromosomes</strong>; enzyme = <strong>recombinase</strong> (at recombination nodules).'],
+        ['10.4.1', 'What marks the beginning of Diplotene, and where can Diplotene last months or years?', '<strong>Dissolution of synaptonemal complex</strong> (X-shaped chiasmata); <strong>oocytes of some vertebrates</strong>.'],
+        ['10.4.1', 'What marks Diakinesis, and what does it represent?', '<strong>Terminalisation of chiasmata</strong>; represents <strong>transition to metaphase</strong>.'],
+        ['10.4.1 vs 10.4.2', 'Contrast spindle attachment in Metaphase I vs. Metaphase II.', 'Metaphase I: attaches to kinetochores of <strong>homologous chromosomes</strong> (bivalents); Metaphase II: attaches to kinetochores of <strong>sister chromatids</strong>.'],
+        ['10.4.1', 'What happens to chromosomes in Telophase I, and what is the 2-cell stage called?', 'Chromosomes <strong>do NOT reach the extremely extended interphase state</strong>; forms a <strong>dyad of cells</strong>.'],
+        ['10.4.1–10.4.2', 'Does DNA replicate during Interkinesis? What mechanism moves separated chromatids to poles in Anaphase II?', '<strong>NO DNA replication</strong> in interkinesis; <strong>shortening of microtubules attached to kinetochores</strong>.'],
+        ['10.4.2', 'What is the 4-cell stage at the end of Telophase II called?', '<strong>Tetrad of cells</strong> (four haploid daughter cells).'],
+        ['10.5', 'State the two major significances of meiosis.', '<strong>(1) Conservation of specific chromosome number</strong> of a species across generations (paradoxically via halving, restored at fertilisation); <strong>(2) Increases genetic variability</strong> essential for <strong>evolution</strong>.']
+      ];
+
+      const partBData = [
+        ['Trap 1 (S Phase)', '<strong>Statement I:</strong> During S phase, both DNA content and chromosome number double.<br><strong>Statement II:</strong> In animal cells, centriole duplicates in cytoplasm during S phase.', 'Statement I is <strong>FALSE</strong> (DNA doubles 2C &rarr; 4C, <strong>chromosome number stays 2n</strong>); Statement II is <strong>TRUE</strong>.'],
+        ['Trap 2 (G₀ Stage)', '<strong>Statement I:</strong> Cells in G<sub>0</sub> (quiescent stage) are in an inactive stage of the cell cycle.<br><strong>Statement II:</strong> Cells in G<sub>0</sub> are metabolically inactive and dead.', 'Statement I is <strong>TRUE</strong> (NCERT calls G<sub>0</sub> an <em>"inactive stage"</em> for division); Statement II is <strong>FALSE</strong> (they <strong>remain metabolically active</strong>!).'],
+        ['Trap 3 (Anaphase Doubling)', '<strong>Statement I:</strong> In Anaphase I of meiosis, centromeres split and sister chromatids separate.<br><strong>Statement II:</strong> During mitotic Anaphase, centromere splitting temporarily doubles the chromosome number inside the undivided cell.', 'Statement I is <strong>FALSE</strong> (in Anaphase I, <strong>homologues separate</strong>; centromeres split in Anaphase II); Statement II is <strong>TRUE</strong>.'],
+        ['Trap 4 (Crossing Over)', '<strong>Statement I:</strong> Crossing over is completed by the end of Diplotene.<br><strong>Statement II:</strong> Diplotene is recognised by dissolution of the synaptonemal complex and X-shaped chiasmata.', 'Statement I is <strong>FALSE</strong> (recombination is <strong>completed by the end of Pachytene</strong>); Statement II is <strong>TRUE</strong>.'],
+        ['Trap 5 ("Tetrad")', '<strong>Statement I:</strong> A tetrad formed during Zygotene/Pachytene consists of four haploid cells.<br><strong>Statement II:</strong> Telophase II followed by cytokinesis produces a tetrad of cells.', 'Statement I is <strong>FALSE</strong> (Prophase I tetrad = <strong>4 chromatids</strong> of a single bivalent); Statement II is <strong>TRUE</strong>.']
+      ];
+
+      function mountQuiz(containerId, items, isTrap) {
+        const box = document.getElementById(containerId);
+        items.forEach(([tag, q, a], idx) => {
+          const card = document.createElement('div');
+          card.className = 'qa-card' + (isTrap ? ' trap-card' : '');
+          card.innerHTML = `
+            <div class="qa-q">
+              <div><span class="qa-sec">${isTrap ? tag : (idx + 1) + '. (' + tag + ')'}</span>${q}</div>
+              <span class="qa-pill">Show</span>
+            </div>
+            <div class="qa-a"><strong>Answer:</strong> ${a}</div>
+          `;
+          card.addEventListener('click', () => {
+            const open = card.classList.toggle('open');
+            card.querySelector('.qa-pill').textContent = open ? 'Hide' : 'Show';
+          });
+          box.appendChild(card);
+        });
+      }
+
+      mountQuiz('quiz-part-a', partAData, false);
+      mountQuiz('quiz-part-b', partBData, true);
+
+      document.getElementById('btn-reveal-all').addEventListener('click', () => {
+        document.querySelectorAll('.qa-card').forEach(c => {
+          c.classList.add('open');
+          c.querySelector('.qa-pill').textContent = 'Hide';
+        });
+      });
+
+      document.getElementById('btn-hide-all').addEventListener('click', () => {
+        document.querySelectorAll('.qa-card').forEach(c => {
+          c.classList.remove('open');
+          c.querySelector('.qa-pill').textContent = 'Show';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

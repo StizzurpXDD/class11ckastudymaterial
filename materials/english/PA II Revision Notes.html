@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PA-II Revision Notes — Class 11 CBSE English</title>
+<meta name="description" content="Sleek, distraction-free revision notes for Class 11 CBSE English PA-II: Birth, The Adventure, The Voice of the Rain, and Cross-Chapter Bridge." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --surface-2: #F2F0EB;
+    --ink: #17171C;
+    --ink-2: #484852;
+    --ink-muted: #747480;
+    --border: #E5E2DA;
+    --border-strong: #CECAC0;
+    --chapter-accent: #17171C;
+    --highlight: #FDE99A;
+    --highlight-ink: #17171C;
+    --trap-bg: #FCF6F2;
+    --trap-border: #C46A40;
+    --tip-bg: #F3F7F5;
+    --tip-border: #3B7A68;
+    --shadow-sm: 0 1px 2px rgba(20, 20, 25, 0.04);
+    --shadow-md: 0 12px 32px rgba(20, 20, 25, 0.07);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+    --header-h: 58px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0F0F12;
+    --surface: #17171C;
+    --surface-2: #1F1F26;
+    --ink: #EFEEF2;
+    --ink-2: #C4C3CC;
+    --ink-muted: #8B8B97;
+    --border: #272730;
+    --border-strong: #393945;
+    --highlight: #5E4B14;
+    --highlight-ink: #FFF4C8;
+    --trap-bg: #1E1714;
+    --trap-border: #D9855E;
+    --tip-bg: #131D1A;
+    --tip-border: #63B09A;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.45);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 28px);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.22s ease, color 0.22s ease;
+    min-height: 100vh;
+  }
+
+  button, input { font-family: inherit; color: inherit; }
+
+  /* Subtle top accent progress line */
+  .reading-progress {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--chapter-accent);
+    z-index: 45;
+    transition: width 0.1s linear;
+    opacity: 0;
+  }
+  .reading-progress.active { opacity: 1; }
+
+  /* Header */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--header-h);
+    padding: 0 24px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    white-space: nowrap;
+  }
+
+  .back-btn {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .back-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+
+  .header-center {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: none;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .search-wrap {
+    position: relative;
+    display: none;
+    align-items: center;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 10px;
+    width: 14px;
+    height: 14px;
+    color: var(--ink-muted);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 190px;
+    height: 32px;
+    padding: 0 28px 0 30px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.81rem;
+    outline: none;
+    transition: width 0.2s ease, border-color 0.15s ease;
+  }
+  .search-input:focus {
+    width: 235px;
+    border-color: var(--border-strong);
+  }
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    width: 19px;
+    height: 19px;
+    border: none;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-wrap.has-value .search-clear { display: flex; }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .icon-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+  .icon-btn svg { width: 15px; height: 15px; }
+
+  .in-reader .back-btn { display: inline-flex; }
+  .in-reader .brand { display: none; }
+  .in-reader .header-center { display: block; }
+  .in-reader .search-wrap { display: flex; }
+  .in-reader #printBtn { display: inline-flex; }
+  #printBtn { display: none; }
+
+  /* ---------- LANDING VIEW ---------- */
+  .landing {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: clamp(48px, 9vh, 96px) 24px 64px;
+    animation: fadeUp 0.35s ease;
+  }
+
+  .landing-header {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 48px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+
+  .landing h1 {
+    margin: 0 0 14px;
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4.6vw, 3.35rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  .landing-sub {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .chapter-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 28px 26px 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+  }
+
+  .chapter-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--card-accent);
+    opacity: 0.75;
+    transition: opacity 0.2s ease;
+  }
+
+  .chapter-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .chapter-card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  .card-book {
+    color: var(--card-accent);
+  }
+
+  .card-num {
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-title {
+    margin: 0 0 6px;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .card-author {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+
+  .card-summary {
+    margin: 0 0 24px;
+    font-size: 0.87rem;
+    line-height: 1.58;
+    color: var(--ink-2);
+    flex: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .card-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: transform 0.18s ease;
+  }
+
+  .chapter-card:hover .card-arrow {
+    transform: translateX(3px);
+  }
+
+  /* Wide bridge card below the 3 chapters */
+  .bridge-card {
+    margin-top: 18px;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 26px;
+  }
+
+  .bridge-card::before {
+    height: 100%;
+    width: 3px;
+    right: auto;
+    bottom: 0;
+  }
+
+  .bridge-card .card-left {
+    min-width: 0;
+  }
+
+  .bridge-card .card-title {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+
+  .bridge-card .card-summary {
+    margin: 0;
+    max-width: 62ch;
+  }
+
+  .landing-footer {
+    text-align: center;
+    margin-top: 48px;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  /* ---------- READER VIEW ---------- */
+  .reader {
+    display: none;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 24px 88px;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+    animation: fadeUp 0.28s ease;
+  }
+
+  .reader.visible {
+    display: grid;
+  }
+
+  .landing.hidden {
+    display: none;
+  }
+
+  /* Left TOC */
+  .toc {
+    position: sticky;
+    top: calc(var(--header-h) + 28px);
+    max-height: calc(100vh - var(--header-h) - 48px);
+    overflow-y: auto;
+    padding-right: 10px;
+    scrollbar-width: thin;
+  }
+
+  .toc-label {
+    font-size: 0.69rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+    padding-left: 10px;
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-left: 1px solid var(--border);
+  }
+
+  .toc-link {
+    display: block;
+    padding: 5px 10px 5px 14px;
+    font-size: 0.8rem;
+    line-height: 1.38;
+    color: var(--ink-muted);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    margin-left: -1px;
+    transition: color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .toc-link:hover {
+    color: var(--ink);
+  }
+
+  .toc-link.active {
+    color: var(--chapter-accent);
+    border-left-color: var(--chapter-accent);
+    font-weight: 500;
+  }
+
+  /* Reader Article */
+  .article {
+    max-width: 740px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .article-hero {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .article-kicker {
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--chapter-accent);
+    margin-bottom: 8px;
+  }
+
+  .article-hero h1 {
+    margin: 0 0 8px;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.8vw, 2.7rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .article-author {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+
+  .search-notice {
+    display: none;
+    margin-bottom: 20px;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    font-size: 0.82rem;
+    color: var(--ink-2);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-notice.visible { display: flex; }
+
+  /* Note Sections */
+  .note-section {
+    margin-bottom: 34px;
+  }
+
+  .note-section h3 {
+    margin: 0 0 14px;
+    font-family: var(--font-serif);
+    font-size: 1.38rem;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .note-section h4 {
+    margin: 22px 0 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+
+  .note-section p {
+    margin: 0 0 12px;
+    font-size: 0.94rem;
+    line-height: 1.68;
+    color: var(--ink-2);
+  }
+
+  .note-section ul,
+  .note-section ol {
+    margin: 0 0 14px;
+    padding-left: 20px;
+    font-size: 0.93rem;
+    line-height: 1.68;
+    color: var(--ink-2);
+  }
+
+  .note-section li {
+    margin-bottom: 6px;
+  }
+
+  .note-section li ul,
+  .note-section li ol {
+    margin-top: 6px;
+    margin-bottom: 4px;
+  }
+
+  .note-section strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .note-section code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+
+  .note-section blockquote {
+    margin: 12px 0 16px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--chapter-accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* Special Section Cards */
+  .note-section.kind-context,
+  .note-section.kind-blueprint,
+  .note-section.kind-trap,
+  .note-section.kind-recall,
+  .note-section.kind-tip {
+    padding: 20px 22px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .note-section.kind-context h3,
+  .note-section.kind-blueprint h3,
+  .note-section.kind-trap h3,
+  .note-section.kind-recall h3,
+  .note-section.kind-tip h3 {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+
+  .note-section.kind-blueprint,
+  .note-section.kind-trap,
+  .note-section.kind-tip {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .note-section.kind-blueprint::before,
+  .note-section.kind-trap::before,
+  .note-section.kind-tip::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 3px;
+  }
+
+  .note-section.kind-blueprint::before {
+    background: var(--chapter-accent);
+  }
+
+  .note-section.kind-blueprint h3 {
+    color: var(--chapter-accent);
+  }
+
+  .note-section.kind-trap {
+    background: var(--trap-bg);
+    border-color: color-mix(in srgb, var(--trap-border) 32%, transparent);
+  }
+
+  .note-section.kind-trap::before {
+    background: var(--trap-border);
+  }
+
+  .note-section.kind-trap h3 {
+    color: var(--trap-border);
+  }
+
+  .note-section.kind-tip {
+    background: var(--tip-bg);
+    border-color: color-mix(in srgb, var(--tip-border) 32%, transparent);
+  }
+
+  .note-section.kind-tip::before {
+    background: var(--tip-border);
+  }
+
+  .note-section.kind-tip h3 {
+    color: var(--tip-border);
+  }
+
+  .note-section.kind-context ul,
+  .note-section.kind-blueprint ul,
+  .note-section.kind-trap ul,
+  .note-section.kind-recall ol,
+  .note-section.kind-tip ul {
+    margin-bottom: 0;
+  }
+
+  .note-section.kind-rtc > ul > li {
+    list-style: none;
+    margin-left: -20px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Recall Answer Key */
+  .recall-key-wrap {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-strong);
+  }
+
+  .recall-toggle-btn {
+    height: 30px;
+    padding: 0 13px;
+    border-radius: 99px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+
+  .recall-toggle-btn:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .recall-key-body {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    line-height: 1.62;
+    color: var(--ink-2);
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  th, td {
+    padding: 11px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+
+  thead th {
+    background: var(--surface-2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody td { color: var(--ink-2); }
+
+  /* Switch Chapter Footer */
+  .next-nav {
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .switch-btn:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .switch-btn span.muted {
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  mark {
+    background: var(--highlight);
+    color: var(--highlight-ink);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  /* Search hide utility */
+  .note-section.search-hidden {
+    display: none;
+  }
+
+  /* Top FAB */
+  .top-fab {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 30;
+  }
+  .top-fab.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .reader {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .toc {
+      display: none;
+    }
+    .article {
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .chapter-grid {
+      grid-template-columns: 1fr;
+    }
+    .bridge-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .bridge-card::before {
+      height: 3px;
+      width: 100%;
+      bottom: auto;
+    }
+    .landing {
+      padding: 40px 18px 48px;
+    }
+    .header {
+      padding: 0 14px;
+    }
+    .header-center {
+      display: none !important;
+    }
+    .search-input {
+      width: 138px;
+    }
+    .search-input:focus {
+      width: 168px;
+    }
+  }
+
+  /* Print */
+  @media print {
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-2: #F6F6F6;
+      --ink: #000000;
+      --ink-2: #222222;
+      --ink-muted: #555555;
+      --border: #DDDDDD;
+    }
+    .header, .toc, .reading-progress, .top-fab, .next-nav, .search-notice, .recall-toggle-btn {
+      display: none !important;
+    }
+    .landing { display: none !important; }
+    .reader { display: block !important; padding: 0; max-width: 100%; }
+    .article { max-width: 100%; }
+    .note-section { break-inside: avoid-page; page-break-inside: avoid; }
+    .recall-key-body { display: block !important; }
+    .note-section.search-hidden { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header" id="siteHeader">
+  <div class="header-left">
+    <button type="button" class="brand" id="brandBtn">PA-II Notes</button>
+    <button type="button" class="back-btn" id="backBtn" aria-label="Back to chapters">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+        <path d="M19 12H5m6 6-6-6 6-6"/>
+      </svg>
+      <span>Chapters</span>
+    </button>
+  </div>
+
+  <div class="header-center" id="headerChapterTitle"></div>
+
+  <div class="header-right">
+    <div class="search-wrap" id="searchWrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search notes…" aria-label="Search current chapter notes" />
+      <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+    </div>
+
+    <button type="button" class="icon-btn" id="printBtn" title="Print / Save PDF" aria-label="Print chapter notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>
+      </svg>
+    </button>
+
+    <button type="button" class="icon-btn" id="themeBtn" title="Toggle light/dark mode" aria-label="Toggle theme">
+      <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+      </svg>
+      <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- LANDING VIEW -->
+<section class="landing" id="landingView" aria-label="Choose a chapter">
+  <div class="landing-header">
+    <span class="eyebrow">Class 11 CBSE English · Periodic Assessment II</span>
+    <h1>Focused Revision Notes</h1>
+    <p class="landing-sub">Select a chapter below to open only its clean, exam-ready notes—complete with a 15-second blueprint card, key traps, RTC extracts, and active recall.</p>
+  </div>
+
+  <div class="chapter-grid" id="chapterGrid"></div>
+  <div id="bridgeSlot"></div>
+
+  <div class="landing-footer">
+    Press <code>/</code> inside any chapter to search · Light &amp; dark mode saved locally
+  </div>
+</section>
+
+<!-- CHAPTER READER VIEW -->
+<main class="reader" id="readerView" aria-label="Chapter revision notes">
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-label">On This Page</div>
+    <ul class="toc-list" id="tocList"></ul>
+  </aside>
+
+  <article class="article" id="articleRoot">
+    <div class="article-hero" id="articleHero"></div>
+    <div class="search-notice" id="searchNotice">
+      <span id="searchNoticeText"></span>
+      <button type="button" class="recall-toggle-btn" id="clearSearchInline">Clear</button>
+    </div>
+    <div id="sectionsContainer"></div>
+    <div class="next-nav" id="nextNav"></div>
+  </article>
+</main>
+
+<button type="button" class="top-fab" id="topFab" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<script>
+const CHAPTERS_DATA = [{"id": "birth", "num": "01", "book": "Snapshots", "title": "Birth", "author": "A.J. Cronin", "accent": "#9E3B3B", "accentDark": "#E08080", "accentSoft": "rgba(158, 59, 59, 0.08)", "summary": "Andrew Manson’s midnight-to-dawn ordeal at Number 12 Blaina Terrace — practical instinct, conflict, and symbolic rebirth.", "meta": "Ch. 4 · Excerpt from The Citadel · 5 Recall Prompts", "sections": [{"id": "birth-quick-context", "titleHtml": "Quick Context (Use for Answer Intros)", "tocTitle": "Quick Context", "kind": "context", "html": "<ul><li><strong>Chapter:</strong> <em>Birth</em> by <strong>A.J. Cronin</strong> (<em>Snapshots</em>, Ch. 4 — excerpt from <em>The Citadel</em>).</li><li><strong>Setting:</strong> Small Welsh mining town of <strong>Blaenelly</strong> (Andrew’s house: <strong>Bryngower</strong>; patient’s house: <strong>Number 12 Blaina Terrace</strong>).</li><li><strong>Timeline:</strong> Nearly <strong>midnight → nearly 5:00 AM</strong>.</li><li><strong>Central Idea:</strong> Real medical practice demands instinct, recall, and relentless perseverance far beyond textbook theory—and saving a life brings unmatched fulfilment.</li></ul>"}, {"id": "birth-exam-blueprint-card", "titleHtml": "Exam Blueprint Card <em>(5-Line Snapshot)</em>", "tocTitle": "Exam Blueprint Card", "kind": "blueprint", "html": "<ul><li><strong>Title:</strong> Literal birth (and revival) of Joe &amp; Susan’s long-awaited boy + Andrew’s symbolic rebirth as a fulfilled physician.</li><li><strong>Core Themes / Message:</strong> Practical instinct vs. textbook theory; perseverance against despair; quiet devotion of ordinary families.</li><li><strong>Conflicts:</strong> <em>Internal:</em> Cynical mind vs. loving heart (Christine); baby vs. dying mother dilemma; despair vs. grit. <em>External:</em> Medical crisis; midwife’s defeatism; dim, improvised room.</li><li><strong>Key Contrasts / Atmosphere:</strong> Midnight stillness &amp; oil-lit gloom → frantic splashing &amp; sweat → cool 5:00 AM light; <em>icy/steaming</em>, <em>white/pink</em>, <em>limp/breathing</em>.</li><li><strong>Tone:</strong> Brooding &amp; weary → urgent, tense, harrowing → awed, quiet, humbly triumphant.</li></ul>"}, {"id": "birth-1-point-by-point-summary", "titleHtml": "1. Point-by-Point Summary", "tocTitle": "1. Point-by-Point Summary", "kind": "default", "html": "<h4>A. The Midnight Call (Nearly 12:00 AM)</h4>\n<ul><li><strong>Andrew Manson</strong>, newly out of medical school and assistant to <strong>Dr Edward Page</strong>, returns to <strong>Bryngower</strong> dull, listless, and brooding after a disappointing evening with <strong>Christine</strong> (the girl he loves).</li><li><strong>Joe Morgan</strong>, a burly driller who has been pacing outside for an hour, tells him his wife <strong>Susan</strong> wants him—<strong>before time</strong>—for their first child after nearly <strong>20 years</strong> of marriage.</li><li>Andrew fetches his bag and walks silently with Joe to <strong>Number 12 Blaina Terrace</strong>, having no premonition that this night call will shape his future in Blaenelly.</li><li>Strained and tense, Joe refuses to go inside but voices total trust in Andrew.</li></ul>\n<h4>B. Waiting &amp; Inner Turmoil (12:00 AM – 3:30 AM)</h4>\n<ul><li>Inside the clean, poorly furnished, oil-lit upstairs bedroom wait <strong>Susan</strong>, her tall, grey-haired <strong>mother</strong> (nearly <strong>70</strong>), and a stout, elderly <strong>midwife/nurse</strong>.</li><li>Fearing Andrew might leave during the wait, the old woman quickly offers tea and calls him <strong>\"Doctor, <em>bach</em>\"</strong> (Welsh term of endearment). Andrew reassures her he will not run away.</li><li>Overwrought and aware the case needs full attention, Andrew sits by the kitchen fire with <em>\"a queer lethargy of spirit.\"</em> An hour later, after checking upstairs, he sits opposite the silent, watching old woman.</li><li>Haunted by an episode witnessed at <strong>Cardiff station</strong>, Andrew thinks morbidly of failed marriages:<ul><li><strong>Bramwell:</strong> Foolishly devoted to a woman who deceived him sordidly.</li><li><strong>Edward Page:</strong> Bound to the shrewish <strong>Blodwen</strong>.</li><li><strong>Denny:</strong> Living unhappily, apart from his wife.</li></ul></li><li>Caught between his doubting mind and loving heart (thinking of Christine), he starts when the old woman speaks: Susan asked not to be given <strong>chloroform</strong> if it would harm the baby. Andrew kindly assures her the anaesthetic is safe.</li></ul>\n<h4>C. Delivery &amp; The Urgent Dilemma (3:30 AM – First Streaks of Dawn)</h4>\n<ul><li>At <strong>half-past three</strong>, the nurse calls Andrew up. After an hour of <em>\"long, harsh struggle,\"</em> as dawn begins, the child is born <strong>lifeless</strong>.</li><li><strong>Crisis:</strong> Susan collapses—almost pulseless and not yet out of <strong>ether</strong> <em>(note Cronin’s shift from chloroform before delivery to ether afterwards)</em>. Torn between reviving the baby and saving the mother, Andrew acts instinctively: hands the child to the nurse and tends to Susan.</li><li>He smashes a <strong>glass ampule</strong>, injects medicine with a hypodermic syringe, and works unsparingly until Susan’s heart strengthens and it is safe to leave her.</li></ul>\n<h4>D. Discovery &amp; Resuscitation Attempt</h4>\n<ul><li>Asking <em>\"Where’s the child?\"</em>, Andrew sees the frightened midwife had placed it <strong>under the bed</strong> among <strong>sodden newspapers</strong>.</li><li>He pulls out a perfectly formed <strong>boy</strong>—warm and limp, <em>\"white and soft as tallow\"</em> <em>(hard animal fat melted for soap, candles, etc.)</em>, cord hastily slashed, head lolling, limbs seemingly boneless.</li><li>The whiteness immediately signals <strong><em>asphyxia, pallida</em></strong> <em>(NCERT footnote: suffocation or <strong>unconscious condition</strong> caused by lack of oxygen and excess carbon dioxide in the blood, accompanied by pale skin, weak pulse, and <strong>loss of reflexes</strong>)</em>.</li><li>His mind races back to a case he once saw <strong>in the Samaritan</strong> <em>(text gives no footnote—avoid assuming hospital vs. medical journal)</em>.</li><li>He demands <strong>hot water, cold water, and basins</strong>, overrides the faltering nurse (<em>\"Quick!\"</em>), lays the baby on a blanket, and alternates plunging it between <strong>icy cold</strong> and <strong>steaming hot</strong> baths in a special method of respiration.</li></ul>\n<h4>E. Escalation (15 → 30 Minutes) &amp; The Miracle</h4>\n<ul><li><strong>At 15 minutes:</strong> Sweat blinds Andrew, his sleeve drips, he pants for breath—still no sign of life. Hopelessness mounts; the midwife stares in consternation, and the old woman presses herself against the wall in silent agony. Stumbling on a wet towel, Andrew nearly drops the slippery child.</li><li>The midwife whimpers: <em>\"For mercy’s sake, Doctor. It’s stillborn.\"</em></li><li><strong>At 30 minutes:</strong> Refusing to quit after half an hour of vain labour, Andrew makes <strong>one last effort</strong>—rubbing the child with a <strong>rough towel</strong> and <strong>crushing and releasing the little chest</strong> with both hands.</li><li><strong>Revival:</strong> The <em>\"pigmy chest\"</em> gives a short, convulsive heave, then deeper gasps. A <strong>joyful iridescent bubble</strong> of mucus appears at one nostril; limbs regain tone; head stops flopping back; blanched skin turns <strong>pink</strong>; and finally <strong>the child cries</strong>.</li><li>The midwife sobs hysterically in relief. Leaving the chaotic room (Susan sleeping safely under anaesthetic; the old woman’s lips moving in <strong>silent prayer</strong>), Andrew goes downstairs—<strong>at the scullery</strong> <em>(room for washing dishes/similar work)</em>, <strong>he takes a long drink of water</strong>, then grabs his hat and coat.</li></ul>\n<h4>F. Dawn &amp; Fulfilment (Nearly 5:00 AM)</h4>\n<ul><li>Outside, Andrew tells the tense, expectant Joe: <strong>\"All right, Joe. Both all right.\"</strong></li><li>Walking home in the morning light with the first night-shift miners, spent and slow, Andrew is oblivious to all past work in Blaenelly—repeating inwardly that he has finally done something real.</li></ul>"}, {"id": "birth-2-significance-of-the-title-birth", "titleHtml": "2. Significance of the Title: <em>“Birth”</em>", "tocTitle": "2. Significance of the Title: “Birth”", "kind": "default", "html": "<ul><li><strong>Literal Birth:</strong> The arrival and miraculous revival of Joe and Susan Morgan’s long-awaited first child (a baby boy) after nearly 20 years of marriage.</li><li><strong>Symbolic Rebirth of Andrew:</strong> Entering the house <em>\"dull and listless,\"</em> burdened by personal cynicism and inexperience, Andrew emerges <strong>reborn as a real physician</strong>—purposeful, confident, and fulfilled (<em>\"I’ve done something real at last\"</em>).</li><li><strong>Birth of Hope &amp; Faith:</strong> Restores joy to a family waiting two decades and affirms that love and devotion (<em>Joe, Susan, the old woman</em>) exist alongside the failed marriages Andrew had brooded over.</li></ul>"}, {"id": "birth-3-hopes-expectations-of-the-family", "titleHtml": "3. Hopes &amp; Expectations of the Family <em>(Bundled)</em>", "tocTitle": "3. Hopes & Expectations of the Family", "kind": "default", "html": "<ul><li><strong>Twenty-year longing:</strong> Joe and Susan have been married nearly <strong>20 years</strong>, expecting their <strong>first child</strong>—making the premature delivery emotionally high-stakes.</li><li><strong>Susan Morgan’s stake:</strong> Deeply committed to protecting her unborn baby; explicitly instructs her mother to refuse <strong>chloroform</strong> if there is any risk to the child—putting the baby’s safety before her own pain.</li><li><strong>Mrs Morgan’s mother:</strong> Echoes Susan’s yearning (<em>\"Ay, we all are, I fancy\"</em>). Her longing for a grandchild matches her daughter’s; first fears Andrew will leave, later stands silently pressed against the wall with hand at her throat, and ends in silent prayer.</li><li><strong>Joe Morgan:</strong> Waits outside pacing for hours (midnight to nearly 5:00 AM) under visible strain, placing complete faith in Andrew (<em>\"I know ye’ll do well for us\"</em>) as his only anchor of hope.</li></ul>"}, {"id": "birth-4-internal-vs-external-conflicts", "titleHtml": "4. Internal vs. External Conflicts", "tocTitle": "4. Internal vs. External Conflicts", "kind": "default", "html": "<ul><li><strong>Internal Conflicts (Within Andrew):</strong><ul><li><em>Mind vs. Heart:</em> Doubting, cynical reason (viewing marriages like Bramwell’s, Page’s, and Denny’s as <em>\"dismal failures\"</em>) vs. his overflowing heart wishing marriage to be <em>\"an idyllic state\"</em> (Christine).</li><li><em>Urgent Ethical Dilemma:</em> Desire to immediately resuscitate the <strong>lifeless child</strong> vs. professional duty to save the <strong>collapsing mother</strong> first.</li><li><em>Despair vs. Determination:</em> Crushing exhaustion and <em>\"raging hopelessness\"</em> (after 15 → 30 minutes of failure) vs. stubborn refusal to quit.</li></ul></li><li><strong>External Conflicts:</strong><ul><li><em>Medical Crisis:</em> Racing against Susan’s fading pulse and the baby’s <em>asphyxia, pallida</em>.</li><li><em>Andrew vs. the Midwife’s Defeatism:</em> Her hesitation (<em>\"But, Doctor—\"</em>), hiding the baby under the bed, and pleading to stop (<em>\"It’s stillborn\"</em>).</li><li><em>Man vs. Exhaustion &amp; Environment:</em> Dark, cramped, oil-lit room; slipping on sopping towels; sweat blinding his eyes; limited household tools (kettle, ewer, basins, rough towel).</li></ul></li></ul>"}, {"id": "birth-5-practicalism-vs-textbook-theory", "titleHtml": "5. Practicalism vs. Textbook Theory <em>(Exam Favourite)</em>", "tocTitle": "5. Practicalism vs. Textbook Theory", "kind": "default", "html": "<ul><li><strong>No Neat Conditions:</strong> Textbooks describe controlled procedures; real practice gives an oil-lit room, a collapsed mother still under ether, a frightened midwife, and a baby hidden under sodden newspapers.</li><li><strong>Instinct Over Step-by-Step Rules:</strong> When faced with a simultaneous life-or-death emergency, Andrew solves the dilemma <em>\"blindly, instinctively\"</em>—he cannot pause to consult a manual.</li><li><strong>Applied Observation Over Rote Theory:</strong> Recognizing <em>asphyxia, pallida</em> triggers recall of a real case he once saw <strong>in the Samaritan</strong>, turning memory into immediate improvisation with household basins, kettle, icy/steaming water, and a rough towel.</li><li><strong>Emotional Grit:</strong> Textbooks tell you <em>how</em> to treat; real medicine demands refusing to give up for 30 punishing minutes even when everyone else declares the patient dead.</li><li><strong>Visual Proof:</strong> The clean, theoretical world disappears beneath the <em>\"shuddering litter\"</em>—impaled syringe, knocked-over ewer, puddles, and soaked blankets—showing medicine is raw, physical, and deeply human.</li></ul>"}, {"id": "birth-6-suspense-tension-atmosphere", "titleHtml": "6. Suspense, Tension &amp; Atmosphere", "tocTitle": "6. Suspense, Tension & Atmosphere", "kind": "default", "html": "<ul><li><strong>Setting &amp; Silence:</strong> Midnight cold (<em>\"cool and deep with quiet mystery\"</em>), narrow stairs, dim oil lamp, cinder rustle, slow clock tick-tock, and Joe’s rhythmic pacing footsteps build quiet foreboding.</li><li><strong>Escalating Time Pressure:</strong> Midnight call → 1-hour wait → <strong>3:30 AM</strong> summoned → 1-hour <em>\"long, harsh struggle\"</em> → <strong>dawn</strong> lifeless birth → <strong>15 minutes</strong> of failure → <strong>30 minutes</strong> final effort → <strong>5:00 AM</strong> relief.</li><li><strong>Sharp Pacing Shift:</strong> Slow, reflective waiting suddenly explodes into short, urgent commands (<em>\"Quick! Quick!\"</em>), flying ampules, splashing water, and panting breath.</li><li><strong>Silent Onlookers:</strong> The midwife’s <em>\"stark consternation\"</em> and the old woman’s burning, silent eyes turn the bedroom into a charged emotional arena.</li><li><strong>Climactic Release:</strong> Tension snaps with the <strong>iridescent bubble</strong>, pink skin, and child’s cry—easing into quiet prayer, a long drink of water at the scullery, and cool morning light.</li></ul>"}, {"id": "birth-7-character-sketches", "titleHtml": "7. Character Sketches", "tocTitle": "7. Character Sketches", "kind": "default", "html": "<h4>Andrew Manson (Protagonist)</h4>\n<ul><li><strong>Young &amp; Dedicated:</strong> Newly qualified; keeps his promise to remain all night despite fatigue and inner distress.</li><li><strong>Human &amp; Conflicted:</strong> Not detached—enters emotionally drained by Christine and bitter about failed marriages, yet grows empathetic and grounded through the night.</li><li><strong>Decisive Under Pressure:</strong> Acts instinctively to stabilise Susan before turning to the baby.</li><li><strong>Resourceful &amp; Practical:</strong> Diagnoses <em>asphyxia, pallida</em> immediately and recalls the treatment once seen <strong>in the Samaritan</strong>.</li><li><strong>Relentlessly Persevering:</strong> Pushes past defeatism, blinding sweat, and 30 minutes of failure until life returns.</li><li><strong>Humble &amp; Fulfilled:</strong> Seeks no praise; finds quiet triumph purely in saving two lives.</li></ul>\n<h4>Joe Morgan</h4>\n<ul><li><strong>Devoted &amp; Anxious:</strong> Burly driller enduring intense emotional strain pacing outside for hours awaiting his first child after nearly 20 years.</li><li><strong>Trusting:</strong> Refuses to enter yet rests complete faith in Andrew’s ability.</li></ul>\n<h4>Mrs Morgan’s Mother</h4>\n<ul><li><strong>Wise &amp; Perceptive:</strong> Nearly 70, composed, with <em>\"probing\"</em> eyes; reads Andrew’s weariness and anchors him with tea and gentle warmth (<em>\"Doctor, bach\"</em>).</li><li><strong>Protective &amp; Prayerful:</strong> Speaks up for Susan’s wish regarding chloroform; watches silently in fierce hope and closes in silent prayer.</li></ul>\n<h4>Susan Morgan</h4>\n<ul><li><strong>Selfless &amp; Deeply Devoted:</strong> Unconscious through the climax, yet her resolve defines the family’s stake—so <em>\"awful set upon this child\"</em> that she asks to refuse chloroform if it could harm the baby.</li></ul>\n<h4>The Midwife / Nurse</h4>\n<ul><li><strong>Conventional &amp; Fearful:</strong> Assists during delivery but panics at the lifeless birth (shoves the baby beneath the bed among sodden newspapers).</li><li><strong>Defeatist yet Emotional:</strong> Hesitates at Andrew’s orders and gives up early (<em>\"It’s stillborn\"</em>), yet breaks into hysterical sobs of gratitude when the baby cries.</li></ul>"}, {"id": "birth-8-literary-devices", "titleHtml": "8. Literary Devices (Strict Text Evidence)", "tocTitle": "8. Literary Devices", "kind": "default", "html": "<ul><li><strong>Similes:</strong><ul><li><em>\"white and soft as tallow\"</em> — lifeless, pale softness of the newborn.</li><li><em>\"lay like a broken stem\"</em> — hastily slashed umbilical cord.</li><li><em>\"like some crazy juggler\"</em> — Andrew frantically alternating the baby between hot and cold basins.</li><li><em>\"like a strange, white fish\"</em> — wet, slippery child he nearly drops.</li></ul></li><li><strong>Metaphors:</strong><ul><li><em>\"a frantic race against her ebbing strength\"</em> — Susan’s fading vitality compared to a receding tide.</li><li><em>\"a queer lethargy of spirit\"</em> — Andrew’s heavy mental exhaustion.</li></ul></li><li><strong>Transferred Epithet / Personification:</strong><ul><li><em>\"shuddering litter\"</em> — the room’s mess isn’t literally shuddering; it transfers the raw, shaking shock of the struggle onto the scattered objects.</li><li><em>\"a joyful iridescent bubble\"</em> — the bubble of mucus is physical (not a metaphor); <em>\"joyful\"</em> transfers Andrew’s relief onto the bubble, pairing with visual imagery and symbolism of returning life.</li></ul></li><li><strong>Contrasts / Imagery:</strong><ul><li><strong>Temperature:</strong> face <em>\"heated with his own exertions, chilled suddenly\"</em>; <em>\"icy\"</em> vs. <em>\"steaming\"</em> bath.</li><li><strong>Colour (Death → Life):</strong> <em>\"pallid\"</em> / <em>\"blanched\"</em> / <em>\"white and soft as tallow\"</em> vs. <em>\"slowly turning pink.\"</em></li><li><strong>Body Tone:</strong> <em>\"limp\"</em>, <em>\"lax\"</em>, <em>\"boneless\"</em>, <em>\"spinelessly\"</em> vs. <em>\"short, convulsive heave\"</em>, <em>\"no longer boneless.\"</em></li><li><strong>Light / Time:</strong> oil-lit midnight darkness → <em>\"first streaks of dawn\"</em> → <em>\"quite light\"</em> at 5:00 AM.</li></ul></li><li><strong>Irony:</strong><ul><li>The <em>\"stillborn\"</em> child placed under the bed among sodden newspapers is revived into full life.</li><li>Andrew arrives cynical about love/marriage and <em>\"dull and listless,\"</em> yet witnesses selfless family devotion and experiences his greatest fulfilment.</li></ul></li><li><strong>Symbolism:</strong><ul><li><strong>Morning light / 5:00 AM miners</strong> → renewal, ordinary human resilience, and Andrew’s fresh start.</li><li><strong>Impaled hypodermic syringe &amp; puddles</strong> → messy reality of real-life medicine vs. textbook perfection.</li></ul></li></ul>"}, {"id": "birth-9-high-scoring-phrases-exact-quotes", "titleHtml": "9. High-Scoring Phrases &amp; Exact Quotes (Weave 2–6 Words Into Sentences)", "tocTitle": "9. High-Scoring Phrases & Exact Quotes", "kind": "default", "html": "<div class=\"table-wrap\"><table><thead><tr><th>Theme / Question</th><th>Exact Text Phrase / Quote</th></tr></thead><tbody><tr><td><strong>Andrew’s mood &amp; setting</strong></td><td><em>\"dull and listless\"</em> / <em>\"cool and deep with quiet mystery\"</em> / <em>\"a queer lethargy of spirit\"</em></td></tr><tr><td><strong>Old woman’s warmth &amp; insight</strong></td><td><em>\"Doctor, bach\"</em> / <em>\"eyes strangely alive and wise, probing, never leaving his face\"</em></td></tr><tr><td><strong>Andrew’s inner conflict</strong></td><td><em>\"conflict between his level, doubting mind and his overflowing heart\"</em> / <em>\"dismal failures\"</em> vs. <em>\"an idyllic state\"</em></td></tr><tr><td><strong>Family stake &amp; trust</strong></td><td><em>\"awful set upon this child\"</em> / <em>\"But, man, I know ye’ll do well for us.\"</em></td></tr><tr><td><strong>Saving Susan (urgency)</strong></td><td><em>\"shiver of horror\"</em> / <em>\"a frantic race against her ebbing strength\"</em></td></tr><tr><td><strong>Condition &amp; diagnosis</strong></td><td><em>\"white and soft as tallow\"</em> / <em>\"lay like a broken stem\"</em> / <em>\"asphyxia, pallida\"</em> / <em>\"in the Samaritan\"</em></td></tr><tr><td><strong>Treatment &amp; struggle</strong></td><td><em>\"like some crazy juggler\"</em> / <em>\"like a strange, white fish\"</em> / <em>\"a raging hopelessness\"</em></td></tr><tr><td><strong>Midwife’s despair</strong></td><td><em>\"For mercy’s sake, Doctor. It’s stillborn.\"</em></td></tr><tr><td><strong>The miracle / revival</strong></td><td><em>\"pigmy chest\"</em> / <em>\"a joyful iridescent bubble\"</em> / <em>\"exquisitely, came the child’s cry\"</em></td></tr><tr><td><strong>Messy aftermath</strong></td><td><em>\"shuddering litter\"</em> / <em>\"hypodermic syringe impaled by its point in the linoleum\"</em></td></tr><tr><td><strong>Scullery &amp; ending</strong></td><td><em>\"At the scullery he took a long drink of water.\"</em> / <em>\"All right, Joe. Both all right.\"</em> / <strong>\"I’ve done something; oh, God! I’ve done something real at last.\"</strong></td></tr></tbody></table></div>"}, {"id": "birth-trap-confusion-box", "titleHtml": "Trap &amp; Confusion Box", "tocTitle": "Trap & Confusion Box", "kind": "trap", "html": "<ul><li><strong>Why the midwife hid the baby:</strong> Sheer panic/fright assuming it was stillborn (<em>\"frightened gesture\"</em>), <strong>not</strong> malice or cruelty.</li><li><strong>Chloroform vs. ether:</strong> Susan’s mother names <strong>chloroform</strong> before delivery; the narrator says Susan is <em>\"not yet out of the <strong>ether</strong>\"</em> afterwards—keep the speaker/moment distinct.</li><li><strong><code>in the Samaritan</code>:</strong> Printed <strong>without</strong> a footnote in NCERT—avoid asserting definitively whether it refers to a hospital or a medical journal.</li><li><strong>Scullery action:</strong> Andrew <strong><em>\"took a long drink of water\"</em></strong> at the scullery (<em>not</em> washing dishes or washing water down).</li><li><strong>Final line mode:</strong> Andrew <strong>thinks</strong> <em>\"I’ve done something real at last\"</em> silently while walking with night-shift miners; aloud to Joe he only says <em>\"All right, Joe. Both all right.\"</em></li></ul>"}, {"id": "birth-high-probability-rtc-extracts", "titleHtml": "High-Probability RTC Extracts", "tocTitle": "High-Probability RTC Extracts", "kind": "rtc", "html": "<ul><li><strong>1.</strong> <em>\"Susan said not to give her the chloroform if it would harm the baby. She’s awful set upon this child, Doctor, bach.\"</em><ul><li><strong>Speaker / Listener:</strong> Mrs Morgan’s mother → Andrew (kitchen, waiting). | <strong>Tone:</strong> Anxious, tender, quietly protective. | <strong>Focus:</strong> Captures 20-year stake + Susan’s selfless love before she goes unconscious.</li></ul></li><li><strong>2.</strong> <em>\"The dilemma was so urgent he did not solve it consciously. Blindly, instinctively, he gave the child to the nurse and turned his attention to Susan Morgan...\"</em><ul><li><strong>Speaker:</strong> Third-person narrator (focused on Andrew). | <strong>Tone:</strong> Urgent, breathless, decisive. | <strong>Focus:</strong> Shows real-life triage overrides neat textbook steps; mother is stabilised first (<em>ether</em>).</li></ul></li><li><strong>3.</strong> <em>\"I’ve done something; oh, God! I’ve done something real at last.\"</em><ul><li><strong>Speaker:</strong> Andrew’s internal monologue (nearly 5:00 AM, walking with miners). | <strong>Tone:</strong> Exhausted, awed, humbly fulfilled. | <strong>Focus:</strong> Marks his symbolic rebirth; <em>\"oblivious to all other work he had done in Blaenelly.\"</em></li></ul></li></ul>"}, {"id": "birth-active-recall-sprint", "titleHtml": "Active Recall Sprint <em>(Answer mentally before checking the key)</em>", "tocTitle": "Active Recall Sprint", "kind": "recall", "html": "<ol><li>What medical condition (exact comma spelling) does the pallid baby have, and what 2 key symptoms sit in NCERT’s footnote besides paleness?</li><li>Name the 3 unhappy marriages Andrew recalls from Cardiff station and Dr Page’s wife’s name.</li><li>Exact time milestones: arrival → summoned upstairs → lifeless birth → first wave of defeat → final effort → dawn outside.</li><li>What exact physical action revives the baby <em>after</em> the alternating hot/cold baths fail?</li><li>List 2 similes Cronin uses for the baby/cord and 1 transferred epithet for the room.</li></ol>\n<div class=\"recall-key-wrap\"><button type=\"button\" class=\"recall-toggle-btn\" aria-expanded=\"false\">Show Answer Key</button><div class=\"recall-key-body\" hidden><strong>Answer Key:</strong> 1. <code>asphyxia, pallida</code> — unconscious condition (lack of O₂/excess CO₂), weak pulse, loss of reflexes. | 2. Bramwell, Edward Page (Blodwen), Denny. | 3. ~12 AM → 3:30 AM → ~4:30 AM (dawn) → 15 min → 30 min → ~5 AM. | 4. Rubbing with a rough towel + crushing &amp; releasing the tiny chest with both hands. | 5. \"white and soft as tallow\", \"like a broken stem\" (or \"like a strange, white fish\"); \"shuddering litter\".</div></div>"}]}, {"id": "adventure", "num": "02", "book": "Hornbill", "title": "The Adventure", "author": "Jayant Narlikar", "accent": "#354B8A", "accentDark": "#8FA6EC", "accentSoft": "rgba(53, 75, 138, 0.08)", "summary": "Professor Gaitonde’s transition into an uncolonised parallel India — Panipat, Catastrophe Theory, and quantum reality.", "meta": "Ch. 5 · Alternate History · 5 Recall Prompts", "sections": [{"id": "adventure-quick-context", "titleHtml": "Quick Context (Use for Answer Intros)", "tocTitle": "Quick Context", "kind": "context", "html": "<ul><li><strong>Chapter:</strong> <em>The Adventure</em> by <strong>Jayant Narlikar</strong> (<em>Hornbill</em>, Ch. 5 — adapted version, NCERT Reprint 2026–27).</li><li><strong>Genre:</strong> Science-fiction / alternate history uniting <strong>history, physics, and philosophy</strong>.</li><li><strong>Central Idea:</strong> Reality may not be single or fixed. Small turning points (<em>Catastrophe Theory</em>) can split history into parallel worlds (<em>Quantum Theory</em>), and an observer might temporarily shift between them <strong>without time-travelling</strong>.</li></ul>"}, {"id": "adventure-exam-blueprint-card", "titleHtml": "Exam Blueprint Card <em>(5-Line Snapshot)</em>", "tocTitle": "Exam Blueprint Card", "kind": "blueprint", "html": "<ul><li><strong>Title:</strong> Not a physical survival thriller—an intellectual, metaphysical <em>adventure</em> into a parallel world that reshapes Gaitonde’s worldview.</li><li><strong>Core Themes / Message:</strong> Contingency of history (one bullet alters centuries); national self-respect; multiplicity of reality; shared inquiry of history, science, &amp; philosophy.</li><li><strong>Conflicts:</strong> Reality vs. fantasy/hallucination; fixed history vs. coexisting possibilities; tradition (999 chaired meetings) vs. reform (Azad Maidan); determinism vs. quantum uncertainty.</li><li><strong>Key Contrasts / Atmosphere:</strong> Familiar Pune–Ghat route → uncanny British Bombay → calm, quiet Town Hall library → hostile, chaotic Azad Maidan → rational, sober discussion with Rajendra.</li><li><strong>Tone:</strong> Inquisitive &amp; slightly amazed → scholarly, tense, confrontational → analytical, intellectually honest, grave.</li></ul>"}, {"id": "adventure-1-point-by-point-summary", "titleHtml": "1. Point-by-Point Summary", "tocTitle": "1. Point-by-Point Summary", "kind": "default", "html": "<h4>A. Journey Into an Alternate Bombay (Train Ride)</h4>\n<ul><li><strong>Professor Gangadharpant Gaitonde</strong> (a historian) travels on the <strong>Jijamata Express</strong> along the Pune–Bombay route (faster than the <em>Deccan Queen</em>; no industrial townships outside Pune; <strong>Lonavala</strong> in <strong>40 minutes</strong> → ghat section unchanged → brief stop at <strong>Karjat</strong> → roared past <strong>Kalyan</strong>). He plans to check library books and later consult <strong>Rajendra Deshpande</strong> in Pune.</li><li>Beyond the long tunnel at <strong>Sarhad</strong>, an Anglo-Indian checks permits. Fellow passenger <strong>Khan Sahib</strong> (bound for <strong>Peshawar</strong> via Delhi–Lahore on the <em>Frontier Mail</em>) notes: <em>\"This is where the British Raj begins.\"</em></li><li>Suburban blue carriages read <strong>GBMR</strong> (<em>Greater Bombay Metropolitan Railway</em>) with tiny <strong>Union Jacks</strong> painted on each side.</li><li>Neat, clean <strong>Victoria Terminus</strong> (staff mostly Anglo-Indians and Parsees, plus a few British officers) opens directly onto a shock: <strong>East India House Headquarters of the East India Company</strong>—alive and flourishing, though in real history it ended shortly after 1857.</li><li>On <strong>Hornby Road</strong>, instead of <em>Handloom House</em>, stand <strong>Boots</strong>, <strong>Woolworth</strong>, <strong>Lloyds</strong>, <strong>Barclays</strong>, and other British banks.</li><li>Turning along <strong>Home Street</strong> into <strong>Forbes building</strong>, an English receptionist finds <strong>no Mr Vinay Gaitonde</strong> (his son) in any list or branch directory—hinting that if he himself is dead here, his son may never have been born.</li></ul>\n<h4>B. Solving the Riddle at the Asiatic Society Library (Town Hall)</h4>\n<ul><li>Gaitonde checks his <strong>own 5-volume history</strong>:<ul><li><strong>Volumes 1–4</strong> (<strong>Ashoka → Samudragupta → Mohammad Ghori → Aurangzeb’s death</strong>): Identical to real history.</li><li><strong>Volume 5 (The Divergence):</strong> Written in his unmistakable style, yet unfamiliar! The <strong>Battle of Panipat</strong> ended in a <strong>Maratha victory</strong>—<strong>Sadashivrao Bhau</strong> and young <strong>Vishwasrao</strong> routed <strong>Abdali</strong> and chased him back to Kabul.</li></ul></li><li><strong>Aftermath in Alternate Vol. 5</strong> (not a <em>blow-by-blow account</em>):<ul><li>Great <strong>morale booster</strong>; <strong>East India Company</strong> shelved expansion.</li><li><strong>Vishwasrao</strong>—who <strong>eventfully</strong> succeeded his father in <strong>1780 A.D.</strong> <em>(exact NCERT wording; some guides alter it to “eventually”)</em>—and brother <strong>Madhavrao</strong> combined political acumen with valour; trouble-maker <strong>Dadasaheb</strong> retired. The Company shrank to pockets near <strong>Bombay, Calcutta, and Madras</strong>.</li><li>Peshwas kept a <strong>puppet Mughal regime</strong> in Delhi, built <strong>science &amp; technology centres</strong>, and used Company experts <em>only</em> to achieve self-sufficiency.</li><li>20th century: India moved toward <strong>democracy</strong>; Delhi’s <em>Shahenshah</em> became a rubber-stamp figurehead.</li><li>By a <strong>treaty of 1908</strong>, independent India leased <strong>Bombay</strong> to Britain strictly for commerce until <strong>2001</strong>.</li></ul></li><li>To learn <em>how</em> the Marathas won, Gaitonde reads <strong><em>Bhausahebanchi Bakhar</em></strong> (normally unreliable, <strong>doctored accounts</strong>, yet hiding a germ of truth). Three lines reveal a shot brushed past Vishwasrao’s ear: <em>\"Even the difference of a <strong>til (sesame)</strong> would have led to his death.\"</em></li><li>At <strong>8:00 PM</strong> closing (opens <strong>8:00 AM</strong>), Gaitonde puts notes in his right pocket and absent-mindedly slips the <strong><em>Bakhar</em></strong> into his <strong>left pocket</strong>.</li></ul>\n<h4>C. Azad Maidan &amp; Sudden Vanishing</h4>\n<ul><li>After finding a guest house and a frugal meal, he enters a lecture <em>pandal</em> at <strong>Azad Maidan</strong>.</li><li>Mesmerised by an <strong>unoccupied presidential chair</strong>, force of habit pulls him onto the stage to sit in it.</li><li>The crowd erupts: this series <strong>abolished chairpersons long ago</strong> (<em>\"The chair is symbolic, don’t you know?\"</em>). Gaitonde grabs the mic, comparing an unchaired lecture to <em>Hamlet</em> without the Prince of Denmark.</li><li>Experienced from <strong>999 meetings</strong> (including hostile Pune crowds), he persists while pelted with <strong>tomatoes, eggs, and other objects</strong>. As the mob swarms the stage to eject him bodily, <strong>Gaitonde vanishes</strong>.</li><li>Next morning, he is found at <strong>Azad Maidan</strong> back in the real world—after being <strong>absent for two days</strong> following a <strong>collision with a truck</strong> <em>(exact crash location is not stated in the text)</em>.</li></ul>\n<h4>D. Scientific Explanation &amp; Ending (With Rajendra Deshpande)</h4>\n<ul><li>Gaitonde narrates everything to physicist <strong>Rajendra Deshpande</strong>. Before the truck collision, Gaitonde had been thinking about <strong>catastrophe theory and its implications for history</strong>.</li><li>Rajendra suspects hallucination—until Gaitonde produces a <strong>torn-off page</strong> from the alternate <em>Bakhar</em> (the book itself was lost in the melee) and compares it with his real-world copy.</li><li>Rajendra rationalises the event using <strong>two theories</strong>:<ol><li><strong>Catastrophe Theory:</strong> In open-ground battles with comparable forces/armour, morale decides the outcome. Vishwasrao dying vs. narrowly surviving caused a <strong>bifurcation</strong> (splitting) in history.</li><li><strong>Quantum Theory (Lack of Determinism):</strong> Unlike a fired <strong>bullet</strong> (predictable path), an <strong>electron’s</strong> path can only be predicted as probabilities. Multiple alternative worlds coexist simultaneously; an observer experiences only <strong>one at a time</strong>.</li></ol></li><li><strong>Mechanism of Transition:</strong> Just as an electron jumps between energy states by emitting/absorbing a <strong>pulse of radiation</strong>, Gaitonde made a macroscopic jump—<strong>never travelling to the past or future</strong>, merely spending two days in the <strong>present of a parallel world</strong>.</li><li>Rajendra guesses his <strong>neurons</strong> thinking about Panipat (topic of his upcoming <strong>1,000th presidential address</strong>) acted as a trigger during the collision.</li><li><strong>Grave Ending:</strong> Rejecting Rajendra’s lighthearted remark, Gaitonde declares his <strong>1,000th address</strong> already happened (and was interrupted) at Azad Maidan—and resolves <strong>never to preside over another meeting again</strong> (sends regrets to Panipat organisers).</li></ul>\n<blockquote><strong>Post-Chapter Textbook Note <em>(NCERT “Things to do,” p. 55 — not part of Rajendra’s spoken dialogue)</em>:</strong></blockquote>\n<blockquote><strong>Catastrophe Theory</strong> was originated by French mathematician <strong>René Thom (1960s)</strong>. It classifies sudden shifts in behaviour caused by small changes in circumstances as <strong>bifurcations</strong> between equilibria (e.g., two controls = <em>cusp</em> catastrophe; applied to ships capsizing, bridge collapse, fight-or-flight behaviour, and prison riots).</blockquote>"}, {"id": "adventure-2-real-world-vs-alternate-world", "titleHtml": "2. Real World vs. Alternate World (Complete Comparison)", "tocTitle": "2. Real World vs. Alternate World", "kind": "default", "html": "<div class=\"table-wrap\"><table><thead><tr><th>Aspect</th><th>Real World</th><th>Alternate World</th></tr></thead><tbody><tr><td><strong>Vishwasrao &amp; Battle of Panipat</strong></td><td><em>\"He was hit by the bullet.\"</em> Morale collapsed → <strong>utter rout</strong></td><td>Bullet brushed past his ear (<em>til</em> away) → morale surged → <strong>Maratha victory</strong></td></tr><tr><td><strong>East India Company</strong></td><td>Survived &amp; expanded; wound up shortly after <strong>1857</strong></td><td>Shelved expansion; reduced to pockets (<strong>Bombay, Calcutta, Madras</strong>); still <strong>flourishing in Bombay</strong> on lease till <strong>2001</strong> (treaty of <strong>1908</strong>)</td></tr><tr><td><strong>Mughal Regime / Delhi Throne</strong></td><td>Supplanted by direct British colonial rule after 1857</td><td>Kept alive as a <strong>puppet regime</strong>; later a <strong>figurehead Shahenshah</strong> rubber-stamping central parliament</td></tr><tr><td><strong>Science, Tech &amp; Democracy</strong></td><td>Industrialised/democratised after prolonged colonial rule</td><td>Astute Peshwas built <strong>self-sufficient science &amp; tech centres</strong>; smoothly transitioned to <strong>democracy</strong></td></tr><tr><td><strong>Bombay’s Appearance &amp; Control</strong></td><td>Independent Indian city (<em>Handloom House</em>, Indian staff)</td><td>British territory (<strong>Sarhad</strong> permits, <strong>GBMR</strong> + Union Jacks, <strong>East India House</strong>, <em>Boots, Woolworth, Lloyds, Barclays</em>)</td></tr><tr><td><strong>Vinay Gaitonde (Son)</strong></td><td>Exists</td><td><strong>No record</strong> in Forbes building or any branch directory</td></tr><tr><td><strong>Azad Maidan Lecture Custom</strong></td><td>Traditional <strong>presidential chair</strong>, introductions &amp; vote of thanks</td><td><strong>No chairperson</strong>; symbolic empty chair; old customs abolished long ago</td></tr><tr><td><strong><em>Bhausahebanchi Bakhar</em></strong></td><td>Real copy: <em>\"God expressed His displeasure. He was hit by the bullet.\"</em></td><td>Alternate torn page: <em>\"God was merciful. A shot brushed past his ear.\"</em></td></tr></tbody></table></div>"}, {"id": "adventure-3-the-torn-bakhar-page-empirical-turning-point", "titleHtml": "3. The Torn <em>Bakhar</em> Page — Empirical Turning Point", "tocTitle": "3. The Torn Bakhar Page — Empirical Turning Point", "kind": "default", "html": "<ul><li><strong>Before seeing the page:</strong> Rajendra smiles smugly, assuming Gaitonde’s mind is <em>\"playing tricks\"</em> after the truck collision.</li><li><strong>After reading the torn page:</strong> Gone is the smug smile; Rajendra’s face turns <strong>grave</strong> and <strong>visibly moved</strong> (<em>\"facts can be stranger than fantasies\"</em>).</li><li><strong>Why it matters:</strong> Single surviving piece of <strong>material evidence</strong> (the rest of the <em>Bakhar</em> vanished during the Azad Maidan melee) proving Gaitonde’s journey wasn’t mere dream or hallucination—forcing science to confront an anomaly.</li></ul>"}, {"id": "adventure-4-unresolved-ambiguities", "titleHtml": "4. Unresolved Ambiguities (Exam Nuance!)", "tocTitle": "4. Unresolved Ambiguities", "kind": "default", "html": "<ul><li><strong>What triggered the initial shift?</strong> Rajendra openly admits science still has <em>\"many unsolved questions\"</em>—his theory that <strong>neurons thinking about Panipat/catastrophe theory</strong> acted as the trigger during the collision is explicitly presented as a <strong>\"guess.\"</strong></li><li><strong>What triggered the return?</strong> The text <strong>never explains</strong> how or why Gaitonde vanished from the Azad Maidan stage back into the real world during the mob rush (no second collision or physical trigger is given)—leaving the return deliberately ambiguous.</li></ul>"}, {"id": "adventure-5-significance-of-the-title-the-adventure", "titleHtml": "5. Significance of the Title: <em>“The Adventure”</em>", "tocTitle": "5. Significance of the Title: “The Adventure”", "kind": "default", "html": "<ul><li>Unlike physical survival adventures (e.g., <em>We’re Not Afraid to Die…</em>), this is an <strong>intellectual, psychological, and metaphysical adventure</strong>—stepping into an alternate historical reality.</li><li>It is also a journey of <strong>historical discovery</strong> (solving how Panipat reshaped India) and <strong>personal humbling</strong> (transforming a rigid traditionalist who presided over 999 meetings into a man who relinquishes the chair).</li></ul>"}, {"id": "adventure-6-major-themes-core-conflicts", "titleHtml": "6. Major Themes &amp; Core Conflicts", "tocTitle": "6. Major Themes & Core Conflicts", "kind": "default", "html": "<h4>Major Themes</h4>\n<ul><li><strong>National Self-Respect:</strong> Gaitonde admires an alternate India never subjected to <em>\"slavery for the white man\"</em>—a nation that <em>\"learnt to stand on its feet.\"</em></li><li><strong>Shared Methods of Inquiry (History, Science &amp; Philosophy):</strong> All three pursue truth through observation, evidence, reasoning, and open questioning—Gaitonde cross-checks library volumes &amp; <em>Bakhar</em> proof; Rajendra tests theory against physical evidence; philosophy probes <em>\"What is reality?\"</em></li><li><strong>Contingency of History:</strong> One tiny variable (a single bullet missing by a <em>til</em>) can redirect a nation’s destiny.</li><li><strong>Multiplicity of Reality:</strong> Direct sensory experience alone may not capture all coexisting realities.</li></ul>\n<h4>Core Conflicts</h4>\n<ul><li><strong>Reality vs. Imagination / Fantasy:</strong> Trauma-induced hallucination vs. actual parallel-world transition (settled by the torn <em>Bakhar</em> page).</li><li><strong>History vs. Possibility:</strong> Gaitonde’s claim of a <em>\"unique world with a unique history\"</em> (e.g., Waterloo) vs. Rajendra’s quantum view of coexisting possibilities.</li><li><strong>Tradition vs. Reform:</strong> Gaitonde defending ceremonial chairpersons (999 speeches) vs. the modern Azad Maidan crowd rejecting outdated formalities.</li><li><strong>Scientific Determinism vs. Uncertainty:</strong> Predictable classical physics (bullet) vs. probabilistic quantum mechanics (electron) and unsolved macroscopic leaps.</li></ul>"}, {"id": "adventure-7-character-sketches", "titleHtml": "7. Character Sketches", "tocTitle": "7. Character Sketches", "kind": "default", "html": "<h4>Professor Gangadharpant Gaitonde (Protagonist)</h4>\n<ul><li><strong>Empirical, Dedicated Historian:</strong> Author of 5 history volumes; reacts to shock methodically—checks libraries, cross-verifies primary sources (<em>Bakhar</em>), and preserves physical proof.</li><li><strong>Composed &amp; Curious:</strong> More eager to solve history’s riddle than worry about food, lodging, or his missing son.</li><li><strong>Absent-Minded Scholar:</strong> Accidentally puts the <em>Bakhar</em> in his <strong>left pocket</strong> while leaving the library.</li><li><strong>Patriotic:</strong> Takes quiet pride in an independent, self-respecting India.</li><li><strong>Stubborn Traditionalist (Humbled):</strong> Refuses to yield the presidential chair despite eggs/tomatoes, yet ultimately learns from humiliation and gives up presiding permanently.</li></ul>\n<h4>Rajendra Deshpande</h4>\n<ul><li><strong>Analytical, Lucid Physicist:</strong> Translates complex ideas (Catastrophe Theory, quantum non-determinism, atomic energy jumps) into plain analogies (bullet vs. electron).</li><li><strong>Sceptical yet Open-Minded:</strong> Initially dismissive, but <strong>immediately revises his stance</strong> once confronted with material evidence.</li><li><strong>Intellectually Honest:</strong> Admits science cannot answer everything and labels his trigger explanation a guess.</li></ul>\n<h4>Minor / Supporting Mentions</h4>\n<ul><li><strong>Khan Sahib:</strong> Friendly, talkative fellow traveller to Peshawar; explains British control (<em>Sarhad</em> permits, <em>GBMR</em>).</li><li><strong>Vinay Gaitonde:</strong> Gaitonde’s son; absent from Forbes building records in the alternate world.</li></ul>"}, {"id": "adventure-8-high-scoring-phrases-exact-quotes", "titleHtml": "8. High-Scoring Phrases &amp; Exact Quotes (Weave 2–6 Words Into Sentences)", "tocTitle": "8. High-Scoring Phrases & Exact Quotes", "kind": "default", "html": "<div class=\"table-wrap\"><table><thead><tr><th>Theme / Question</th><th>Exact Text Phrase / Quote</th></tr></thead><tbody><tr><td><strong>British presence in Bombay</strong></td><td><em>\"This is where the British Raj begins.\"</em> / <em>\"A gentle reminder that we are in British territory.\"</em> / <em>\"not only alive but flourishing\"</em></td></tr><tr><td><strong>Alternate historical analysis</strong></td><td><em>\"blow-by-blow account\"</em> / <em>\"morale booster\"</em> / <em>\"relegated to the background\"</em> / <em>\"eventfully succeeded\"</em></td></tr><tr><td><strong>Maratha governance</strong></td><td><em>\"political acumen with valour\"</em> / <em>\"de facto rulers\"</em> / <em>\"astute\"</em></td></tr><tr><td><strong>National self-respect</strong></td><td><em>\"learnt to stand on its feet and knew what self-respect was\"</em></td></tr><tr><td><strong>Unreliability of <em>Bakhars</strong></em></td><td><em>\"graphic but doctored accounts\"</em> / <em>\"spot the germ of truth\"</em></td></tr><tr><td><strong>Panipat turning point</strong></td><td><em>\"Even the difference of a til (sesame) would have led to his death.\"</em></td></tr><tr><td><strong>Azad Maidan impulse &amp; speech</strong></td><td><em>\"Like a piece of iron attracted to a magnet\"</em> / <em>\"gave vent to his views\"</em> / <em>\"like Shakespeare’s Hamlet without the Prince of Denmark\"</em></td></tr><tr><td><strong>Mob rejection</strong></td><td><em>\"a shower of tomatoes, eggs and other objects\"</em></td></tr><tr><td><strong>Torn page impact</strong></td><td><em>\"facts can be stranger than fantasies\"</em> / <em>\"a catastrophic experience!\"</em></td></tr><tr><td><strong>Catastrophe Theory outcome</strong></td><td><em>\"utter rout\"</em> (real) vs. <em>\"extra impetus that made all the difference\"</em> (alternate)</td></tr><tr><td><strong>Quantum Theory</strong></td><td><em>\"The lack of determinism in quantum theory!\"</em> / <em>\"separation or bifurcation\"</em></td></tr><tr><td><strong>Nature of Gaitonde’s jump</strong></td><td><strong>\"You neither travelled to the past nor the future. You were in the present but experiencing a different world.\"</strong></td></tr><tr><td><strong>Unconfirmed trigger guess</strong></td><td><em>\"Perhaps, the neurons in your brain acted as a trigger.\"</em></td></tr></tbody></table></div>"}, {"id": "adventure-trap-confusion-box", "titleHtml": "Trap &amp; Confusion Box", "tocTitle": "Trap & Confusion Box", "kind": "trap", "html": "<ul><li><strong>Why <em>\"catastrophic\"</em> — and NOT time travel:</strong> Refers to <strong>Catastrophe Theory</strong> (a tiny variable triggering a sudden shift/bifurcation at Panipat), <strong>not</strong> \"terrible.\" Gaitonde stayed in the <strong>present</strong> inside a parallel world.</li><li><strong>Rajendra’s profession:</strong> He is a <strong>physicist/scientist</strong>, <strong>not</strong> a historian (frequent True/False trap).</li><li><strong>Pocket &amp; crash location:</strong> The <em>Bakhar</em> went into Gaitonde’s <strong>left pocket</strong> (notes in right). NCERT says <em>\"collision with the truck\"</em> <strong>without stating Pune</strong> as the crash site.</li><li><strong>René Thom attribution:</strong> Comes from the <strong>post-chapter <em>\"Things to do\"</em> reading passage (p. 55)</strong>—<strong>not</strong> spoken by Rajendra.</li><li><strong>Exact wording &amp; unresolved return:</strong> Vol. 5 reads <strong><em>\"eventfully succeeded his father in 1780 A.D.\"</em></strong> (not <em>eventually</em>). Also, the text <strong>never explains</strong> what triggered Gaitonde’s return from Azad Maidan.</li></ul>"}, {"id": "adventure-high-probability-rtc-extracts", "titleHtml": "High-Probability RTC Extracts", "tocTitle": "High-Probability RTC Extracts", "kind": "rtc", "html": "<ul><li><strong>1.</strong> <em>\"See the tiny Union Jack painted on each carriage? A gentle reminder that we are in British territory.\"</em><ul><li><strong>Speaker / Listener:</strong> Khan Sahib → Gaitonde (approaching Bombay on <em>GBMR</em>). | <strong>Tone:</strong> Matter-of-fact, subtly ironic. | <strong>Focus:</strong> Establishes the alternate colonial boundary past <em>Sarhad</em>.</li></ul></li><li><strong>2.</strong> <em>\"Professor Gaitonde, you have given me food for thought. Until I saw this material evidence, I had simply put your experience down to fantasy. But facts can be stranger than fantasies, as I am beginning to realise.\"</em><ul><li><strong>Speaker / Listener:</strong> Rajendra Deshpande → Gaitonde. | <strong>Tone:</strong> Sobered, grave, open-minded. | <strong>Focus:</strong> Empirical turning point caused solely by the <strong>torn-off <em>Bakhar</em> page</strong>.</li></ul></li><li><strong>3.</strong> <em>\"You neither travelled to the past nor the future. You were in the present but experiencing a different world.\"</em><ul><li><strong>Speaker / Listener:</strong> Rajendra → Gaitonde. | <strong>Tone:</strong> Lucid, analytical, authoritative. | <strong>Focus:</strong> Directly rules out time travel; defines parallel-world <strong>bifurcation</strong>.</li></ul></li></ul>"}, {"id": "adventure-active-recall-sprint", "titleHtml": "Active Recall Sprint <em>(Answer mentally before checking the key)</em>", "tocTitle": "Active Recall Sprint", "kind": "recall", "html": "<ol><li>Name the 4 historical endpoints covered by Volumes 1–4 (unchanged) before Volume 5 diverges.</li><li>What exact British stores/banks replace <em>Handloom House</em> on Hornby Road, and where was Bombay’s lease set to expire (plus treaty year)?</li><li>Quote the exact difference between the real-world and alternate-world <em>Bhausahebanchi Bakhar</em> on Vishwasrao.</li><li>Explain Rajendra’s <em>bullet vs. electron</em> analogy in 2 short clauses.</li><li>Why did Gaitonde permanently refuse to preside over meetings after returning?</li></ol>\n<div class=\"recall-key-wrap\"><button type=\"button\" class=\"recall-toggle-btn\" aria-expanded=\"false\">Show Answer Key</button><div class=\"recall-key-body\" hidden><strong>Answer Key:</strong> 1. Ashoka, Samudragupta, Mohammad Ghori, Aurangzeb’s death. | 2. Boots, Woolworth, Lloyds, Barclays; 2001 (treaty of 1908). | 3. Real: \"God expressed His displeasure. He was hit by the bullet.\" vs. Alt: \"God was merciful. A shot brushed past his ear\" (<em>til</em> away from death). | 4. Bullet = predictable path (deterministic); electron = probabilistic (multiple coexisting world pictures). | 5. Shaken and humbled by the chaotic interruption of what he treats as his 1,000th address at Azad Maidan, he declines to preside over any more meetings (sending regrets to the Panipat seminar organisers).</div></div>"}]}, {"id": "rain", "num": "03", "book": "Hornbill", "title": "The Voice of the Rain", "author": "Walt Whitman", "accent": "#2C6B5F", "accentDark": "#72C4B4", "accentSoft": "rgba(44, 107, 95, 0.08)", "summary": "A lyrical free-verse dialogue linking the eternal water cycle to a song’s selfless return to its birth-place.", "meta": "Poem · 11 Lines Free Verse · 5 Recall Prompts", "sections": [{"id": "rain-quick-context", "titleHtml": "Quick Context (Use for Answer Intros)", "tocTitle": "Quick Context", "kind": "context", "html": "<ul><li><strong>Poem:</strong> <em>The Voice of the Rain</em> by <strong>Walt Whitman</strong> (<em>Hornbill</em>).</li><li><strong>Form:</strong> <strong>Free verse</strong> (single continuous 11-line poem; no rhyme scheme; dialogue between <strong>two voices</strong>—the <strong>poet</strong> and the <strong>rain</strong>).</li><li><strong>Central Idea:</strong> Rain describes its <strong>eternal water cycle</strong> and life-giving renewal of Earth. In a brief parenthetical reflection, the poet links this natural cycle to a <strong>song</strong>, which leaves its birth-place, fulfils its purpose whether noticed or not, and <em>duly</em> returns with love.</li></ul>"}, {"id": "rain-exam-blueprint-card", "titleHtml": "Exam Blueprint Card <em>(5-Line Snapshot)</em>", "tocTitle": "Exam Blueprint Card", "kind": "blueprint", "html": "<ul><li><strong>Title:</strong> Literal personification granting rain speech; elevates nature as the active, creative <em>\"voice\"</em> of Earth.</li><li><strong>Core Themes / Message:</strong> Identity, continuity &amp; regeneration; rain–Earth interdependence; parallel between eternal natural cycles and human artistry (song).</li><li><strong>Conflicts:</strong> Subtle tension between <em>impermanence of form</em> vs. <em>permanence of essence</em>; <em>being heeded (reck’d)</em> vs. <em>being ignored (unreck’d)</em>.</li><li><strong>Key Contrasts / Atmosphere:</strong> Quiet, contemplative rain dialogue; <em>invisibility → visibility</em> (<code>impalpable</code> → <code>vaguely form’d</code> → <code>soft-falling shower</code>); <em>land/sea</em>, <em>rise/descend</em>, <em>day/night</em>, <em>changed/same</em>.</li><li><strong>Tone:</strong> Wondering &amp; reverent (opening) → serene, timeless, confident (rain) → tender, reflective (bracketed closing).</li></ul>"}, {"id": "rain-1-ultra-quick-summary", "titleHtml": "1. Ultra-Quick Summary (In Pointers)", "tocTitle": "1. Ultra-Quick Summary", "kind": "default", "html": "<ul><li>The poet asks the soft-falling rain who it is and is <strong>astonished</strong> when it answers.</li><li>Calling itself the <strong>\"Poem of Earth,\"</strong> the rain explains its <strong>eternal cyclic journey</strong>:<ul><li><strong>Evaporation:</strong> Rises unseen (<em>impalpable</em>) from land and sea.</li><li><strong>Condensation:</strong> Forms vague clouds in the sky—changed in form, yet still water.</li><li><strong>Precipitation:</strong> Falls back to wash droughts, dust-layers, and awaken hidden seeds.</li></ul></li><li>Forever, day and night, it <strong>gives back life, purifies, and beautifies</strong> the Earth that birthed it.</li><li>In the final bracketed lines, the <strong>poet reflects</strong> on a parallel with human artistry: a <strong>song</strong> leaves its <em>birth-place</em>, wanders after fulfilment, and—whether heeded or ignored—<strong>duly returns with love</strong>.</li></ul>"}, {"id": "rain-2-complete-poem-explanation", "titleHtml": "2. Complete Poem Explanation (Section by Section)", "tocTitle": "2. Complete Poem Explanation", "kind": "default", "html": "<p><em>(One continuous 11-line poem, grouped into 5 clear idea units.)</em></p>\n<h4>Lines 1–2: The Poet’s Question <em>(Voice 1: Poet)</em></h4>\n<blockquote><em>\"And who art thou?... as here translated:\"</em></blockquote>\n<ul><li>The poet directly asks the softly falling shower, <em>\"Who are you?\"</em> <em>(<strong>art thou</strong> = old poetic form of \"are you\")</em>.</li><li><strong>\"strange to tell\":</strong> Astonishing that a non-living force of nature responds.</li><li>He acts as a <strong>translator</strong>, turning the rain’s voice into human words.</li></ul>\n<h4>Lines 3–5: Identity &amp; Ascent <em>(Voice 2: Rain)</em></h4>\n<blockquote><em>\"I am the Poem of Earth... altogether changed, and yet the same,\"</em></blockquote>\n<ul><li>Rain defines itself as the <strong>\"Poem of Earth\"</strong>—nature’s creative, living expression.</li><li><strong>Evaporation:</strong> Rises eternally, <strong>impalpable</strong> <em>(cannot be touched)</em>, from the land and the <em>\"bottomless sea.\"</em></li><li><strong>Condensation:</strong> Rising heavenward (<strong>whence</strong> = <em>from where</em>), it becomes <strong>vaguely form’d</strong> <em>(shapeless clouds)</em>.</li><li><strong>Scientific Truth:</strong> Though its physical form alters (<strong>altogether changed</strong>), its essence remains water (<strong>yet the same</strong>).</li></ul>\n<h4>Lines 6–7: Descent &amp; Life-Giving Role <em>(Voice 2: Rain)</em></h4>\n<blockquote><em>\"I descend to lave... seeds only, latent, unborn;\"</em></blockquote>\n<ul><li><strong>Precipitation:</strong> Descends to <strong>lave</strong> <em>(wash/bathe)</em> droughts, <strong>atomies</strong> <em>(tiny particles)</em>, and dust-layers of the globe.</li><li>Without rain, seeds in the soil stay <strong>latent</strong> <em>(hidden/dormant)</em> and <strong>unborn</strong>—rain awakens them into life.</li></ul>\n<h4>Lines 8–9: Eternal Renewal <em>(Voice 2: Rain)</em></h4>\n<blockquote><em>\"And forever, by day and night... pure and beautify it;\"</em></blockquote>\n<ul><li>Ceaselessly, day and night, the rain repays its debt—giving <strong>life, purity, and beauty</strong> back to its <strong>origin</strong> (the Earth).</li></ul>\n<h4>Lines 10–11: The Poet’s Reflection <em>(Back to Voice 1: Poet — inside brackets)</em></h4>\n<blockquote><em>\"(For song, issuing from its birth-place... duly with love returns.)\"</em></blockquote>\n<ul><li><strong>Why in brackets?</strong> Spoken by the <strong>poet</strong>, not the rain—a quiet aside comparing nature’s cycle to human art.</li><li>A <strong>song</strong> issues from its <strong>birth-place</strong> <em>(the singer’s/poet’s heart)</em>, wanders after fulfilment, and—whether <strong>reck’d or unreck’d</strong> <em>(heeded or ignored)</em>—<strong>duly with love returns</strong> <em>(in its fitting course, not mechanically forced)</em>.</li></ul>"}, {"id": "rain-3-deeper-themes-blueprint-anchors", "titleHtml": "3. Deeper Themes &amp; Blueprint Anchors", "tocTitle": "3. Deeper Themes & Blueprint Anchors", "kind": "default", "html": "<ul><li><strong>Significance of the Title (<em>“The Voice of the Rain”</em>):</strong><ul><li>Literally <strong>personifies</strong> rain by giving it speech and agency—making it the active narrator rather than a passive object described by humans.</li><li>Elevates rain into the <strong>creative, living voice of Earth</strong>, bridging natural science and poetry.</li></ul></li><li><strong>Identity, Continuity &amp; Regeneration:</strong><ul><li><em>Identity:</em> Rain sees itself as art (<em>\"Poem of Earth\"</em>), not mere weather.</li><li><em>Continuity:</em> Unbroken eternal cycle (<em>\"Eternal I rise\"</em>, <em>\"forever, by day and night\"</em>, <em>\"changed, and yet the same\"</em>).</li><li><em>Regeneration:</em> Turns barren dust and <em>\"latent, unborn\"</em> seeds into living, purified, beautified Earth.</li></ul></li><li><strong>Rain–Earth Interdependence:</strong><ul><li>Reciprocal cycle: Earth <strong>gives birth</strong> to rain (evaporation from land and sea), and rain <strong>repays Earth</strong> (<em>\"give back life to my own origin\"</em>). Neither functions in isolation.</li></ul></li><li><strong>Rain vs. Song — Parallel <em>and</em> Subtle Contrast:</strong><ul><li><em>Parallel:</em> Both originate from a birth-place (Earth ↔ singer’s heart), travel outward to fulfil a purpose (life/beauty ↔ emotional fulfilment), and duly return to their source with love whether acknowledged or not.</li><li><em>Subtle Contrast:</em> Rain performs an <strong>eternal, literal ecological function</strong> (the main voice of the poem), whereas song belongs to <strong>parenthetical human artistry</strong> (the poet’s bracketed aside).</li></ul></li><li><strong>Pairs of Opposites &amp; Progressive Contrast:</strong><ul><li><code>land</code> ↔ <code>sea</code> | <code>rise</code> ↔ <code>descend</code> | <code>day</code> ↔ <code>night</code> | <code>altogether changed</code> ↔ <code>yet the same</code> | <code>reck’d</code> ↔ <code>unreck’d</code></li><li><strong>Invisibility → Visibility:</strong> <code>impalpable</code> <em>(invisible vapour)</em> → <code>vaguely form’d</code> <em>(clouds)</em> → <code>soft-falling shower</code> <em>(visible rain)</em></li></ul></li></ul>"}, {"id": "rain-4-vocab-mcq-traps", "titleHtml": "4. Vocab &amp; MCQ Traps <em>(Read Once Before Entering the Hall!)</em>", "tocTitle": "4. Vocab & MCQ Traps", "kind": "trap", "html": "<ul><li><strong><code>lave</code></strong> = wash / bathe (<strong>≠</strong> <em>leave</em>)</li><li><strong><code>atomies</code></strong> = tiny particles (<strong>≠</strong> <em>atoms</em> in modern chemistry)</li><li><strong><code>reck’d</code></strong> = cared for / heeded / noticed (<strong>≠</strong> <em>wrecked</em> / destroyed)</li><li><strong><code>unreck’d</code></strong> = unheeded / ignored / unappreciated</li><li><strong><code>impalpable</code></strong> = intangible / cannot be touched</li><li><strong><code>latent</code></strong> = hidden / dormant (<strong>≠</strong> dead)</li><li><strong><code>whence</code></strong> = from where</li><li><strong>Speaker trap:</strong> Lines <strong>10–11</strong> (inside brackets) are spoken by the <strong>poet</strong>, <strong>not</strong> the rain!</li></ul>"}, {"id": "rain-5-high-scoring-phrases-exact-quotes", "titleHtml": "5. High-Scoring Phrases &amp; Exact Quotes (Weave 2–6 Words Into Sentences)", "tocTitle": "5. High-Scoring Phrases & Exact Quotes", "kind": "default", "html": "<div class=\"table-wrap\"><table><thead><tr><th>Theme / Question</th><th>Exact Text Phrase / Quote</th></tr></thead><tbody><tr><td><strong>Astonishment at rain speaking</strong></td><td><em>\"strange to tell, gave me an answer\"</em></td></tr><tr><td><strong>Identity / beauty of rain</strong></td><td><em>\"I am the Poem of Earth\"</em></td></tr><tr><td><strong>Evaporation &amp; eternal cycle</strong></td><td><em>\"Eternal I rise impalpable\"</em> / <em>\"bottomless sea\"</em></td></tr><tr><td><strong>Condensation / changing state</strong></td><td><em>\"vaguely form’d, altogether changed, and yet the same\"</em></td></tr><tr><td><strong>Cleansing role of rain</strong></td><td><em>\"lave the droughts, atomies, dust-layers of the globe\"</em></td></tr><tr><td><strong>Awakening dormant life</strong></td><td><em>\"seeds only, latent, unborn\"</em></td></tr><tr><td><strong>Selfless renewal</strong></td><td><em>\"give back life to my own origin\"</em> / <em>\"make pure and beautify it\"</em></td></tr><tr><td><strong>Rain–song return</strong></td><td><em>\"Reck’d or unreck’d, duly with love returns\"</em></td></tr></tbody></table></div>"}, {"id": "rain-6-poetic-devices-ranked-for-cbse-exams", "titleHtml": "6. Poetic Devices — Ranked for CBSE Exams", "tocTitle": "6. Poetic Devices — Ranked for CBSE Exams", "kind": "default", "html": "<h4>Tier 1: Core Devices <em>(Always prioritize these in 3-mark questions!)</em></h4>\n<div class=\"table-wrap\"><table><thead><tr><th>Poetic Device</th><th>Exact Line / Phrase</th><th>Quick Reason</th></tr></thead><tbody><tr><td><strong>Personification</strong></td><td><em>\"said the voice of the rain\"</em>, <em>\"gave me an answer\"</em>, <em>\"I rise… I descend… I give back life\"</em></td><td>Non-living rain is given a human voice, identity, and conscious actions.</td></tr><tr><td><strong>Metaphor</strong></td><td><em>\"I am the Poem of Earth\"</em> <em>(+ extended <strong>rain–song</strong> comparison, lines 10–11)</em></td><td>Direct comparison of rain to a poem/song without <em>like</em> or <em>as</em>.</td></tr><tr><td><strong>Hyperbole</strong></td><td><em>\"bottomless sea\"</em></td><td>Exaggeration emphasizing the ocean’s immense depth.</td></tr><tr><td><strong>Paradox</strong></td><td><em>\"altogether changed, and yet the same\"</em></td><td>Sounds contradictory, yet is scientifically true (water changes form, not substance).</td></tr><tr><td><strong>Imagery</strong></td><td><em>\"soft-falling shower\"</em> (touch/sight), <em>\"vaguely form’d\"</em> (sight), <em>\"lave the droughts, atomies, dust-layers\"</em> (sight), <em>\"voice of the rain\"</em> (sound)</td><td>Vivid sensory pictures appealing to touch, sight, and hearing.</td></tr><tr><td><strong>Antithesis</strong></td><td><em>\"day and night\"</em>, <em>\"Reck’d or unreck’d\"</em> <em>(also <code>rise</code> vs. <code>descend</code> across lines 4 &amp; 6)</em></td><td>Textbook contrasting words/ideas paired closely for emphasis. <em>(Note: <code>\"land and the bottomless sea\"</code> is more of a complementary pair / merism—cite the first two if asked for one crisp example.)</em></td></tr><tr><td><strong>Anaphora</strong></td><td>Lines 7–9: <strong><em>\"And</em></strong> <em>all that in them…\"</em> / <strong><em>\"And</em></strong> <em>forever…\"</em> / <strong><em>\"And</em></strong> <em>make pure…\"</em></td><td>Same word (<em>And</em>) repeated at the start of consecutive lines.</td></tr><tr><td><strong>Alliteration</strong></td><td><em>\"to <strong>t</strong>ell\"</em> (/t/), <em>\"<strong>w</strong>ithout me <strong>w</strong>ere\"</em> (/w/), <em>\"<strong>d</strong>roughts, atomies, <strong>d</strong>ust-layers\"</em> (/d/)</td><td>Repeated initial consonant sound in tight, nearby words. <em>(Tip: don’t call <code>\"soft-falling shower\"</code> alliteration—<code>/s/</code> and <code>/ʃ/</code> differ! Skip <code>\"from… fulfilment\"</code> too, since three intervening words make it weak.)</em></td></tr></tbody></table></div>\n<h4>Tier 2: Structure &amp; Bonus Devices <em>(Use if specifically asked about form or sentence pattern)</em></h4>\n<ul><li><strong>Free Verse:</strong> Entire poem (no fixed rhyme scheme or regular meter).</li><li><strong>Repetition:</strong> <em>\"Reck’d or unreck’d\"</em> <em>(safer in CBSE answers as <strong>Antithesis</strong> or <strong>Repetition</strong>, not polyptoton)</em>; <em>\"said I… said the voice.\"</em></li><li><strong>Apostrophe:</strong> <em>\"And who art thou? said I to the soft-falling shower\"</em> (directly addressing personified rain).</li><li><strong>Enjambment:</strong> Lines 10–11 (<em>\"…wandering / Reck’d or unreck’d, duly with love returns.)\"</em> — thought flows across lines without punctuation.</li><li><strong>Inversion (Sentence Pattern):</strong> <em>\"And who art thou? said I\"</em>, <em>\"Eternal I rise\"</em>, <em>\"duly with love returns\"</em> (reversed prose word order; tested in NCERT <em>Think it out</em> II).</li><li><strong>Parenthesis (Brackets):</strong> Lines 10–11 enclosed in <code>( … )</code> to separate the poet’s reflection from the rain’s reply.</li><li><strong>Symbolism:</strong> <strong>Rain</strong> = life, purity, selfless renewal; <strong>latent seeds</strong> = hidden potential; <strong>song</strong> = human art returning to its source.</li></ul>"}, {"id": "rain-trap-confusion-box", "titleHtml": "Trap &amp; Confusion Box <em>(Device, Form &amp; Wording Traps)</em>", "tocTitle": "Trap & Confusion Box", "kind": "trap", "html": "<ul><li><strong>Alliteration trap:</strong> <strong><code>\"soft-falling shower\"</code></strong> is <strong>not</strong> strict alliteration (<code>/s/</code> vs. <code>/ʃ/</code>); avoid <code>\"from… fulfilment\"</code> (3 intervening words).</li><li><strong>Device-label trap:</strong> Mark <strong><code>\"Reck’d or unreck’d\"</code></strong> as <strong>Antithesis</strong> or <strong>Repetition</strong>—avoid loose <em>polyptoton</em>.</li><li><strong>Overstatement &amp; form traps:</strong> Line 11 says <strong><em>\"duly</strong> with love returns\"</em> (fittingly/in due course, not mechanically <em>\"always\"</em>). The poem is <strong>free verse</strong> (single 11-line block, no rhyme scheme).</li><li><strong>Vocab false friends &amp; speaker trap:</strong> Merged into <strong>Section 4 above</strong> (<em><code>lave</code>, <code>atomies</code>, <code>reck’d</code>, <code>latent</code></em>, plus lines 10–11 spoken by the <strong>poet</strong>).</li></ul>"}, {"id": "rain-high-probability-rtc-extracts", "titleHtml": "High-Probability RTC Extracts", "tocTitle": "High-Probability RTC Extracts", "kind": "rtc", "html": "<ul><li><strong>1.</strong> <em>\"And who art thou? said I to the soft-falling shower, / Which, strange to tell, gave me an answer, as here translated: / I am the Poem of Earth, said the voice of the rain,\"</em><ul><li><strong>Speakers:</strong> Poet (lines 1–2) &amp; Rain (line 3). | <strong>Tone:</strong> Wondering, lyrical, respectful. | <strong>Focus:</strong> Two-voice structure; <em>\"as here translated\"</em> casts poet as mediator; <strong>Metaphor + Personification + Apostrophe</strong>.</li></ul></li><li><strong>2.</strong> <em>\"Eternal I rise impalpable out of the land and the bottomless sea, / Upward to heaven, whence, vaguely form’d, altogether changed, and yet the same,\"</em><ul><li><strong>Speaker:</strong> Rain. | <strong>Tone:</strong> Serene, timeless, majestic. | <strong>Focus:</strong> Evaporation + condensation; <strong>Paradox</strong> (<em>changed, yet the same</em>) + <strong>Hyperbole</strong> (<em>bottomless sea</em>).</li></ul></li><li><strong>3.</strong> <em>\"(For song, issuing from its birth-place, after fulfilment, wandering / Reck’d or unreck’d, duly with love returns.)\"</em><ul><li><strong>Speaker:</strong> Poet <em>(bracketed aside)</em>. | <strong>Tone:</strong> Reflective, tender, philosophical. | <strong>Focus:</strong> Shifts from ecological cycle to human artistry; <strong>Enjambment + Antithesis</strong>.</li></ul></li></ul>"}, {"id": "rain-active-recall-sprint", "titleHtml": "Active Recall Sprint <em>(Answer mentally before checking the key)</em>", "tocTitle": "Active Recall Sprint", "kind": "recall", "html": "<ol><li>Name the 3 scientific stages of the water cycle mapped to the poem’s exact phrases.</li><li>Why are the final two lines enclosed in brackets?</li><li>List all 5 pairs of opposites + the 3-stage visibility progression.</li><li>Give 3 lines showing <strong>Anaphora</strong> and 2 examples of <strong>Inversion</strong>.</li><li>State 3 <em>tight</em>, examiner-safe <strong>Alliteration</strong> pairs from the poem.</li></ol>\n<div class=\"recall-key-wrap\"><button type=\"button\" class=\"recall-toggle-btn\" aria-expanded=\"false\">Show Answer Key</button><div class=\"recall-key-body\" hidden><strong>Answer Key:</strong> 1. Evaporation (\"rise impalpable\"), Condensation (\"vaguely form’d\"), Precipitation (\"descend to lave\"). | 2. Poet’s own reflective aside linking rain to song—not spoken by the rain. | 3. <code>land/sea</code>, <code>rise/descend</code>, <code>day/night</code>, <code>changed/same</code>, <code>reck’d/unreck’d</code>; <code>impalpable</code> → <code>vaguely form’d</code> → <code>soft-falling shower</code>. | 4. Lines 7–9 (\"And… / And… / And…\"); \"And who art thou? said I\", \"Eternal I rise\" (or \"duly with love returns\"). | 5. \"to <strong>t</strong>ell\", \"<strong>w</strong>ithout me <strong>w</strong>ere\", \"<strong>d</strong>roughts, atomies, <strong>d</strong>ust-layers\".</div></div>"}]}, {"id": "bridge", "num": "04", "book": "Section IV Prep", "title": "Birth × The Adventure", "author": "Cross-Chapter Bridge & Quote Rule", "accent": "#8F5C22", "accentDark": "#E3AA64", "accentSoft": "rgba(143, 92, 34, 0.08)", "summary": "Side-by-side comparative matrix feeding 6-mark Section IV questions, plus the CBSE quote-weaving rule.", "meta": "Comparison Table · Quote-Weaving Guide", "sections": [{"id": "bridge-comparative-table", "titleHtml": "Comparative Table <em>(Feeds 6-Mark Section IV Questions)</em>", "tocTitle": "Comparative Table", "kind": "default", "html": "<div class=\"table-wrap\"><table><thead><tr><th>Dimension</th><th><em>Birth</em> (A.J. Cronin)</th><th><em>The Adventure</em> (Jayant Narlikar)</th></tr></thead><tbody><tr><td><strong>Type of Crisis</strong></td><td>Life-or-death medical emergency (collapsed mother + <em>asphyxia, pallida</em> baby)</td><td>Epistemic / existential crisis (waking in an alternate British Bombay)</td></tr><tr><td><strong>Protagonist’s Instinct</strong></td><td>Acts <em>\"blindly, instinctively\"</em>—saves Susan first, improvises treatment from recall (<em>in the Samaritan</em>)</td><td>Acts methodically—goes to Asiatic Society library, checks primary texts (<em>Vol. 5</em>, <em>Bakhar</em>)</td></tr><tr><td><strong>Turning-Point Trigger</strong></td><td><strong>Human persistence:</strong> 30-minute refusal to quit; towel rubbing + chest compression revives baby</td><td><strong>Empirical proof:</strong> Torn-off alternate <em>Bakhar</em> page forces physicist Rajendra to revise his stance</td></tr><tr><td><strong>External Resistance</strong></td><td>Midwife’s panic &amp; defeatism (<em>\"It’s stillborn\"</em>); dim room, puddles, exhaustion</td><td>Hostile Azad Maidan mob rejecting presidential protocol; Rajendra’s initial scepticism</td></tr><tr><td><strong>Role of Theory vs. Reality</strong></td><td>Textbook medicine fails without physical grit, recall, &amp; messy improvisation (<em>\"shuddering litter\"</em>)</td><td>Fixed classical history fails without quantum probability &amp; Catastrophe Theory</td></tr><tr><td><strong>Inner Transformation</strong></td><td>Cynical, listless novice → confident, humbled physician (<em>\"done something real at last\"</em>)</td><td>Rigid traditionalist (999 chaired meetings) → humbled thinker who gives up presiding permanently</td></tr><tr><td><strong>Ending Atmosphere</strong></td><td>Quiet exhaustion + profound moral triumph in morning light (~5:00 AM)</td><td>Grave, reflective realism; intellectual mystery left partially unresolved</td></tr></tbody></table></div>"}, {"id": "bridge-quote-weaving-rule", "titleHtml": "Quote-Weaving Rule <em>(Avoid Quote-Dumping)</em>", "tocTitle": "Quote-Weaving Rule", "kind": "tip", "html": "<ul><li>Never drop a detached quote as its own sentence. <strong>Blend 2–6 exact words</strong> inside your own grammatical sentence (e.g., <em>Andrew pushes past his</em> <em>\"raging hopelessness\"</em> <em>to revive the</em> <em>\"limp\"</em> <em>child</em> — <strong>not:</strong> <em>Andrew was sad. \"a raging hopelessness.\"</em>)</li><li>Cite <strong>one precise phrase per point</strong>; paraphrase the rest in clean, direct English so answers stay analytical rather than patchy.</li></ul>"}]}];
+const THEME_KEY = "paii_notes_theme_v1";
+
+let activeChapterId = null;
+let rawSectionsCache = [];
+let spyObserver = null;
+
+function isDark() {
+  return document.documentElement.getAttribute("data-theme") === "dark";
+}
+
+function accentFor(ch) {
+  return isDark() ? ch.accentDark : ch.accent;
+}
+
+function applyThemeIcons() {
+  document.getElementById("sunIcon").style.display = isDark() ? "none" : "block";
+  document.getElementById("moonIcon").style.display = isDark() ? "block" : "none";
+}
+
+function loadTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "dark" || saved === "light") {
+      document.documentElement.setAttribute("data-theme", saved);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  } catch (_) {}
+  applyThemeIcons();
+}
+
+function normalizeQuotes(s) {
+  return s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+}
+
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function highlightHtml(htmlStr, query) {
+  const tokens = normalizeQuotes(query).trim().split(/\s+/).filter(t => t.length >= 2);
+  if (!tokens.length) return htmlStr;
+  const unique = [...new Set(tokens)].sort((a, b) => b.length - a.length);
+  const pattern = unique.map(t =>
+    escapeRegex(t)
+      .replace(/'/g, "['\u2018\u2019]")
+      .replace(/"/g, '["\u201C\u201D]')
+  ).join("|");
+  const regex = new RegExp(`(${pattern})`, "gi");
+  return htmlStr.split(/(<[^>]+>|&[a-zA-Z0-9#]+;)/g).map(part => {
+    if (part.startsWith("<") || (part.startsWith("&") && part.endsWith(";"))) return part;
+    return part.replace(regex, "<mark>$1</mark>");
+  }).join("");
+}
+
+function renderLanding() {
+  const grid = document.getElementById("chapterGrid");
+  const bridgeSlot = document.getElementById("bridgeSlot");
+  const mainChapters = CHAPTERS_DATA.filter(c => c.id !== "bridge");
+  const bridge = CHAPTERS_DATA.find(c => c.id === "bridge");
+
+  grid.innerHTML = mainChapters.map(ch => `
+    <button type="button" class="chapter-card" data-open="${ch.id}" style="--card-accent:${accentFor(ch)}">
+      <div class="card-top">
+        <span class="card-book">${ch.book}</span>
+        <span class="card-num">${ch.num}</span>
+      </div>
+      <h2 class="card-title">${ch.title}</h2>
+      <div class="card-author">${ch.author}</div>
+      <p class="card-summary">${ch.summary}</p>
+      <div class="card-footer">
+        <span>${ch.sections.length} sections</span>
+        <span class="card-arrow">Open notes <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </button>
+  `).join("");
+
+  if (bridge) {
+    bridgeSlot.innerHTML = `
+      <button type="button" class="chapter-card bridge-card" data-open="${bridge.id}" style="--card-accent:${accentFor(bridge)}">
+        <div class="card-left">
+          <div class="card-top" style="margin-bottom:8px;justify-content:flex-start;gap:12px;">
+            <span class="card-book">${bridge.book}</span>
+            <span class="card-num">${bridge.author}</span>
+          </div>
+          <h2 class="card-title">${bridge.title}</h2>
+          <p class="card-summary">${bridge.summary}</p>
+        </div>
+        <span class="card-arrow" style="flex-shrink:0;font-size:0.84rem;">Open guide <span aria-hidden="true">&rarr;</span></span>
+      </button>
+    `;
+  }
+}
+
+function clearSearch() {
+  const input = document.getElementById("searchInput");
+  input.value = "";
+  document.getElementById("searchWrap").classList.remove("has-value");
+  applySearchFilter("");
+}
+
+function showLanding(pushHash = true) {
+  activeChapterId = null;
+  document.body.classList.remove("in-reader");
+  document.getElementById("landingView").classList.remove("hidden");
+  document.getElementById("readerView").classList.remove("visible");
+  document.getElementById("readingProgress").classList.remove("active");
+  document.getElementById("readingProgress").style.width = "0%";
+  document.documentElement.style.setProperty("--chapter-accent", isDark() ? "#EFEEF2" : "#17171C");
+  document.title = "PA-II Revision Notes — Class 11 CBSE English";
+  if (spyObserver) spyObserver.disconnect();
+  clearSearch();
+  if (pushHash && location.hash) {
+    history.pushState(null, "", location.pathname + location.search);
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openChapter(chapterId, pushHash = true) {
+  const ch = CHAPTERS_DATA.find(c => c.id === chapterId);
+  if (!ch) {
+    showLanding(pushHash);
+    return;
+  }
+  activeChapterId = ch.id;
+  rawSectionsCache = ch.sections;
+  document.body.classList.add("in-reader");
+  document.getElementById("landingView").classList.add("hidden");
+  document.getElementById("readerView").classList.add("visible");
+  document.getElementById("readingProgress").classList.add("active");
+  document.documentElement.style.setProperty("--chapter-accent", accentFor(ch));
+  document.getElementById("headerChapterTitle").textContent = ch.title;
+  document.title = `${ch.title} — PA-II Revision Notes`;
+
+  // Hero
+  document.getElementById("articleHero").innerHTML = `
+    <div class="article-kicker">${ch.book} · ${ch.num}</div>
+    <h1>${ch.title}</h1>
+    <p class="article-author">${ch.author} · ${ch.meta}</p>
+  `;
+
+  // Sections
+  const container = document.getElementById("sectionsContainer");
+  container.innerHTML = ch.sections.map(s => `
+    <section class="note-section kind-${s.kind}" id="${s.id}">
+      <h3>${s.titleHtml}</h3>
+      <div class="section-body">${s.html}</div>
+    </section>
+  `).join("");
+
+  // TOC
+  const tocList = document.getElementById("tocList");
+  tocList.innerHTML = ch.sections.map((s, idx) => `
+    <li><a href="#${s.id}" class="toc-link${idx === 0 ? " active" : ""}" data-toc="${s.id}">${s.tocTitle}</a></li>
+  `).join("");
+
+  // Next / Prev nav
+  const idx = CHAPTERS_DATA.findIndex(c => c.id === ch.id);
+  const prev = idx > 0 ? CHAPTERS_DATA[idx - 1] : null;
+  const next = idx < CHAPTERS_DATA.length - 1 ? CHAPTERS_DATA[idx + 1] : null;
+  document.getElementById("nextNav").innerHTML = `
+    <button type="button" class="switch-btn" data-go-home="true">
+      <span aria-hidden="true">&larr;</span> All Chapters
+    </button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      ${prev ? `<button type="button" class="switch-btn" data-open="${prev.id}"><span class="muted">Prev:</span> ${prev.title}</button>` : ""}
+      ${next ? `<button type="button" class="switch-btn" data-open="${next.id}"><span class="muted">Next:</span> ${next.title} <span aria-hidden="true">&rarr;</span></button>` : ""}
+    </div>
+  `;
+
+  clearSearch();
+  setupScrollSpy();
+  updateProgress();
+  if (pushHash) {
+    history.pushState(null, "", `#${ch.id}`);
+  }
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function setupScrollSpy() {
+  if (spyObserver) spyObserver.disconnect();
+  const sections = document.querySelectorAll("#sectionsContainer .note-section");
+  const tocLinks = document.querySelectorAll(".toc-link");
+  if (!sections.length) return;
+  spyObserver = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter(e => e.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    if (!visible.length) return;
+    const id = visible[0].target.id;
+    tocLinks.forEach(a => a.classList.toggle("active", a.dataset.toc === id));
+  }, { rootMargin: "-75px 0px -65% 0px", threshold: 0.01 });
+  sections.forEach(s => spyObserver.observe(s));
+}
+
+function applySearchFilter(query) {
+  if (!activeChapterId) return;
+  const q = normalizeQuotes(query).trim().toLowerCase();
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  const notice = document.getElementById("searchNotice");
+  const noticeText = document.getElementById("searchNoticeText");
+  let matches = 0;
+
+  rawSectionsCache.forEach(sec => {
+    const el = document.getElementById(sec.id);
+    if (!el) return;
+    const bodyEl = el.querySelector(".section-body");
+    const h3El = el.querySelector("h3");
+    if (!tokens.length) {
+      el.classList.remove("search-hidden");
+      h3El.innerHTML = sec.titleHtml;
+      bodyEl.innerHTML = sec.html;
+      matches++;
+      return;
+    }
+    const tmp = document.createElement("div");
+    tmp.innerHTML = sec.titleHtml + " " + sec.html;
+    const hay = normalizeQuotes(tmp.textContent.toLowerCase());
+    const hit = tokens.every(tok => hay.includes(tok));
+    el.classList.toggle("search-hidden", !hit);
+    if (hit) {
+      matches++;
+      h3El.innerHTML = highlightHtml(sec.titleHtml, query);
+      bodyEl.innerHTML = highlightHtml(sec.html, query);
+    } else {
+      h3El.innerHTML = sec.titleHtml;
+      bodyEl.innerHTML = sec.html;
+    }
+  });
+
+  if (tokens.length) {
+    notice.classList.add("visible");
+    noticeText.textContent = matches
+      ? `${matches} matching section${matches === 1 ? "" : "s"} for “${query.trim()}”`
+      : `No matching sections for “${query.trim()}”`;
+  } else {
+    notice.classList.remove("visible");
+  }
+}
+
+function updateProgress() {
+  const bar = document.getElementById("readingProgress");
+  const fab = document.getElementById("topFab");
+  const y = window.scrollY;
+  fab.classList.toggle("visible", y > 360);
+  if (!activeChapterId) return;
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  bar.style.width = `${Math.min(100, (y / max) * 100)}%`;
+}
+
+// Delegated clicks
+document.addEventListener("click", (e) => {
+  const openBtn = e.target.closest("[data-open]");
+  if (openBtn) {
+    openChapter(openBtn.dataset.open);
+    return;
+  }
+  if (e.target.closest("[data-go-home]")) {
+    showLanding();
+    return;
+  }
+  const recallBtn = e.target.closest(".recall-toggle-btn");
+  if (recallBtn && recallBtn.id !== "clearSearchInline") {
+    const body = recallBtn.nextElementSibling;
+    const open = recallBtn.getAttribute("aria-expanded") === "true";
+    recallBtn.setAttribute("aria-expanded", String(!open));
+    recallBtn.textContent = open ? "Show Answer Key" : "Hide Answer Key";
+    body.hidden = open;
+  }
+});
+
+document.getElementById("brandBtn").addEventListener("click", () => showLanding());
+document.getElementById("backBtn").addEventListener("click", () => showLanding());
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+document.getElementById("clearSearchInline").addEventListener("click", clearSearch);
+document.getElementById("searchClear").addEventListener("click", () => {
+  clearSearch();
+  document.getElementById("searchInput").focus();
+});
+
+const searchInput = document.getElementById("searchInput");
+let deb = null;
+searchInput.addEventListener("input", () => {
+  document.getElementById("searchWrap").classList.toggle("has-value", searchInput.value.length > 0);
+  clearTimeout(deb);
+  deb = setTimeout(() => applySearchFilter(searchInput.value), 90);
+});
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+  applyThemeIcons();
+  renderLanding();
+  if (activeChapterId) {
+    const ch = CHAPTERS_DATA.find(c => c.id === activeChapterId);
+    if (ch) document.documentElement.style.setProperty("--chapter-accent", accentFor(ch));
+  } else {
+    document.documentElement.style.setProperty("--chapter-accent", isDark() ? "#EFEEF2" : "#17171C");
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && activeChapterId && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    e.preventDefault();
+    searchInput.focus();
+  } else if (e.key === "Escape") {
+    if (document.activeElement === searchInput && searchInput.value) {
+      clearSearch();
+    } else if (document.activeElement === searchInput) {
+      searchInput.blur();
+    }
+  }
+});
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+document.getElementById("topFab").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+function syncFromHash() {
+  const hash = location.hash.replace(/^#/, "");
+  if (!hash) {
+    showLanding(false);
+    return;
+  }
+  if (CHAPTERS_DATA.some(c => c.id === hash)) {
+    if (activeChapterId !== hash) openChapter(hash, false);
+    return;
+  }
+  // Check if hash is a section anchor inside a chapter
+  const owner = CHAPTERS_DATA.find(c => c.sections.some(s => s.id === hash));
+  if (owner) {
+    if (activeChapterId !== owner.id) {
+      openChapter(owner.id, false);
+    }
+    const target = document.getElementById(hash);
+    if (target) target.scrollIntoView({ behavior: "smooth" });
+  } else {
+    showLanding(false);
+  }
+}
+
+window.addEventListener("popstate", syncFromHash);
+window.addEventListener("hashchange", syncFromHash);
+
+// Boot
+loadTheme();
+renderLanding();
+syncFromHash();
+</script>
+</body>
+</html>

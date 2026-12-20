@@ -1,0 +1,3607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 Biology – Chapter 8: Cell: The Unit of Life | Complete Mastery Notes</title>
+
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem('bio-notes-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Visualization Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #1e293b;
+      --text-strong: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --sidebar-w: 276px;
+      --topbar-h: 60px;
+      --card-bg: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --table-hover: #fafcff;
+      --ar-bg: #f0fdf4;
+      --ar-border: #bbf7d0;
+      --ar-accent: #16a34a;
+      --badge-none-bg: #f1f5f9;
+      --badge-none-text: #334155;
+      --badge-none-border: #cbd5e1;
+      --badge-mem-bg: #ecfeff;
+      --badge-mem-text: #0e7490;
+      --badge-mem-border: #a5f3fc;
+      --qa-answer: #0f766e;
+      --overlay-bg: rgba(15, 23, 42, 0.35);
+      /* SVG Theme Tokens */
+      --svg-panel: #f8fafc;
+      --svg-cell: #ffffff;
+      --svg-border: #cbd5e1;
+      --svg-grid: #e2e8f0;
+      --svg-text: #0f172a;
+      --svg-sub: #334155;
+      --svg-muted: #475569;
+      --svg-tint-blue: #eff6ff;
+      --svg-tint-sky: #f0f9ff;
+      --svg-tint-teal: #f0fdfa;
+      --svg-tint-amber: #fffbeb;
+      --svg-tint-yellow: #fefce8;
+      --svg-tint-rose: #fff1f2;
+      --svg-tint-red: #fef2f2;
+      --svg-tint-green: #f0fdf4;
+      --svg-tint-purple: #faf5ff;
+      --svg-border-blue: #bfdbfe;
+      --svg-border-sky: #bae6fd;
+      --svg-border-teal: #99f6e4;
+      --svg-border-amber: #fde68a;
+      --svg-border-rose: #fecdd3;
+      --svg-border-green: #bbf7d0;
+      --svg-border-purple: #c4b5fd;
+      --svg-blue: #1d4ed8;
+      --svg-blue-deep: #1e3a8a;
+      --svg-teal: #0f766e;
+      --svg-amber: #b45309;
+      --svg-amber-deep: #78350f;
+      --svg-rose: #be123c;
+      --svg-red: #dc2626;
+      --svg-red-deep: #991b1b;
+      --svg-green: #15803d;
+      --svg-green-deep: #14532d;
+      --svg-purple: #6d28d9;
+      --svg-purple-deep: #4c1d95;
+      --svg-sky: #0369a1;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #243044;
+      --border-strong: #334155;
+      --text: #cbd5e1;
+      --text-strong: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-border: rgba(96, 165, 250, 0.35);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --teal-border: rgba(45, 212, 191, 0.35);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.13);
+      --amber-border: rgba(251, 191, 36, 0.35);
+      --purple: #c4b5fd;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.38);
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(251, 113, 133, 0.35);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --card-bg: #0f172a;
+      --topbar-bg: rgba(11, 17, 32, 0.92);
+      --table-hover: #162033;
+      --ar-bg: rgba(22, 163, 74, 0.12);
+      --ar-border: rgba(74, 222, 128, 0.3);
+      --ar-accent: #4ade80;
+      --badge-none-bg: #1e293b;
+      --badge-none-text: #cbd5e1;
+      --badge-none-border: #334155;
+      --badge-mem-bg: rgba(14, 116, 144, 0.22);
+      --badge-mem-text: #67e8f9;
+      --badge-mem-border: rgba(34, 211, 238, 0.35);
+      --qa-answer: #5eead4;
+      --overlay-bg: rgba(2, 6, 23, 0.65);
+      --svg-panel: #162032;
+      --svg-cell: #0f172a;
+      --svg-border: #334155;
+      --svg-grid: #1e293b;
+      --svg-text: #f1f5f9;
+      --svg-sub: #cbd5e1;
+      --svg-muted: #94a3b8;
+      --svg-tint-blue: #172554;
+      --svg-tint-sky: #0c2238;
+      --svg-tint-teal: #0b2928;
+      --svg-tint-amber: #281f0d;
+      --svg-tint-yellow: #231f10;
+      --svg-tint-rose: #2d121d;
+      --svg-tint-red: #2a1215;
+      --svg-tint-green: #0f291a;
+      --svg-tint-purple: #1f1635;
+      --svg-border-blue: #1d4ed8;
+      --svg-border-sky: #0369a1;
+      --svg-border-teal: #0f766e;
+      --svg-border-amber: #b45309;
+      --svg-border-rose: #be123c;
+      --svg-border-green: #15803d;
+      --svg-border-purple: #6d28d9;
+      --svg-blue: #60a5fa;
+      --svg-blue-deep: #93c5fd;
+      --svg-teal: #2dd4bf;
+      --svg-amber: #fbbf24;
+      --svg-amber-deep: #fcd34d;
+      --svg-rose: #fb7185;
+      --svg-red: #f87171;
+      --svg-red-deep: #fca5a5;
+      --svg-green: #4ade80;
+      --svg-green-deep: #86efac;
+      --svg-purple: #a78bfa;
+      --svg-purple-deep: #c4b5fd;
+      --svg-sky: #38bdf8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 18px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Reading Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Top Mobile/Tablet Navigation Bar */
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: var(--topbar-h);
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .theme-toggle-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .desktop-theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      z-index: 950;
+      backdrop-filter: blur(10px);
+    }
+
+    .mobile-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-strong);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toc-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-strong);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .toc-toggle-btn:hover { background: var(--surface-alt); }
+
+    /* App Layout */
+    .layout {
+      display: flex;
+      max-width: 1380px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      padding: 28px 20px 36px 24px;
+      background: var(--bg);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .sidebar-close {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list li {
+      margin: 2px 0;
+    }
+
+    .toc-link {
+      display: block;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border-left: 2.5px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .toc-link:hover {
+      color: var(--primary);
+      background: var(--surface);
+    }
+
+    .toc-link.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-left-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .toc-sub {
+      padding-left: 22px;
+      font-size: 0.83rem;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-bg);
+      z-index: 940;
+    }
+
+    /* Main Content Column */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 44px clamp(20px, 4.5vw, 60px) 96px;
+      max-width: 980px;
+    }
+
+    /* Hero Header */
+    .hero {
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-strong);
+      margin: 0 0 12px;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    /* Section Headings */
+    section {
+      margin-bottom: 52px;
+    }
+
+    h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.5rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      color: var(--text-strong);
+      margin: 48px 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      letter-spacing: -0.015em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.24rem, 2vw, 1.44rem);
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 34px 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 26px 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h5 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 22px 0 10px;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    /* Lists */
+    ul, ol {
+      margin: 0 0 18px;
+      padding-left: 26px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    li > ul, li > ol {
+      margin-top: 8px;
+      margin-bottom: 6px;
+    }
+
+    strong {
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .badge-none {
+      background: var(--badge-none-bg);
+      color: var(--badge-none-text);
+      border: 1px solid var(--badge-none-border);
+    }
+
+    .badge-single {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    .badge-double {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge-membrane {
+      background: var(--badge-mem-bg);
+      color: var(--badge-mem-text);
+      border: 1px solid var(--badge-mem-border);
+    }
+
+    /* Extra Context Inline Pill */
+    .extra-ctx {
+      display: inline;
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1px solid var(--purple-border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.92em;
+      line-height: 1.6;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .fig-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8em;
+      background: var(--surface-alt);
+      color: var(--text-strong);
+      border: 1px solid var(--border-strong);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin: 20px 0 24px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .callout-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      border-left: 4px solid var(--primary);
+    }
+
+    .callout-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      border-left: 4px solid #d97706;
+    }
+
+    .callout-ar {
+      background: var(--ar-bg);
+      border-color: var(--ar-border);
+      border-left: 4px solid var(--ar-accent);
+    }
+
+    .callout-role {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      padding: 13px 18px;
+      border-radius: 10px;
+      margin: 10px 0 18px;
+      font-size: 0.98rem;
+    }
+
+    .callout-role strong {
+      color: var(--teal);
+    }
+
+    .callout ul:last-child, .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      background: var(--card-bg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    thead {
+      background: var(--surface-alt);
+    }
+
+    th {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      color: var(--text-strong);
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--table-hover);
+    }
+
+    .td-center {
+      text-align: center;
+    }
+
+    /* Diagram Cards */
+    .diagram-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 24px 0 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .diagram-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .diagram-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-strong);
+      margin: 0;
+    }
+
+    .diagram-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lib-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    .diagram-body {
+      padding: 18px 16px;
+      background: var(--card-bg);
+      position: relative;
+    }
+
+    .diagram-body svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-info-bar {
+      padding: 12px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      min-height: 44px;
+    }
+
+    .diagram-info-bar strong {
+      color: var(--primary);
+    }
+
+    /* Controls inside 3D & Cytoscape Diagrams */
+    .viz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 20px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .viz-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .viz-btn:hover {
+      background: var(--surface);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .viz-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Three.js Canvas Container */
+    #three-cell-wrap {
+      width: 100%;
+      height: 430px;
+      position: relative;
+      background: var(--card-bg);
+      cursor: grab;
+      touch-action: none;
+    }
+    #three-cell-wrap:active { cursor: grabbing; }
+
+    .cell-legend-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 12px 20px;
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .legend-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .legend-chip.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Cytoscape Container */
+    #cy-endomembrane {
+      width: 100%;
+      height: 540px;
+      background: var(--card-bg);
+    }
+
+    /* Membrane Count Cheat Grid */
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin: 20px 0 30px;
+    }
+
+    .cheat-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      background: var(--card-bg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cheat-card h4 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .cheat-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    /* Active Recall Interactive Quiz */
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quiz-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .qa-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--card-bg);
+      padding: 15px 18px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .qa-card:hover {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qa-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      font-weight: 500;
+      color: var(--text-strong);
+    }
+
+    .qa-sec {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+      font-weight: 600;
+    }
+
+    .qa-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .qa-a {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      color: var(--qa-answer);
+      font-size: 0.97rem;
+    }
+
+    .qa-card.open .qa-a {
+      display: block;
+    }
+
+    .qa-card.open .qa-pill {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .trap-card {
+      border-left: 4px solid var(--rose);
+      background: var(--card-bg);
+    }
+
+    /* Interactive SVG Hover Feedback */
+    .svg-part {
+      cursor: pointer;
+      transition: opacity 0.15s ease, filter 0.15s ease;
+    }
+    .svg-part:hover {
+      filter: brightness(0.92);
+    }
+    html[data-theme="dark"] .svg-part:hover {
+      filter: brightness(1.15);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1100px) {
+      .desktop-theme-toggle {
+        display: none;
+      }
+
+      .mobile-topbar {
+        display: flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 960;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-close {
+        display: inline-block;
+      }
+
+      .sidebar-overlay.open {
+        display: block;
+      }
+
+      .main {
+        padding: 28px 24px 72px;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        font-size: 16.8px;
+        line-height: 1.75;
+      }
+
+      .main {
+        padding: 22px 16px 64px;
+      }
+
+      .callout {
+        padding: 15px 16px;
+      }
+
+      .diagram-header {
+        padding: 12px 14px;
+      }
+
+      .diagram-body {
+        padding: 12px 8px;
+      }
+
+      #three-cell-wrap {
+        height: 340px;
+      }
+
+      #cy-endomembrane {
+        height: 460px;
+      }
+
+      th, td {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media print {
+      :root, html[data-theme="dark"] {
+        --bg: #ffffff; --surface: #f8fafc; --surface-alt: #f1f5f9;
+        --border: #e2e8f0; --border-strong: #cbd5e1;
+        --text: #1e293b; --text-strong: #0f172a; --text-muted: #475569;
+        --card-bg: #ffffff;
+      }
+      .sidebar, .mobile-topbar, .desktop-theme-toggle, #progress-bar, .viz-controls, .quiz-toolbar { display: none !important; }
+      .main { max-width: 100%; padding: 0; }
+      .qa-a { display: block !important; }
+      .diagram-card, .table-wrap, .callout { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Top Theme Toggle (Desktop) -->
+  <button class="theme-toggle-btn desktop-theme-toggle" id="theme-toggle-desktop" type="button" aria-label="Toggle dark mode">
+    <span class="theme-icon" aria-hidden="true">🌙</span>
+    <span class="theme-label">Dark</span>
+  </button>
+
+  <!-- Mobile & Tablet Sticky Header -->
+  <header class="mobile-topbar">
+    <span class="mobile-brand">Ch. 8: Cell – The Unit of Life</span>
+    <div class="topbar-actions">
+      <button class="theme-toggle-btn" id="theme-toggle-mobile" type="button" aria-label="Toggle dark mode">
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span class="theme-label">Dark</span>
+      </button>
+      <button class="toc-toggle-btn" id="open-toc-btn" aria-label="Open Contents">☰ Contents</button>
+    </div>
+  </header>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="layout">
+    <!-- Left Sidebar Table of Contents -->
+    <aside class="sidebar" id="sidebar" aria-label="Table of Contents">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Chapter Contents</span>
+        <button class="sidebar-close" id="close-toc-btn" aria-label="Close Contents">✕</button>
+      </div>
+      <nav>
+        <ul class="toc-list">
+          <li><a class="toc-link" href="#unit3">Unit 3 Opener</a></li>
+          <li><a class="toc-link" href="#sec-8-1">8.1 What is a Cell?</a></li>
+          <li><a class="toc-link" href="#sec-8-2">8.2 Cell Theory</a></li>
+          <li><a class="toc-link" href="#sec-8-3">8.3 An Overview of Cell</a></li>
+          <li><a class="toc-link" href="#sec-8-4">8.4 Prokaryotic Cells</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-4-1">8.4.1 Cell Envelope &amp; Modifications</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-4-2">8.4.2 Ribosomes &amp; Inclusion Bodies</a></li>
+          <li><a class="toc-link" href="#sec-8-5">8.5 Eukaryotic Cells (3D Model)</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-5-1">8.5.1 Cell Membrane</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-5-2">8.5.2 Cell Wall</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-5-3">8.5.3 Endomembrane System</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-5-4">8.5.4 Mitochondria</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-5-5">8.5.5 Plastids</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-5-6">8.5.6 Ribosomes</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-5-7">8.5.7 Cytoskeleton</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-5-8">8.5.8 Cilia &amp; Flagella (9+2)</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-5-9">8.5.9 Centrosome &amp; Centrioles</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-5-10">8.5.10 Nucleus &amp; Chromosomes</a></li>
+          <li><a class="toc-link toc-sub" href="#sec-8-5-11">8.5.11 Microbodies</a></li>
+          <li><a class="toc-link" href="#synthesis">🎯 Final Synthesis &amp; Recall Test</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Revision Notes Content -->
+    <main class="main">
+      <div class="hero">
+        <div class="hero-kicker">Class 11 Biology • NCERT Chapter 8 • CBSE &amp; NEET</div>
+        <h1>Cell: The Unit of Life</h1>
+        <p class="hero-subtitle">Complete Self-Contained Mastery Notes — NCERT-Exact + Beginner-Proof Visual Edition</p>
+      </div>
+
+      <!-- How to Read Callout -->
+      <div class="callout callout-info">
+        <div class="callout-title">How to Read These Notes Safely for NEET &amp; CBSE</div>
+        <ul>
+          <li><strong>Plain &amp; bold text = 100% NCERT Class 11 Chapter 8</strong> (including exact <strong>NCERT figure labels</strong>, marked like <span class="fig-tag">Fig. 8.4</span>).</li>
+          <li><span class="extra-ctx">[Extra Context: ...]</span> / <span class="extra-ctx">[Ch. 2 Link: ...]</span> tags and <em>italicised intuition / "Why" notes</em> = <strong>non-NCERT clarity aids</strong> added so you understand every mechanism deeply without mistaking them for verbatim NCERT claims in NEET Statement I/II questions.</li>
+          <li>Every organelle opens with a <strong>1-line plain-English role</strong> and a membrane badge (<span class="badge badge-none">Non-Membrane</span>, <span class="badge badge-single">Single-Membrane</span>, or <span class="badge badge-double">Double-Membrane</span>).</li>
+        </ul>
+      </div>
+
+      <!-- Unit 3 Opener -->
+      <section id="unit3">
+        <h2>📌 Unit 3 Opener: The Molecular Lens</h2>
+        <ul>
+          <li><strong>Reductionist Biology:</strong> Studying living organisms using a <strong>physico-chemical approach</strong>—explaining biological processes through the laws of physics and chemistry at the molecular level (often using <strong>cell-free systems</strong>, <em>i.e., recreating cellular reactions in a test tube outside an intact cell</em>).</li>
+          <li><strong>G.N. Ramachandran (1922–2001):</strong>
+            <ul>
+              <li>Founder of the <strong>'Madras school'</strong> of <strong>conformational analysis of biopolymers</strong> <em>(studying the 3D folded shapes of large biological molecules like proteins)</em>.</li>
+              <li>Discovered the <strong>triple-helical structure of collagen</strong> <em>(the main structural protein in skin/tendons)</em>, published in <em>Nature</em> (<strong>1954</strong>).</li>
+              <li>Created the <strong>Ramachandran plot</strong>—an analysis of the <strong>allowed conformations of proteins</strong> <em>(a graph showing which 3D folding angles of amino acids are physically possible without atoms colliding)</em>.</li>
+              <li>Influenced by <strong>Linus Pauling's</strong> models of protein shapes (&alpha;-helix and &beta;-sheet) during his time at Cambridge.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8.1 -->
+      <section id="sec-8-1">
+        <h2>8.1 What is a Cell?</h2>
+        <ul>
+          <li>All living organisms are composed of cells:
+            <ul>
+              <li><strong>Unicellular organisms</strong> <em>(single cell)</em>: Capable of <strong>(i) independent existence</strong> and <strong>(ii) performing the essential functions of life</strong>.</li>
+              <li><strong>Multicellular organisms</strong> <em>(many cells)</em>: <em>Cells specialise to divide labour.</em></li>
+            </ul>
+          </li>
+          <li><strong>Fundamental Rule:</strong> <em>Anything less than a complete structure of a cell does not ensure independent living.</em> Hence, the <strong>cell is the fundamental structural and functional unit of all living organisms</strong>.</li>
+          <li><strong>Key Discoveries:</strong>
+            <ul>
+              <li><strong>Anton Von Leeuwenhoek:</strong> First saw and described a <strong>live cell</strong>.</li>
+              <li><span class="extra-ctx">[Extra Context — Classic Exam Trap: Do not confuse Leeuwenhoek with Robert Hooke (1665), who first discovered and named "cells" in dead cork slices (empty cell walls). Leeuwenhoek was first to see a live cell.]</span></li>
+              <li><strong>Robert Brown:</strong> Discovered the <strong>nucleus</strong> <em>(1831)</em>.</li>
+              <li>The invention of the microscope and later the <strong>electron microscope</strong> revealed all structural details of the cell.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8.2 -->
+      <section id="sec-8-2">
+        <h2>8.2 Cell Theory</h2>
+        <ol>
+          <li><strong>Matthias Schleiden (1838)</strong> – <em>German Botanist</em>: Examined a large number of plants and observed that all plants are composed of different kinds of cells which form the tissues of the plant.</li>
+          <li><strong>Theodore Schwann (1839)</strong> – <em>German Zoologist</em> <em>(older NCERT editions misprinted 'British'; current NCERT prints 'German')</em>:
+            <ul>
+              <li>Studied animal cells and reported a thin outer layer now known as the <strong>plasma membrane</strong>.</li>
+              <li>Studied plant tissues and concluded that the presence of a <strong>cell wall is a unique character of plant cells</strong> <em>(when comparing plant cells vs. animal cells; as seen later in 8.4 &amp; 8.5.2, bacteria and fungi also have cell walls)</em>.</li>
+              <li>Proposed the <strong>hypothesis</strong> that the bodies of animals and plants are composed of <strong>cells and products of cells</strong>.</li>
+              <li><strong>Limitation:</strong> Schleiden and Schwann together formulated Cell Theory, <strong>but did not explain how new cells were formed</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>Rudolf Virchow (1855):</strong> First explained that cells divide and new cells are formed from pre-existing cells (<strong><em>Omnis cellula-e cellula</em></strong>). He modified Schleiden and Schwann's hypothesis to give <strong>final shape to Cell Theory</strong>:
+            <ul>
+              <li><strong>Postulate 1:</strong> All living organisms are composed of cells and products of cells.</li>
+              <li><strong>Postulate 2:</strong> All cells arise from pre-existing cells.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 8.3 -->
+      <section id="sec-8-3">
+        <h2>8.3 An Overview of Cell</h2>
+        <ul>
+          <li><strong>Onion peel (typical plant cell):</strong> Has a distinct <strong>cell wall</strong> as its outer boundary, with the <strong>cell membrane</strong> just within it.</li>
+          <li><strong>Human cheek cell (typical animal cell):</strong> Has an outer <strong>membrane</strong> as its delimiting structure (no cell wall).</li>
+          <li><strong>Nucleus:</strong> Dense membrane-bound structure inside the cell containing <strong>chromosomes</strong>, which contain the genetic material (<strong>DNA</strong>).</li>
+          <li><strong>The Two Cell Types <em>(Greek Roots)</em>:</strong>
+            <ul>
+              <li><strong>Prokaryotic</strong> <em>(Pro = primitive/before + karyon = nucleus)</em>: Cells that <strong>lack</strong> a membrane-bound nucleus.</li>
+              <li><strong>Eukaryotic</strong> <em>(Eu = true + karyon = nucleus)</em>: Cells that <strong>have</strong> a membrane-bound nucleus.</li>
+            </ul>
+          </li>
+          <li><strong>Cytoplasm:</strong> <strong>Semi-fluid matrix</strong> occupying the cell volume. It is the <strong>main arena of cellular activities</strong> in both plant and animal cells; various chemical reactions occur here to keep the cell in the <strong>'living state'</strong>.</li>
+          <li><strong>Organelle Roadmap <em>(Quick Preview)</em>:</strong>
+            <ul>
+              <li><strong>Membrane-bound organelles</strong> <em>(present in eukaryotes, absent in prokaryotes)</em>:
+                <ul>
+                  <li><strong>Endoplasmic Reticulum (ER):</strong> <em>Internal factory network making proteins &amp; lipids.</em></li>
+                  <li><strong>Golgi complex:</strong> <em>Packaging &amp; shipping hub.</em></li>
+                  <li><strong>Lysosomes:</strong> <em>Digestive/waste-recycling sacs.</em></li>
+                  <li><strong>Mitochondria:</strong> <em>Powerhouses generating ATP energy.</em></li>
+                  <li><strong>Vacuoles:</strong> <em>Storage sacs for water, sap, and waste.</em></li>
+                  <li><strong>Microbodies:</strong> <em>Tiny enzyme-filled sacs.</em></li>
+                  <li><em>(Plus <strong>Plastids</strong> in plant cells — light-trapping/storage organelles, detailed in 8.5.5.)</em></li>
+                </ul>
+              </li>
+              <li><strong>Non-membrane bound organelles:</strong>
+                <ol>
+                  <li><strong>Ribosomes</strong> <em>(protein factories)</em>: Found in <strong>ALL cells</strong> (prokaryotic &amp; eukaryotic). Inside eukaryotic cells, found in the <strong>cytoplasm</strong>, on <strong>rough ER</strong>, AND inside two organelles—<strong>chloroplasts</strong> (in plants) and <strong>mitochondria</strong>.</li>
+                  <li><strong>Centrosome</strong> <em>(cell-division organiser)</em>: Found in <strong>animal cells</strong>; helps in cell division.</li>
+                </ol>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>Cell Size &amp; Shape</h3>
+        <ul>
+          <li><strong>NCERT Text Sizes:</strong>
+            <ul>
+              <li><strong>Smallest cells:</strong> <em>Mycoplasmas</em> — only <strong>0.3 &mu;m</strong> in length.</li>
+              <li><strong>Bacteria:</strong> <strong>3 to 5 &mu;m</strong>.</li>
+              <li><strong>Largest isolated single cell:</strong> Egg of an <strong>ostrich</strong>.</li>
+              <li><strong>Human RBCs:</strong> About <strong>7.0 &mu;m</strong> in diameter.</li>
+              <li><strong>Longest cells:</strong> <strong>Nerve cells</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>Cell Shapes (<span class="fig-tag">Fig. 8.1</span>)</strong> <em>(vary with function — disc-like, polygonal, columnar, cuboid, thread-like, or irregular)</em>:
+            <ul>
+              <li><strong>Red blood cells (RBCs):</strong> Round and biconcave <em>(large surface area for oxygen)</em>.</li>
+              <li><strong>White blood cells (WBCs):</strong> Amoeboid <em>(changes shape to squeeze through tissues)</em>.</li>
+              <li><strong>Columnar epithelial cells:</strong> Long and narrow <em>(lines organs like the gut)</em>.</li>
+              <li><strong>Nerve cell:</strong> Branched and long <em>(conducts signals over long distances)</em>.</li>
+              <li><strong>Tracheid</strong> <em>(water-conducting xylem tube cell in plants)</em>: Elongated.</li>
+              <li><strong>Mesophyll cells</strong> <em>(photosynthetic cells inside leaves)</em>: Round and oval.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8.4 -->
+      <section id="sec-8-4">
+        <h2>8.4 Prokaryotic Cells <em>(Pro = Primitive, Karyon = Nucleus)</em></h2>
+        <ul>
+          <li><strong>Represented by:</strong> Bacteria, blue-green algae (cyanobacteria), <em>Mycoplasma</em>, and <strong>PPLO</strong> (<em>Pleuro Pneumonia Like Organisms</em> — <em>a type of Mycoplasma</em>).</li>
+          <li>Generally <strong>smaller</strong> and <strong>multiply more rapidly</strong> than eukaryotic cells.</li>
+        </ul>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">⚠️ NCERT Internal Size Mismatch (Know Both!)</div>
+          <ul>
+            <li><strong>NCERT Text (8.3):</strong> <em>Mycoplasma</em> = <strong>0.3 &mu;m</strong>; Bacteria = <strong>3–5 &mu;m</strong>.</li>
+            <li><strong>NCERT <span class="fig-tag">Fig. 8.2</span> (8.4):</strong> PPLO = <strong>~0.1 &mu;m</strong>; Typical bacteria = <strong>1–2 &mu;m</strong>; Viruses = <strong>0.02–0.2 &mu;m</strong>; Typical eukaryotic cell = <strong>10–20 &mu;m</strong>.</li>
+            <li><em>Exam Strategy: Match the exact question cue ("smallest cell / Mycoplasma" &rarr; 0.3 &mu;m; "PPLO" &rarr; ~0.1 &mu;m; "Typical bacteria" &rarr; 1–2 &mu;m; "Bacteria" &rarr; 3–5 &mu;m).</em></li>
+          </ul>
+        </div>
+
+        <ul>
+          <li><strong>Four Basic Shapes of Bacteria <em>(Mnemonic: B–C–V–S)</em>:</strong>
+            <ol>
+              <li><strong>B</strong>acillus = Rod-like</li>
+              <li><strong>C</strong>occus = Spherical</li>
+              <li><strong>V</strong>ibrio = Comma-shaped</li>
+              <li><strong>S</strong>pirillum = Spiral</li>
+            </ol>
+          </li>
+        </ul>
+
+        <div class="callout callout-ar">
+          <strong>⭐ High-Yield Assertion–Reason Line:</strong> <em>"The organisation of the prokaryotic cell is fundamentally similar even though prokaryotes exhibit a wide variety of shapes and functions."</em>
+        </div>
+
+        <ul>
+          <li><strong>Core Features:</strong>
+            <ul>
+              <li>All prokaryotes have a <strong>cell wall</strong> surrounding the cell membrane <strong>EXCEPT <em>Mycoplasma</em></strong>.</li>
+              <li>Fluid matrix = cytoplasm. No well-defined nucleus.</li>
+              <li><strong>Genetic material is naked</strong> (not enveloped by a nuclear membrane) — single chromosome / circular <strong>genomic DNA</strong>.</li>
+              <li><strong>Plasmids:</strong> Small circular DNA outside the genomic DNA in many bacteria.
+                <ul>
+                  <li>Confer unique <strong>phenotypic characters</strong> <em>(observable traits)</em>, e.g., <strong>resistance to antibiotics</strong>.</li>
+                  <li>Used to monitor <strong>bacterial transformation with foreign DNA</strong> <em>(checking whether bacteria successfully absorbed outside DNA in genetic engineering experiments)</em>.</li>
+                </ul>
+              </li>
+              <li>No eukaryotic organelles except <strong>ribosomes</strong>.</li>
+              <li>Unique prokaryotic structures: <strong>mesosomes</strong> (detailed in 8.4.1) and <strong>inclusions</strong> (detailed in 8.4.2).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- 8.4.1 -->
+        <h3 id="sec-8-4-1">8.4.1 Cell Envelope and its Modifications</h3>
+        <ul>
+          <li>Chemically complex, tightly bound <strong>three-layered cell envelope</strong>. Although each layer performs a distinct job, they act together as a <strong>single protective unit</strong>:
+            <ol>
+              <li><strong>Outermost – Glycocalyx</strong> <em>(differs in composition &amp; thickness among bacteria)</em>:
+                <ul>
+                  <li>Loose sheath &rarr; <strong>Slime layer</strong>.</li>
+                  <li>Thick and tough &rarr; <strong>Capsule</strong>.</li>
+                </ul>
+              </li>
+              <li><strong>Middle – Cell Wall:</strong> Determines <strong>shape</strong> and gives strong structural support so the bacterium does not <strong>burst or collapse</strong>.</li>
+              <li><strong>Innermost – Plasma Membrane:</strong> <strong>Selectively permeable</strong>, interacts with the outside world, and is <strong>structurally similar to eukaryotic plasma membranes</strong>.</li>
+            </ol>
+          </li>
+          <li><strong>Gram Staining:</strong> Bacteria are classified into two groups based on differences in their <strong>cell envelopes</strong> and how they respond to the staining procedure developed by <strong>Gram</strong> <span class="extra-ctx">[Extra Context: Hans Christian Gram]</span>:
+            <ul>
+              <li><strong>Gram-positive:</strong> Take up the Gram stain.</li>
+              <li><strong>Gram-negative:</strong> Do not take up the Gram stain.</li>
+              <li><em>Why the difference? Differences in the thickness and chemical composition of their cell wall/envelope</em> <span class="extra-ctx">[Extra Context: Gram-positive bacteria have a thicker cell wall layer that traps the purple stain, whereas Gram-negative bacteria have a thinner wall covered by an outer lipid layer]</span>.</li>
+            </ul>
+          </li>
+          <li><strong>Mesosomes</strong> <em>(Special membranous extensions of the plasma membrane into the cell as <strong>vesicles, tubules, and lamellae</strong>)</em>:
+            <ul>
+              <li><em>Why respiration happens here: Prokaryotes lack mitochondria, so their respiratory enzymes sit directly on the plasma membrane; inward foldings create extra surface area for more enzymes.</em></li>
+              <li><strong>5 Functions <em>(Mnemonic: C–D–R–S–S)</em>:</strong>
+                <ol>
+                  <li><strong>C</strong>ell wall formation</li>
+                  <li><strong>D</strong>NA replication and distribution to daughter cells</li>
+                  <li><strong>R</strong>espiration</li>
+                  <li><strong>S</strong>ecretion processes</li>
+                  <li><strong>S</strong>urface area &amp; enzymatic content increase (of plasma membrane)</li>
+                </ol>
+              </li>
+            </ul>
+          </li>
+          <li><strong>Chromatophores:</strong> In some prokaryotes like <strong>cyanobacteria</strong>, other membranous extensions into the cytoplasm containing <strong>pigments</strong>.</li>
+          <li><strong>Surface Structures:</strong>
+            <ul>
+              <li><strong>Bacterial Flagella</strong> <em>(in motile bacteria)</em>: Thin filamentous extensions from the <strong>cell wall</strong> (range in number and arrangement). Composed of <strong>3 parts</strong>:
+                <ol>
+                  <li><strong>Filament</strong> <em>(longest portion; extends from cell surface outward)</em></li>
+                  <li><strong>Hook</strong></li>
+                  <li><strong>Basal body</strong></li>
+                </ol>
+              </li>
+              <li><strong>Pili &amp; Fimbriae</strong> <em>(⚠️ <strong>Do NOT play a role in motility!</strong>)</em>:
+                <ul>
+                  <li><strong>Pili:</strong> Elongated tubular structures made of a special protein <span class="extra-ctx">[Extra Context: help in attachment and DNA transfer between bacteria during conjugation]</span>.</li>
+                  <li><strong>Fimbriae:</strong> Small bristle-like fibres sprouting out of the cell; help attach bacteria to <strong>rocks in streams</strong> and to <strong>host tissues</strong>.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- 8.4.2 -->
+        <h3 id="sec-8-4-2">8.4.2 Ribosomes and Inclusion Bodies</h3>
+        <ul>
+          <li><strong>Prokaryotic Ribosomes</strong> <span class="badge badge-none">Non-Membrane Bound</span>:
+            <ul>
+              <li><strong>Role:</strong> Site of <strong>protein synthesis</strong>.</li>
+              <li>Associated with the <strong>plasma membrane</strong>; size <strong>15 nm &times; 20 nm</strong>; subunits <strong>50S</strong> + <strong>30S</strong> &rarr; <strong>70S</strong> ribosome.</li>
+              <li><em>Why 50S + 30S = 70S (and NOT 80S)?</em>
+                <ul>
+                  <li><strong>'S' (Svedberg's unit)</strong> = <strong>sedimentation coefficient</strong> <em>(how fast a particle sinks in a centrifuge—an indirect measure of <strong>density and size</strong>, not simple mass)</em>.</li>
+                  <li><em>When the two subunits lock together, their combined 3D shape becomes more compact, changing how fast the joined unit sinks in a centrifuge.</em></li>
+                </ul>
+              </li>
+              <li><strong>Polyribosomes (Polysome):</strong> Several ribosomes attached to a <strong>single mRNA</strong> forming a chain; translate mRNA into proteins.</li>
+            </ul>
+          </li>
+          <li><strong>Inclusion Bodies</strong> <span class="badge badge-none">Non-Membrane Bound</span>:
+            <ul>
+              <li>Reserve material stored in prokaryotic cytoplasm; <strong>NOT bound by any membrane system</strong>; lie free in cytoplasm.</li>
+              <li><strong>Examples:</strong> Phosphate granules, cyanophycean granules, and glycogen granules.</li>
+              <li><strong>Gas vacuoles:</strong> Found in <strong>blue-green, purple, and green photosynthetic bacteria</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8.5 -->
+      <section id="sec-8-5">
+        <h2>8.5 Eukaryotic Cells <em>(Eu = True, Karyon = Nucleus)</em></h2>
+
+        <div class="callout callout-info">
+          <strong>🗺️ Whole-Cell Map Cue:</strong> Before zooming into individual organelles below, explore the interactive 3D cell model right here (and glance once at <strong>NCERT <span class="fig-tag">Fig. 8.3 a &amp; b</span></strong>) to see how the nucleus, ER, Golgi, mitochondria, vacuole, and plasma membrane sit together in one room.
+        </div>
+
+        <!-- THREE.JS 3D INTERACTIVE EUKARYOTIC CELL -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Interactive 3D Eukaryotic Cell Explorer (Whole-Cell Spatial View)</h4>
+            <div class="diagram-meta">
+              <span class="lib-tag">Three.js WebGL 3D</span>
+            </div>
+          </div>
+          <div class="viz-controls">
+            <button class="viz-btn active" id="btn-plant-cell">🌿 Plant Cell</button>
+            <button class="viz-btn" id="btn-animal-cell">🧬 Animal Cell</button>
+            <button class="viz-btn" id="btn-toggle-spin">⏸ Pause Spin</button>
+            <button class="viz-btn" id="btn-reset-3d">↺ Reset View</button>
+          </div>
+          <div id="three-cell-wrap" aria-label="Interactive 3D Eukaryotic Cell"></div>
+          <div class="cell-legend-grid" id="three-legend"></div>
+          <div class="diagram-info-bar" id="three-info">
+            <strong>Tip:</strong> Drag to rotate 360°, or tap any organelle chip above to highlight and inspect its role.
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>Includes:</strong> All <strong>protists, plants, animals, and fungi</strong>.</li>
+          <li><strong>Key Features:</strong> Extensive <strong>compartmentalisation</strong> of cytoplasm via membrane-bound organelles; organised nucleus with nuclear envelope; complex locomotory and cytoskeletal structures; genetic material organised into chromosomes.</li>
+        </ul>
+
+        <div class="callout callout-ar">
+          <strong>⭐ High-Yield Assertion–Reason Line:</strong> <em><strong>"All eukaryotic cells are not identical."</strong></em>
+        </div>
+
+        <h4>Comparison Table 1: Prokaryotic vs. Eukaryotic Cell</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Prokaryotic Cell</th>
+                <th>Eukaryotic Cell</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Examples</strong></td>
+                <td>Bacteria, cyanobacteria, <em>Mycoplasma</em>, PPLO</td>
+                <td>Protists, fungi, plants, animals</td>
+              </tr>
+              <tr>
+                <td><strong>Size</strong></td>
+                <td>Smaller (0.1–5 &mu;m); multiply rapidly</td>
+                <td>Larger (typically 10–20 &mu;m)</td>
+              </tr>
+              <tr>
+                <td><strong>Nucleus</strong></td>
+                <td><strong>Absent</strong> (no nuclear envelope; naked DNA)</td>
+                <td><strong>Present</strong> (true double-membrane nuclear envelope)</td>
+              </tr>
+              <tr>
+                <td><strong>Genetic Material</strong></td>
+                <td>Single circular DNA + optional <strong>plasmids</strong></td>
+                <td><strong>Nuclear DNA:</strong> linear DNA packed with <strong>histones</strong> into chromosomes <em>(mitochondrial &amp; chloroplast DNA are circular)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Membrane-Bound Organelles</strong></td>
+                <td><strong>Absent</strong> (only mesosomes/chromatophores)</td>
+                <td><strong>Present</strong> (ER, Golgi, lysosomes, mitochondria, plastids, vacuoles, microbodies)</td>
+              </tr>
+              <tr>
+                <td><strong>Ribosomes</strong></td>
+                <td><strong>70S</strong> (50S + 30S)</td>
+                <td><strong>80S</strong> (60S + 40S) in cytoplasm/RER; <strong>70S</strong> inside mitochondria &amp; chloroplasts</td>
+              </tr>
+              <tr>
+                <td><strong>Cell Wall</strong></td>
+                <td>Present in all <strong>except <em>Mycoplasma</em></strong></td>
+                <td>Present in <strong>plants, fungi</strong>, and some <strong>protists</strong>; <strong>absent in animals</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Comparison Table 2: Plant Cell vs. Animal Cell <em>(Including <span class="fig-tag">Fig. 8.3</span> Labels)</em></h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Plant Cell</th>
+                <th>Animal Cell</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cell Wall, Middle Lamella, Plasmodesmata</strong></td>
+                <td><strong>Present</strong> <em>(Fig. 8.3a)</em></td>
+                <td>Absent</td>
+              </tr>
+              <tr>
+                <td><strong>Plastids (Chloroplasts)</strong></td>
+                <td><strong>Present</strong></td>
+                <td>Absent</td>
+              </tr>
+              <tr>
+                <td><strong>Central Vacuole</strong></td>
+                <td><strong>Large central vacuole</strong> (up to 90% volume)</td>
+                <td>Absent (or small vacuoles)</td>
+              </tr>
+              <tr>
+                <td><strong>Centrioles</strong></td>
+                <td>Absent in almost all plant cells</td>
+                <td><strong>Present</strong> <em>(Fig. 8.3b)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Microvilli</strong> <em>(Fig. 8.3b label)</em></td>
+                <td>Absent</td>
+                <td><strong>Present in Fig. 8.3b</strong> <em>(only in specialised absorptive animal cells, e.g., intestinal lining)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Peroxisome</strong> <em>(Fig. 8.3 label)</em></td>
+                <td>Present</td>
+                <td>Present</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 8.5.1 -->
+        <h3 id="sec-8-5-1">8.5.1 Cell Membrane (Plasma Membrane)</h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Flexible, selectively permeable outer boundary that protects the cell and regulates transport.</div>
+        <ul>
+          <li>Detailed structure was studied only after the <strong>electron microscope (1950s)</strong> and chemical studies on <strong>human red blood cells (RBCs)</strong>.</li>
+          <li><strong>Chemical Composition:</strong>
+            <ul>
+              <li>Mainly <strong>lipids and proteins</strong> (plus <strong>carbohydrates</strong> and <strong>cholesterol</strong>).</li>
+              <li><strong>Human erythrocytes (RBCs):</strong> <strong>~52% protein</strong> and <strong>40% lipids</strong> <span class="extra-ctx">[Extra Context: the remaining ~8% consists mainly of carbohydrates attached to proteins/lipids and minor components]</span>. <em>(The protein-to-lipid ratio varies considerably across cell types.)</em></li>
+              <li><strong>Major Lipids = Phospholipids</strong> arranged in a <strong>bilayer</strong>:
+                <ul>
+                  <li><strong>Polar (hydrophilic) heads</strong> face outward toward water.</li>
+                  <li><strong>Non-polar (hydrophobic) tails</strong> of <strong>saturated hydrocarbons</strong> face inward, protected from the aqueous environment. <span class="extra-ctx">[Extra Context: In reality, biological membranes contain both saturated and unsaturated fatty-acid tails—kinks in unsaturated tails help maintain fluidity—but remember NCERT specifically states "saturated hydrocarbons" for exams.]</span></li>
+                </ul>
+              </li>
+              <li><strong>Cholesterol &amp; Surface Sugars (<span class="fig-tag">Fig. 8.4</span> labels):</strong> Cholesterol sits tucked inside the lipid bilayer <span class="extra-ctx">[Extra Context: stabilises membrane fluidity]</span>; <strong>Sugar</strong> chains sit on the outer surface attached to proteins/lipids <span class="extra-ctx">[Extra Context: aid cell-to-cell recognition]</span>.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- D3 DIAGRAM: FLUID MOSAIC MODEL -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Fluid Mosaic Model of Plasma Membrane (NCERT Fig. 8.4 Labels)</h4>
+            <div class="diagram-meta"><span class="lib-tag">D3.js Interactive SVG</span></div>
+          </div>
+          <div class="diagram-body" id="d3-membrane"></div>
+          <div class="diagram-info-bar" id="info-membrane">
+            <strong>Inspect:</strong> Hover or tap any component (Sugar, Peripheral/Integral Protein, Phospholipid Bilayer, Cholesterol) to view its NCERT role.
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>Membrane Proteins</strong> <em>(classified by ease of extraction)</em>:
+            <ol>
+              <li><strong>Peripheral proteins:</strong> Lie on the <strong>surface</strong> of the membrane.</li>
+              <li><strong>Integral proteins:</strong> <strong>Partially or totally buried</strong> in the membrane.</li>
+            </ol>
+          </li>
+          <li><strong>Fluid Mosaic Model</strong> — Proposed by <strong>Singer and Nicolson (1972)</strong> <em>(widely accepted)</em>:
+            <ul>
+              <li><strong>Quasi-fluid nature of lipid</strong> enables <strong>lateral movement of proteins</strong> within the overall bilayer; this ability to move is measured as its <strong>fluidity</strong>.</li>
+              <li><strong>Importance of fluidity:</strong> <strong>Cell growth, formation of intercellular junctions</strong> <em>(seals/bridges linking neighbouring cells)</em>, <strong>secretion, endocytosis</strong> <em>(engulfing materials)</em>, and <strong>cell division</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>Transport Across the Membrane:</strong>
+            <ul>
+              <li><em>Why polar molecules need carrier proteins: The inner fatty tails are oily (non-polar) and repel water-soluble (polar) molecules—so polar molecules cannot pass through the bilayer directly and require a <strong>carrier protein</strong>.</em></li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4>Comparison Table 3: Modes of Membrane Transport</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Transport Mode</th>
+                <th>Direction (Gradient)</th>
+                <th class="td-center">ATP Energy?</th>
+                <th class="td-center">Carrier Protein?</th>
+                <th>What Moves / Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Simple Diffusion</strong> <em>(Passive)</em></td>
+                <td>High &rarr; Low <em>(along gradient)</em></td>
+                <td class="td-center">No</td>
+                <td class="td-center">No</td>
+                <td>Neutral solutes</td>
+              </tr>
+              <tr>
+                <td><strong>Osmosis</strong> <em>(Passive)</em></td>
+                <td>High &rarr; Low <strong>water</strong> concentration <em>(dilute &rarr; concentrated solution)</em></td>
+                <td class="td-center">No</td>
+                <td class="td-center">No</td>
+                <td><strong>Water</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Facilitated Diffusion</strong> <em>(Passive)</em></td>
+                <td>High &rarr; Low <em>(along gradient)</em></td>
+                <td class="td-center">No</td>
+                <td class="td-center"><strong>Yes</strong></td>
+                <td><strong>Polar molecules</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Active Transport</strong></td>
+                <td>Low &rarr; High <strong><em>(against gradient)</em></strong></td>
+                <td class="td-center"><strong>Yes (ATP)</strong></td>
+                <td class="td-center"><strong>Yes (Pumps)</strong></td>
+                <td>Few ions/molecules; e.g., <strong>Na<sup>+</sup>/K<sup>+</sup> Pump</strong> <span class="extra-ctx">[Extra Context: pumps Na+ out &amp; K+ in]</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 8.5.2 -->
+        <h3 id="sec-8-5-2">8.5.2 Cell Wall</h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Non-living rigid outer covering around the plasma membrane of <strong>fungi and plants</strong> that gives shape, protects from mechanical damage and infection, aids cell-to-cell interaction, and acts as a barrier to undesirable macromolecules.</div>
+        <ul>
+          <li><strong>Composition:</strong>
+            <ul>
+              <li><strong>Algae:</strong> Cellulose, galactans, mannans, and minerals like <strong>calcium carbonate (CaCO<sub>3</sub>)</strong>.</li>
+              <li><strong>Other plants:</strong> Cellulose, hemicellulose, pectins, and proteins.</li>
+              <li><strong>Fungi:</strong> <span class="extra-ctx">[Ch. 2 Link: Fungal cell walls are made of chitin]</span>.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- D3 DIAGRAM: PLANT CELL WALL -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Plant Cell Wall Spatial Layout (Ordered Outside &rarr; Inside)</h4>
+            <div class="diagram-meta"><span class="lib-tag">D3.js Interactive SVG</span></div>
+          </div>
+          <div class="diagram-body" id="d3-cellwall"></div>
+          <div class="diagram-info-bar" id="info-cellwall">
+            <strong>Inspect:</strong> Hover or tap each layer (Middle Lamella, Primary Wall, Secondary Wall, Plasma Membrane, Plasmodesmata).
+          </div>
+        </div>
+
+        <ul>
+          <li><em>What does "gradually diminishes" mean? As a plant cell matures and deposits the thick secondary wall inside it, the primary wall loses its capacity to grow/stretch and gets compressed outward (it does not vanish into thin air).</em></li>
+        </ul>
+
+        <!-- 8.5.3 -->
+        <h3 id="sec-8-5-3">8.5.3 Endomembrane System <span class="badge badge-single">All 4 Members: Single-Membrane Bound</span></h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Four single-membrane organelles grouped together because their <strong>functions are coordinated</strong>.</div>
+        <ul>
+          <li><strong>Included <em>(Mnemonic: E–G–L–V)</em>:</strong> <strong>E</strong>R, <strong>G</strong>olgi complex, <strong>L</strong>ysosomes, <strong>V</strong>acuoles.</li>
+          <li><strong>Excluded <em>(Mnemonic: M–C–P)</em>:</strong> <strong>M</strong>itochondria, <strong>C</strong>hloroplasts, and <strong>P</strong>eroxisomes <span class="extra-ctx">[Extra Context: tiny single-membrane microbodies that break down toxic peroxides/fatty acids]</span> — their functions are <strong>not</strong> coordinated with the system below.</li>
+        </ul>
+
+        <!-- CYTOSCAPE.JS INTERACTIVE ENDOMEMBRANE PIPELINE -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Endomembrane System "Assembly Line" Pipeline vs. Excluded Organelles</h4>
+            <div class="diagram-meta"><span class="lib-tag">Cytoscape.js Interactive Graph</span></div>
+          </div>
+          <div class="viz-controls">
+            <button class="viz-btn" id="btn-cy-fit">⌖ Fit Graph</button>
+            <button class="viz-btn" id="btn-cy-highlight">▶ Trace Protein Secretion Path</button>
+          </div>
+          <div id="cy-endomembrane" aria-label="Endomembrane System Directed Network"></div>
+          <div class="diagram-info-bar" id="info-cy">
+            <strong>Inspect:</strong> Tap or click any organelle node in the pipeline to see how it coordinates with the Endomembrane System.
+          </div>
+        </div>
+
+        <h4>1. Endoplasmic Reticulum (ER) <span class="badge badge-single">Single-Membrane</span></h4>
+        <div class="callout-role"><strong>1-Line Role:</strong> Network of tiny tubular structures scattered in cytoplasm for making proteins (RER) and lipids/steroids (SER).</div>
+        <ul>
+          <li>Divides intracellular space into <strong>luminal</strong> <em>(lumen = hollow interior, i.e., inside ER)</em> and <strong>extra-luminal</strong> <em>(cytoplasm)</em> compartments.</li>
+        </ul>
+
+        <h5>Comparison Table 4: RER vs. SER</h5>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Rough ER (RER)</th>
+                <th>Smooth ER (SER)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ribosomes on outer surface</strong></td>
+                <td><strong>Present</strong></td>
+                <td><strong>Absent</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Continuity</strong></td>
+                <td>Extensive and <strong>continuous with outer membrane of the nucleus</strong></td>
+                <td>Tubular network lacking ribosomes</td>
+              </tr>
+              <tr>
+                <td><strong>Primary Function</strong></td>
+                <td><strong>Protein synthesis and secretion</strong></td>
+                <td><strong>Lipid synthesis</strong>; in animal cells, <strong>lipid-like steroidal hormones</strong> are synthesised in SER</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>2. Golgi Apparatus <span class="badge badge-single">Single-Membrane</span></h4>
+        <div class="callout-role"><strong>1-Line Role:</strong> Packaging and modification centre first observed as densely stained reticular structures near the nucleus by <strong>Camillo Golgi (1898)</strong>.</div>
+        <ul>
+          <li><strong>Structure:</strong> Flat, disc-shaped sacs or <strong>cisternae</strong> (<strong>0.5 &mu;m to 1.0 &mu;m diameter</strong>) stacked parallel to each other (varied number in a Golgi complex), concentrically arranged near the nucleus.</li>
+          <li><strong>Two Faces (NCERT Exact Phrase: <em>"entirely different, but interconnected"</em>):</strong>
+            <ul>
+              <li><strong>Convex <em>cis</em> (forming) face</strong> — <em>Cis = Coming in (vesicles from ER fuse here).</em></li>
+              <li><strong>Concave <em>trans</em> (maturing) face</strong> — <em>Trans = Transporting out (modified materials leave here).</em></li>
+            </ul>
+          </li>
+          <li><strong>Functions:</strong>
+            <ul>
+              <li>Principally <strong>packaging materials</strong> for intracellular targets or secretion outside the cell.</li>
+              <li>Proteins from ER ribosomes are <strong>modified in cisternae</strong> before release from the <em>trans</em> face.</li>
+              <li>Important site of formation of <strong>glycoproteins and glycolipids</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4>3. Lysosomes <span class="badge badge-single">Single-Membrane</span></h4>
+        <div class="callout-role"><strong>1-Line Role:</strong> Membrane-bound digestive sacs formed by <strong>packaging in the Golgi apparatus</strong>.</div>
+        <ul>
+          <li>Very rich in <strong>hydrolytic enzymes (hydrolases)</strong> <em>(hydro = water, lysis = splitting — break down molecules using water)</em> — NCERT specifically names <strong>lipases, proteases, and carbohydrases</strong>, optimally active at <strong>acidic pH</strong> <span class="extra-ctx">[Extra Context: this acidic requirement also acts as a built-in safety switch—if a lysosome leaks into the neutral cytoplasm, its enzymes lose activity and won't self-digest the cell]</span>.</li>
+          <li>Capable of digesting <strong>carbohydrates, proteins, lipids, and nucleic acids</strong> <span class="extra-ctx">[Extra Context: nucleic acids are digested by nucleases, also part of this hydrolase group]</span>.</li>
+        </ul>
+
+        <h4>4. Vacuoles <span class="badge badge-single">Single-Membrane</span></h4>
+        <div class="callout-role"><strong>1-Line Role:</strong> Storage sacs holding water, sap, excretory products, and non-useful materials <em>(part of the coordinated endomembrane system because it receives membranes/vesicles along the ER–Golgi route and assists in storage/degradation alongside lysosomes)</em>.</div>
+        <ul>
+          <li>Bound by a single membrane called <strong>tonoplast</strong>.</li>
+          <li>In plant cells, can occupy up to <strong>90% of cell volume</strong>.</li>
+          <li>Tonoplast transports ions/materials <strong>against concentration gradients</strong> into the vacuole &rarr; concentration is <strong>significantly higher in the vacuole than in the cytoplasm</strong>.</li>
+          <li><strong>Special Types:</strong>
+            <ul>
+              <li><strong>Contractile vacuole</strong> (in <em>Amoeba</em>): Crucial for <strong>osmoregulation</strong> <em>(maintaining water–salt balance)</em> and <strong>excretion</strong>.</li>
+              <li><strong>Food vacuoles</strong> (in protists/many cells): Formed by engulfing food particles.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- 8.5.4 -->
+        <h3 id="sec-8-5-4">8.5.4 Mitochondria <span class="badge badge-double">Double-Membrane</span></h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> <strong>'Power houses' of the cell</strong>—sites of <strong>aerobic respiration</strong> producing cellular energy as <strong>ATP</strong>.</div>
+        <ul>
+          <li><span class="extra-ctx">[Extra Context term: Often called "semi-autonomous" (partially self-governing) because they have their own DNA, RNA, and 70S ribosomes to make some proteins and divide by fission, yet still rely on the nucleus for most proteins.]</span></li>
+          <li><strong>Visibility &amp; Number:</strong> Not easily visible under a microscope unless <strong>specifically stained</strong>. Number per cell depends on the <strong>physiological activity</strong> of the cell.</li>
+          <li><strong>Shape &amp; Size:</strong> Typically <strong>sausage-shaped or cylindrical</strong>; diameter <strong>0.2–1.0 &mu;m (average 0.5 &mu;m)</strong>; length <strong>1.0–4.1 &mu;m</strong>.</li>
+        </ul>
+
+        <!-- D3 DIAGRAM: MITOCHONDRION -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Mitochondrion Longitudinal Section (NCERT Fig. 8.7 Labels)</h4>
+            <div class="diagram-meta"><span class="lib-tag">D3.js Interactive SVG</span></div>
+          </div>
+          <div class="diagram-body" id="d3-mito"></div>
+          <div class="diagram-info-bar" id="info-mito">
+            <strong>Inspect:</strong> Hover or tap Outer Membrane, Inter-membrane Space, Inner Membrane, Crista, Matrix, Circular DNA, or 70S Ribosomes.
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>Structure &amp; Matrix Contents:</strong>
+            <ul>
+              <li>Double membrane divides lumen into two aqueous compartments: <strong>outer compartment (<span class="fig-tag">Inter-membrane space</span>, Fig. 8.7)</strong> and <strong>inner compartment</strong> filled with dense homogeneous <strong>matrix</strong>.</li>
+              <li>Outer membrane = continuous limiting boundary; Inner membrane forms infoldings called <strong>cristae</strong> towards the matrix (<strong>increase surface area</strong>). Both membranes have their own <strong>specific enzymes</strong>.</li>
+              <li><strong>Matrix contains:</strong> A <strong>single circular DNA molecule</strong>, a few <strong>RNA molecules</strong>, <strong>70S ribosomes</strong>, and components for <strong>protein synthesis</strong>.</li>
+              <li>Divide by <strong>fission</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- 8.5.5 -->
+        <h3 id="sec-8-5-5">8.5.5 Plastids <span class="badge badge-double">Double-Membrane</span></h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Large, easily observable plant organelles (found in <strong>all plant cells and in euglenoids</strong> — <em>single-celled protists like Euglena that photosynthesise in light</em>) for photosynthesis, colouring, or nutrient storage.</div>
+
+        <h4>3 Types of Plastids Based on Pigments</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plastid Type</th>
+                <th>Pigments</th>
+                <th>Function / Subtypes <em>(Leucoplast Mnemonic: <strong>A–E–A</strong>)</em></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chloroplasts</strong></td>
+                <td>Chlorophyll &amp; carotenoid pigments</td>
+                <td>Trap light energy essential for <strong>photosynthesis</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Chromoplasts</strong></td>
+                <td><strong>Fat-soluble carotenoids</strong> (carotene, xanthophylls, etc.)</td>
+                <td>Give <strong>yellow, orange, or red</strong> colour to plant parts</td>
+              </tr>
+              <tr>
+                <td><strong>Leucoplasts</strong></td>
+                <td><strong>Colourless</strong> (varied shapes &amp; sizes)</td>
+                <td>
+                  Nutrient storage:<br />
+                  &bull; <strong>A</strong>myloplasts <em>(Amylase &rarr; <strong>starch</strong>)</em>, e.g., <strong>potato</strong><br />
+                  &bull; <strong>E</strong>laioplasts <em>(oil &rarr; <strong>oils and fats</strong>)</em><br />
+                  &bull; <strong>A</strong>leuroplasts <em>(aleurone &rarr; <strong>proteins</strong>)</em>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Chloroplasts (Detailed)</h4>
+        <ul>
+          <li><strong>Location &amp; Number:</strong> Majority in <strong>mesophyll cells</strong> of leaves. <strong>1 per cell</strong> in <strong><em>Chlamydomonas</em></strong> (green alga) to <strong>20–40 per cell</strong> in <strong>mesophyll</strong>.</li>
+          <li><strong>Shape &amp; Size:</strong> Lens-shaped, oval, spherical, discoid, or ribbon-like; length <strong>5–10 &mu;m</strong>, width <strong>2–4 &mu;m</strong>.</li>
+        </ul>
+
+        <!-- D3 DIAGRAM: CHLOROPLAST -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Chloroplast Sectional View (NCERT Fig. 8.8 Labels)</h4>
+            <div class="diagram-meta"><span class="lib-tag">D3.js Interactive SVG</span></div>
+          </div>
+          <div class="diagram-body" id="d3-chloro"></div>
+          <div class="diagram-info-bar" id="info-chloro">
+            <strong>Inspect:</strong> Hover or tap Outer/Inner Membrane, Stroma, Granum, Thylakoid, Lumen, Stroma Lamella, Circular dsDNA, or 70S Ribosomes.
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>Internal Details:</strong>
+            <ul>
+              <li>Double membrane-bound; <strong>inner membrane is relatively less permeable</strong>.</li>
+              <li><strong>Stroma</strong> <em>(space inside inner membrane)</em> contains: enzymes for synthesising <strong>carbohydrates and proteins</strong>, <strong>small, double-stranded circular DNA molecules</strong>, and <strong>70S ribosomes</strong> <em>(smaller than cytoplasmic 80S ribosomes)</em>.</li>
+              <li><strong>Thylakoids:</strong> Flattened membranous sacs in the stroma; <strong>chlorophyll pigments</strong> are present in thylakoids; their membrane encloses a space called <strong>lumen</strong>.</li>
+              <li><strong>Grana (sing. <em>granum</em>):</strong> Thylakoids arranged in stacks like piles of coins.</li>
+              <li><strong>Stroma lamellae (intergranal thylakoids):</strong> Flat membranous tubules connecting thylakoids of different grana <em>(note: NCERT's sentence phrasing is awkward here—remember: coin-like stacks = <strong>grana</strong>; bridges between grana = <strong>stroma lamellae / intergranal thylakoids</strong>)</em>.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4>Comparison Table 5: Mitochondria vs. Chloroplasts</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Mitochondria</th>
+                <th>Chloroplasts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Found in</strong></td>
+                <td>Almost all eukaryotic cells (<strong>protists, fungi, plants &amp; animals</strong>)</td>
+                <td>All plant cells and <strong>euglenoids</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Shared Traits</strong></td>
+                <td>Double membrane, circular DNA, <strong>70S ribosomes</strong>, protein synthesis</td>
+                <td>Double membrane, circular DNA, <strong>70S ribosomes</strong>, protein synthesis</td>
+              </tr>
+              <tr>
+                <td><strong>NCERT Exact DNA Wording</strong></td>
+                <td><strong>Single circular DNA molecule</strong></td>
+                <td><strong>Small, double-stranded circular DNA molecules</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Typical Size</strong></td>
+                <td>Diameter 0.2–1.0 &mu;m (avg 0.5 &mu;m); Length 1.0–4.1 &mu;m</td>
+                <td>Length 5–10 &mu;m; Width 2–4 &mu;m</td>
+              </tr>
+              <tr>
+                <td><strong>Internal Structures</strong></td>
+                <td>Inner membrane folds into <strong>cristae</strong></td>
+                <td><strong>Thylakoids</strong> stacked as <strong>grana</strong> + <strong>stroma lamellae</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Fluid Space</strong></td>
+                <td><strong>Matrix</strong></td>
+                <td><strong>Stroma</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Main Function</strong></td>
+                <td><strong>Aerobic respiration</strong> (produces <strong>ATP</strong>)</td>
+                <td><strong>Photosynthesis</strong> (synthesises carbohydrates)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 8.5.6 -->
+        <h3 id="sec-8-5-6">8.5.6 Ribosomes <span class="badge badge-none">Non-Membrane Bound</span></h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Universal protein-synthesising granules first observed under EM as dense particles by <strong>George Palade (1953)</strong>.</div>
+        <ul>
+          <li><strong>Composition:</strong> <strong>Ribonucleic acid (RNA) and proteins</strong>; <strong>not surrounded by any membrane</strong>.</li>
+          <li><strong>Unified Location Summary:</strong>
+            <ul>
+              <li><strong>70S</strong> (<strong>50S</strong> + <strong>30S</strong>): Found in <strong>prokaryotes</strong> (15 nm &times; 20 nm, near plasma membrane) AND inside eukaryotic <strong>mitochondria</strong> and <strong>chloroplasts</strong>.</li>
+              <li><strong>80S</strong> (<strong>60S</strong> + <strong>40S</strong>): Found in <strong>eukaryotic cytoplasm</strong> and on <strong>Rough ER</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>'S' (Svedberg's Unit):</strong> Stands for <strong>sedimentation coefficient</strong>; indirectly a measure of <strong>density and size</strong>.</li>
+        </ul>
+
+        <!-- 8.5.7 -->
+        <h3 id="sec-8-5-7">8.5.7 Cytoskeleton <span class="badge badge-none">Non-Membrane Bound</span></h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Elaborate network of filamentous proteinaceous structures in the cytoplasm providing <strong>mechanical support, motility, and maintenance of cell shape</strong>.</div>
+        <ol>
+          <li><strong>Microtubules</strong> <span class="extra-ctx">[Extra Context: hollow tubulin rods — the exact building blocks of Cilia, Flagella (8.5.8) and Centrioles (8.5.9)!]</span></li>
+          <li><strong>Microfilaments</strong> <span class="extra-ctx">[Extra Context: thin contractile actin strands]</span></li>
+          <li><strong>Intermediate filaments</strong> <span class="extra-ctx">[Extra Context: rope-like tensile-strength fibres]</span></li>
+        </ol>
+
+        <!-- 8.5.8 -->
+        <h3 id="sec-8-5-8">8.5.8 Cilia and Flagella <span class="badge badge-membrane">Covered by Plasma Membrane</span></h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Hair-like outgrowths of the cell membrane that drive movement.</div>
+        <ul>
+          <li><strong>Cilia vs. Eukaryotic Flagella:</strong>
+            <ul>
+              <li><strong>Cilia:</strong> Small structures working like <strong>oars</strong>, moving either the <strong>cell</strong> or the <strong>surrounding fluid</strong>.</li>
+              <li><strong>Flagella:</strong> Comparatively longer; responsible for <strong>cell movement</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>Ultrastructure (EM, <span class="fig-tag">Fig. 8.10</span>):</strong>
+            <ul>
+              <li>Covered by <strong>plasma membrane</strong>; core = <strong>axoneme</strong> (microtubules running parallel to long axis).</li>
+              <li><strong>9 + 2 array:</strong> <strong>9 peripheral doublets</strong> radially arranged + a <strong>pair of central microtubules</strong> (2 singlets) <span class="extra-ctx">[Extra Context: total count = 9&times;2 + 2 = 20 microtubules]</span>.</li>
+              <li>Central tubules are connected by <strong>bridges</strong> and enclosed by a <strong>central sheath</strong>.</li>
+              <li>Central sheath connects to one tubule of each peripheral doublet by a <strong>radial spoke</strong> &rarr; <strong>9 radial spokes</strong>.</li>
+              <li>Peripheral doublets are interconnected by <strong>linkers</strong> <em>(labeled <span class="fig-tag">Interdoublet bridge</span> in Fig. 8.10)</em>.</li>
+              <li>Emerge from centriole-like <strong>basal bodies</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- D3 DIAGRAM: 9+2 CILIA/FLAGELLA -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Cilia / Flagella Cross-Section — Exact 9 + 2 Array (NCERT Fig. 8.10)</h4>
+            <div class="diagram-meta"><span class="lib-tag">D3.js Geometric Precision SVG</span></div>
+          </div>
+          <div class="diagram-body" id="d3-cilia"></div>
+          <div class="diagram-info-bar" id="info-cilia">
+            <strong>Exact Count Verified:</strong> 9 numbered peripheral doublets (1–9) + 9 radial spokes + 9 interdoublet bridges + 2 central microtubules inside central sheath + outer plasma membrane. Hover any part to highlight!
+          </div>
+        </div>
+
+        <h4>Comparison Table 6: Prokaryotic Flagella vs. Eukaryotic Flagella</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Prokaryotic Flagella (8.4.1)</th>
+                <th>Eukaryotic Flagella (8.5.8)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Origin / Covering</strong></td>
+                <td>Thin filamentous extension from <strong>cell wall</strong> (naked)</td>
+                <td>Covered by <strong>plasma membrane</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Structure</strong></td>
+                <td><strong>3 parts:</strong> Filament (longest), Hook, Basal body</td>
+                <td><strong>Axoneme</strong> of microtubules in <strong>9 + 2 array</strong>, emerging from <strong>basal body</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 8.5.9 -->
+        <h3 id="sec-8-5-9">8.5.9 Centrosome and Centrioles <span class="badge badge-none">Non-Membrane Bound</span></h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Animal-cell organelle that forms basal bodies of cilia/flagella and builds the spindle apparatus during cell division.</div>
+        <ul>
+          <li><strong>Structure:</strong>
+            <ul>
+              <li><strong>Centrosome</strong> usually contains <strong>two cylindrical centrioles</strong> lying <strong>perpendicular</strong> to each other, surrounded by <strong>amorphous pericentriolar materials</strong> <em>(a shapeless protein cloud surrounding the centrioles)</em>.</li>
+              <li><strong>Cartwheel Organisation</strong> <span class="extra-ctx">[Extra Context shorthand: "9 + 0" array]</span>:
+                <ul>
+                  <li>Made of <strong>9 evenly spaced peripheral fibrils of tubulin protein</strong>; each fibril is a <strong>triplet</strong> <span class="extra-ctx">[Extra Context: total count = 9&times;3 = 27 microtubules]</span>. Adjacent triplets are linked.</li>
+                  <li>Central part of the <strong>proximal region</strong> <em>(base/inner end)</em> is proteinaceous and called the <strong>hub</strong> (0 central microtubules), connected to peripheral triplets by <strong>proteinaceous radial spokes</strong>.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li><strong>Functions:</strong> Form the <strong>basal body</strong> of cilia/flagella, and <strong>spindle fibres</strong> that give rise to the <strong>spindle apparatus</strong> during cell division in <strong>animal cells</strong>.</li>
+        </ul>
+
+        <!-- D3 DIAGRAM: 9+0 CENTRIOLE CARTWHEEL -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Centriole Cross-Section — Exact Cartwheel Organisation (9 Peripheral Triplets + Hub)</h4>
+            <div class="diagram-meta"><span class="lib-tag">D3.js Geometric Precision SVG</span></div>
+          </div>
+          <div class="diagram-body" id="d3-centriole"></div>
+          <div class="diagram-info-bar" id="info-centriole">
+            <strong>Exact Count Verified:</strong> 9 numbered peripheral tubulin triplets (1–9) + 9 proteinaceous radial spokes + central proteinaceous hub (0 central microtubules) + NO membrane!
+          </div>
+        </div>
+
+        <h4>Comparison Table 7: Cilia/Flagella (Axoneme) vs. Centrioles (Cartwheel)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Cilia &amp; Flagella (Axoneme)</th>
+                <th>Centrioles (Cartwheel)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Membrane Covering</strong></td>
+                <td><strong>Covered</strong> by plasma membrane</td>
+                <td><strong>Naked</strong> (non-membrane bound)</td>
+              </tr>
+              <tr>
+                <td><strong>Microtubule Array</strong></td>
+                <td><strong>9 + 2</strong></td>
+                <td>9 peripheral triplets + hub <span class="extra-ctx">[Extra Context: "9 + 0"]</span></td>
+              </tr>
+              <tr>
+                <td><strong>Peripheral Fibrils</strong></td>
+                <td>9 <strong>doublets</strong></td>
+                <td>9 <strong>triplets</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Centre</strong></td>
+                <td><strong>2 central microtubules</strong> inside central sheath</td>
+                <td>Proteinaceous <strong>hub</strong> (0 microtubules)</td>
+              </tr>
+              <tr>
+                <td><strong>Total Microtubules</strong></td>
+                <td><span class="extra-ctx">[Extra Context: 20]</span></td>
+                <td><span class="extra-ctx">[Extra Context: 27]</span></td>
+              </tr>
+              <tr>
+                <td><strong>Function</strong></td>
+                <td>Cell or surrounding fluid movement</td>
+                <td>Basal bodies + <strong>spindle apparatus</strong> in animal cell division</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 8.5.10 -->
+        <h3 id="sec-8-5-10">8.5.10 Nucleus <span class="badge badge-double">Double-Membrane</span></h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Control centre housing DNA and directing heredity and protein synthesis.</div>
+        <ul>
+          <li><strong>History:</strong> First described by <strong>Robert Brown (1831)</strong>. Material stained by <strong>basic dyes</strong> was named <strong>chromatin</strong> by <strong>Flemming</strong> <em>(Memory hook: DNA is acidic, and acids attract basic dyes!)</em>.</li>
+          <li><strong>Number of Nuclei:</strong> Usually <strong>one per cell</strong> (multinucleated cells exist), while some mature cells <strong>lack a nucleus (enucleated)</strong>:
+            <ul>
+              <li><strong>Erythrocytes (RBCs) of <em>many</em> mammals</strong> <span class="extra-ctx">[Extra Context — NEET Trap: NCERT says "many" mammals, NOT all; camels and llamas retain nucleated RBCs]</span></li>
+              <li><strong>Sieve tube cells of vascular plants</strong>.</li>
+              <li><strong>⭐ Classic NCERT Conceptual Question:</strong> <em>Are these enucleated cells "living"?</em> <em>Yes — and this does not contradict Section 8.1: they stay metabolically alive inside a multicellular body for a limited lifespan (doing vital work like O<sub>2</sub> or food transport, supported by companion/surrounding cells), even though they cannot divide or achieve independent living on their own.</em></li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4>4 Parts of an Interphase Nucleus <em>(Non-dividing cell)</em></h4>
+        <ol>
+          <li><strong>Nuclear Envelope:</strong> Two parallel membranes separated by a <strong>10 to 50 nm perinuclear space</strong> (barrier between nucleus and cytoplasm).
+            <ul>
+              <li>Outer membrane usually remains <strong>continuous with ER</strong> and also bears <strong>ribosomes</strong>.</li>
+              <li>Interrupted by <strong>nuclear pores</strong> (formed by fusion of both membranes) &rarr; passages for movement of <strong>RNA and protein molecules in both directions</strong> between nucleus and cytoplasm.</li>
+            </ul>
+          </li>
+          <li><strong>Nuclear Matrix (Nucleoplasm):</strong> Contains <strong>nucleolus</strong> and <strong>chromatin</strong>.</li>
+          <li><strong>Nucleolus (pl. <em>nucleoli</em>)</strong> <span class="badge badge-none">Non-Membrane Bound</span>: Spherical body whose content is continuous with nucleoplasm (no membrane).
+            <ul>
+              <li>Site for <strong>active ribosomal RNA (rRNA) synthesis</strong>.</li>
+              <li><strong>Larger and more numerous</strong> nucleoli are present in cells <strong>actively carrying out protein synthesis</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>Chromatin vs. Chromosomes <em>(Yarn-on-a-Spool Logic)</em>:</strong>
+            <ul>
+              <li>A single human cell has <strong>~2 metres</strong> of DNA distributed among <strong>46 (23 pairs) chromosomes</strong>.</li>
+              <li><strong>Interphase:</strong> <em>DNA stays uncoiled as extended nucleoprotein fibres (<strong>chromatin</strong>) so genes can be read and copied easily.</em></li>
+              <li><strong>Cell division:</strong> <em>Chromatin condenses into tight spools (<strong>chromosomes</strong>) so DNA divides cleanly without tangling or snapping.</em></li>
+              <li><strong>Chromatin Composition:</strong> <strong>DNA</strong> + basic proteins called <strong>histones</strong> <em>(protein spools wrapping DNA)</em> + <strong>non-histone proteins</strong> + <strong>RNA</strong>.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <!-- D3 DIAGRAM: CHROMOSOME ANATOMY & 4 TYPES -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Chromosome Anatomy (Fig. 8.12) &amp; 4 Types by Centromere Position (Fig. 8.13, M–S–A–T)</h4>
+            <div class="diagram-meta"><span class="lib-tag">D3.js Interactive SVG</span></div>
+          </div>
+          <div class="diagram-body" id="d3-chromosomes"></div>
+          <div class="diagram-info-bar" id="info-chromosomes">
+            <strong>Inspect:</strong> Hover or tap any anatomical landmark (Satellite, Secondary Constriction, Centromere, Kinetochore) or any of the 4 chromosome types!
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chromosome Type</th>
+                <th>Centromere Position</th>
+                <th>Arm Lengths <em>(Fig. 8.13)</em></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>M</strong>etacentric</td>
+                <td><strong>M</strong>iddle</td>
+                <td>Two <strong>equal</strong> arms</td>
+              </tr>
+              <tr>
+                <td><strong>S</strong>ub-metacentric</td>
+                <td><strong>S</strong>lightly away from middle</td>
+                <td>One <strong>shorter</strong> arm, one <strong>longer</strong> arm</td>
+              </tr>
+              <tr>
+                <td><strong>A</strong>crocentric</td>
+                <td>Close to its end</td>
+                <td>One <strong>extremely short</strong>, one <strong>very long</strong> arm</td>
+              </tr>
+              <tr>
+                <td><strong>T</strong>elocentric</td>
+                <td><strong>T</strong>erminal</td>
+                <td>Terminal centromere <em>(single arm only)</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 8.5.11 -->
+        <h3 id="sec-8-5-11">8.5.11 Microbodies <span class="badge badge-single">Single-Membrane</span></h3>
+        <div class="callout-role"><strong>1-Line Role:</strong> Membrane-bound <strong>minute vesicles</strong> containing <strong>various enzymes</strong>; present in <strong>both plant and animal cells</strong>.</div>
+        <ul>
+          <li><span class="extra-ctx">[Extra Context: Peroxisomes—excluded from the endomembrane system in 8.5.3 and labeled in Fig. 8.3—are a classic example of microbodies.]</span></li>
+        </ul>
+      </section>
+
+      <!-- FINAL SYNTHESIS & ACTIVE RECALL -->
+      <section id="synthesis">
+        <h2>🎯 Final Synthesis &amp; Active Recall Toolkit</h2>
+
+        <h3>1. Visual Size Ladder <em>(Smallest &rarr; Largest; 1 &mu;m = 1000 nm)</em></h3>
+        <!-- D3 LOG SCALE SIZE LADDER -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <h4 class="diagram-title">Logarithmic Biological Size Scale (Overlapping Ranges Flagged!)</h4>
+            <div class="diagram-meta"><span class="lib-tag">D3.js Log-Scale Chart</span></div>
+          </div>
+          <div class="diagram-body" id="d3-sizeladder"></div>
+          <div class="diagram-info-bar" id="info-sizeladder">
+            <strong>Extremes:</strong> Largest isolated single cell = <strong>Ostrich Egg</strong> &nbsp;|&nbsp; Longest cell = <strong>Nerve cell</strong> &nbsp;|&nbsp; <em>Uncoiled Molecular Length (NOT Cell Size):</em> Human DNA per cell &approx; <strong>2 metres</strong>!
+          </div>
+        </div>
+
+        <h3>2. Scientists &amp; Years Timeline</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="td-center">Year</th>
+                <th>Scientist</th>
+                <th>NCERT Contribution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-center"><em>(1665)</em></td>
+                <td><span class="extra-ctx">[Extra Context: Robert Hooke]</span></td>
+                <td><em>Dead cork cells (contrast only)</em></td>
+              </tr>
+              <tr>
+                <td class="td-center">—</td>
+                <td><strong>Anton Von Leeuwenhoek</strong></td>
+                <td>First saw and described a <strong>live cell</strong></td>
+              </tr>
+              <tr>
+                <td class="td-center"><strong>1831</strong></td>
+                <td><strong>Robert Brown</strong></td>
+                <td>Discovered the <strong>nucleus</strong></td>
+              </tr>
+              <tr>
+                <td class="td-center"><strong>1838</strong></td>
+                <td><strong>Matthias Schleiden</strong></td>
+                <td><em>German botanist</em> — plants made of cells forming tissues</td>
+              </tr>
+              <tr>
+                <td class="td-center"><strong>1839</strong></td>
+                <td><strong>Theodore Schwann</strong></td>
+                <td><em>German zoologist</em> — plasma membrane, plant cell wall unique, cell theory hypothesis</td>
+              </tr>
+              <tr>
+                <td class="td-center"><strong>1855</strong></td>
+                <td><strong>Rudolf Virchow</strong></td>
+                <td><em>Omnis cellula-e cellula</em> — completed Cell Theory</td>
+              </tr>
+              <tr>
+                <td class="td-center">—</td>
+                <td><strong>Flemming</strong></td>
+                <td>Named <strong>chromatin</strong> (stained by basic dyes)</td>
+              </tr>
+              <tr>
+                <td class="td-center"><strong>1898</strong></td>
+                <td><strong>Camillo Golgi</strong></td>
+                <td>First observed <strong>Golgi apparatus</strong></td>
+              </tr>
+              <tr>
+                <td class="td-center"><strong>1953</strong></td>
+                <td><strong>George Palade</strong></td>
+                <td>Observed <strong>ribosomes</strong> under EM</td>
+              </tr>
+              <tr>
+                <td class="td-center"><strong>1954</strong></td>
+                <td><strong>G.N. Ramachandran</strong></td>
+                <td>Triple-helical structure of collagen (<em>Nature</em>); Ramachandran plot</td>
+              </tr>
+              <tr>
+                <td class="td-center"><strong>1972</strong></td>
+                <td><strong>Singer &amp; Nicolson</strong></td>
+                <td><strong>Fluid Mosaic Model</strong> of cell membrane</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Membrane-Count Cheat Box</h3>
+        <div class="cheat-grid">
+          <div class="cheat-card">
+            <h4><span class="badge badge-none">0 Membranes (Naked)</span></h4>
+            <p>Ribosomes, Centrosome/Centrioles, Nucleolus, Inclusion bodies, Cytoskeleton.</p>
+          </div>
+          <div class="cheat-card">
+            <h4><span class="badge badge-single">1 Membrane (Single)</span></h4>
+            <p>ER, Golgi apparatus, Lysosomes, Vacuoles (tonoplast), Microbodies.</p>
+          </div>
+          <div class="cheat-card">
+            <h4><span class="badge badge-double">2 Membranes (Double)</span></h4>
+            <p>Nucleus, Mitochondria, Plastids (Chloroplasts).</p>
+          </div>
+        </div>
+
+        <h3>4. 20-Question Complete Active Recall Test</h3>
+        <div class="quiz-toolbar">
+          <span style="color: var(--text-muted); font-size: 0.94rem;">Tap any card to reveal or hide its answer for active self-testing.</span>
+          <div style="display:flex; gap:8px;">
+            <button class="viz-btn" id="btn-reveal-all">Show All Answers</button>
+            <button class="viz-btn" id="btn-hide-all">Hide All Answers</button>
+          </div>
+        </div>
+
+        <h4>Part A: Rapid-Fire Concept &amp; Fact Check <em>(Covers Every Section)</em></h4>
+        <div class="quiz-grid" id="quiz-part-a"></div>
+
+        <h4>Part B: 3 NEET-Style Statement / Assertion–Reason Traps</h4>
+        <div class="quiz-grid" id="quiz-part-b"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* =========================================================
+         0. THEME TOGGLE (LIGHT / DARK MODE)
+         ========================================================= */
+      const themeBtns = [
+        document.getElementById('theme-toggle-desktop'),
+        document.getElementById('theme-toggle-mobile')
+      ].filter(Boolean);
+
+      function isDarkMode() {
+        return document.documentElement.getAttribute('data-theme') === 'dark';
+      }
+
+      function syncThemeUI() {
+        const dark = isDarkMode();
+        themeBtns.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(dark));
+          btn.querySelector('.theme-icon').textContent = dark ? '☀️' : '🌙';
+          btn.querySelector('.theme-label').textContent = dark ? 'Light' : 'Dark';
+        });
+      }
+
+      function setTheme(dark) {
+        if (dark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try { localStorage.setItem('bio-notes-theme', dark ? 'dark' : 'light'); } catch (e) {}
+        syncThemeUI();
+        window.dispatchEvent(new CustomEvent('themechange', { detail: { dark } }));
+      }
+
+      syncThemeUI();
+      themeBtns.forEach(btn => btn.addEventListener('click', () => setTheme(!isDarkMode())));
+
+      /* =========================================================
+         1. READING PROGRESS, MOBILE TOC DRAWER & SCROLLSPY
+         ========================================================= */
+      const progressBar = document.getElementById('progress-bar');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      const openTocBtn = document.getElementById('open-toc-btn');
+      const closeTocBtn = document.getElementById('close-toc-btn');
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+
+      function toggleDrawer(open) {
+        sidebar.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+      }
+
+      if (openTocBtn) openTocBtn.addEventListener('click', () => toggleDrawer(true));
+      if (closeTocBtn) closeTocBtn.addEventListener('click', () => toggleDrawer(false));
+      if (overlay) overlay.addEventListener('click', () => toggleDrawer(false));
+      tocLinks.forEach(link => link.addEventListener('click', () => toggleDrawer(false)));
+
+      const targetIds = tocLinks.map(l => l.getAttribute('href').slice(1));
+      const targets = targetIds.map(id => document.getElementById(id)).filter(Boolean);
+
+      window.addEventListener('scroll', () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+        progressBar.style.width = pct + '%';
+
+        let currentId = targets[0]?.id;
+        for (const el of targets) {
+          if (el.getBoundingClientRect().top <= 130) currentId = el.id;
+        }
+        tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + currentId));
+      }, { passive: true });
+
+      /* =========================================================
+         2. THREE.JS: INTERACTIVE 3D EUKARYOTIC CELL (PLANT/ANIMAL)
+         ========================================================= */
+      (function initThreeCell() {
+        const container = document.getElementById('three-cell-wrap');
+        const infoEl = document.getElementById('three-info');
+        const legendEl = document.getElementById('three-legend');
+        if (!container || typeof THREE === 'undefined') return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        } catch (e) {
+          container.innerHTML = '<div style="padding:36px;text-align:center;color:var(--text-muted);">WebGL unavailable on this device. Refer to NCERT Fig. 8.3 (a &amp; b) for the whole-cell layout.</div>';
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(isDarkMode() ? 0x0f172a : 0xffffff);
+
+        const initW = container.clientWidth || 720;
+        const initH = container.clientHeight || 430;
+        const camera = new THREE.PerspectiveCamera(42, initW / initH, 0.1, 100);
+        const spherical = new THREE.Spherical(11.5, Math.PI / 2.6, Math.PI / 4);
+        function updateCam() {
+          camera.position.setFromSpherical(spherical);
+          camera.lookAt(0, 0, 0);
+        }
+        updateCam();
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(initW, initH);
+        container.appendChild(renderer.domElement);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, isDarkMode() ? 0.85 : 0.72);
+        scene.add(ambientLight);
+        const keyLight = new THREE.DirectionalLight(0xffffff, 0.78);
+        keyLight.position.set(8, 12, 10);
+        scene.add(keyLight);
+        const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.48);
+        fillLight.position.set(-10, -4, -8);
+        scene.add(fillLight);
+
+        window.addEventListener('themechange', e => {
+          scene.background.setHex(e.detail.dark ? 0x0f172a : 0xffffff);
+          ambientLight.intensity = e.detail.dark ? 0.88 : 0.72;
+        });
+
+        const rootGroup = new THREE.Group();
+        scene.add(rootGroup);
+
+        const organelleDefs = [
+          { key: 'wall', name: 'Cell Wall (Plant)', color: '#16a34a', plantOnly: true, desc: 'Rigid outer cellulose wall giving shape & protection, pierced by plasmodesmata (absent in animal cells).' },
+          { key: 'membrane', name: 'Plasma Membrane', color: '#38bdf8', desc: 'Selectively permeable phospholipid bilayer enclosing the cytoplasm.' },
+          { key: 'nucleus', name: 'Nucleus & Nucleolus', color: '#4f46e5', desc: 'Double-membrane control centre pierced by nuclear pores, storing chromatin (DNA) and non-membrane bound nucleolus.' },
+          { key: 'er', name: 'ER (RER + SER)', color: '#7c3aed', desc: 'Tubular network directly continuous with outer nuclear membrane: Rough ER (studded with 80S ribosomes) synthesises proteins; Smooth ER synthesises lipids.' },
+          { key: 'golgi', name: 'Golgi Apparatus', color: '#f59e0b', desc: 'Parallel stacked cisternae near nucleus packaging glycoproteins & glycolipids.' },
+          { key: 'mito', name: 'Mitochondria', color: '#ef4444', desc: 'Double-membrane powerhouses with folded inner cristae producing ATP via aerobic respiration.' },
+          { key: 'chloro', name: 'Chloroplasts (Plant)', color: '#10b981', plantOnly: true, desc: 'Double-membrane lens-shaped plastids containing stacked chlorophyll-rich grana in stroma for photosynthesis.' },
+          { key: 'vacuole', name: 'Large Central Vacuole', color: '#06b6d4', plantOnly: true, desc: 'Tonoplast-bound sac occupying up to 90% of plant cell volume.' },
+          { key: 'centriole', name: 'Centrosome / Centrioles', color: '#ec4899', animalOnly: true, desc: 'Two perpendicular cylindrical centrioles organising spindle fibres in animal cell division.' },
+          { key: 'lysosome', name: 'Lysosomes / Microbodies', color: '#f97316', desc: 'Single-membrane vesicles containing hydrolytic/metabolic enzymes.' }
+        ];
+
+        const partGroups = {};
+        let currentMode = 'plant';
+        let highlightedKey = null;
+
+        function buildCell(mode) {
+          currentMode = mode;
+          highlightedKey = null;
+          while (rootGroup.children.length) rootGroup.remove(rootGroup.children[0]);
+          Object.keys(partGroups).forEach(k => delete partGroups[k]);
+
+          function reg(key, obj) {
+            if (!partGroups[key]) partGroups[key] = [];
+            obj.traverse(child => { child.userData.orgKey = key; });
+            partGroups[key].push(obj);
+            rootGroup.add(obj);
+          }
+
+          if (mode === 'plant') {
+            // Hexagonal prism outer cell wall + plasmodesmata markers
+            const wallGeo = new THREE.CylinderGeometry(3.55, 3.55, 4.0, 6);
+            const wallMat = new THREE.MeshPhongMaterial({ color: 0x16a34a, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false });
+            const wallMesh = new THREE.Mesh(wallGeo, wallMat);
+            const wallEdges = new THREE.LineSegments(new THREE.EdgesGeometry(wallGeo), new THREE.LineBasicMaterial({ color: 0x15803d, transparent: true, opacity: 0.75 }));
+            wallMesh.add(wallEdges);
+            for (let i = 0; i < 6; i++) {
+              const ang = (i * Math.PI) / 3 + Math.PI / 6;
+              const pore = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.08, 0.08, 0.36, 8),
+                new THREE.MeshPhongMaterial({ color: 0x0ea5e9 })
+              );
+              pore.position.set(Math.cos(ang) * 3.08, (i % 2 ? 0.5 : -0.5), Math.sin(ang) * 3.08);
+              pore.rotation.z = Math.PI / 2;
+              pore.rotation.y = -ang;
+              wallMesh.add(pore);
+            }
+            reg('wall', wallMesh);
+
+            // Inner Plasma Membrane
+            const memGeo = new THREE.CylinderGeometry(3.25, 3.25, 3.7, 6);
+            const memMat = new THREE.MeshPhongMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false });
+            reg('membrane', new THREE.Mesh(memGeo, memMat));
+
+            // Large Central Vacuole (Tonoplast)
+            const vacGeo = new THREE.SphereGeometry(1.75, 28, 22);
+            vacGeo.scale(1.1, 0.85, 0.9);
+            const vacMat = new THREE.MeshPhongMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.36, shininess: 90 });
+            const vac = new THREE.Mesh(vacGeo, vacMat);
+            vac.position.set(0.65, -0.1, 0.1);
+            reg('vacuole', vac);
+          } else {
+            // Animal Cell Sphere Plasma Membrane
+            const memGeo = new THREE.SphereGeometry(3.45, 36, 28);
+            const memMat = new THREE.MeshPhongMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16, shininess: 90, side: THREE.DoubleSide, depthWrite: false });
+            const memMesh = new THREE.Mesh(memGeo, memMat);
+            const wire = new THREE.Mesh(new THREE.SphereGeometry(3.46, 20, 14), new THREE.MeshBasicMaterial({ color: 0x0284c7, wireframe: true, transparent: true, opacity: 0.14 }));
+            memMesh.add(wire);
+            reg('membrane', memMesh);
+          }
+
+          // Nucleus + Nuclear Pores + Nucleolus
+          const nucPos = mode === 'plant' ? new THREE.Vector3(-1.35, 0.55, 0.45) : new THREE.Vector3(0, 0.25, 0);
+          const nucGroup = new THREE.Group();
+          nucGroup.position.copy(nucPos);
+          const nucOuter = new THREE.Mesh(
+            new THREE.SphereGeometry(1.02, 28, 22),
+            new THREE.MeshPhongMaterial({ color: 0x4f46e5, transparent: true, opacity: 0.55, shininess: 60, depthWrite: false })
+          );
+          const nucleolus = new THREE.Mesh(
+            new THREE.SphereGeometry(0.38, 20, 16),
+            new THREE.MeshPhongMaterial({ color: 0x1e1b4b, shininess: 40 })
+          );
+          nucGroup.add(nucOuter, nucleolus);
+          // Nuclear pores on envelope surface
+          const poreDirs = [[1,0.3,0.2],[-0.8,0.6,0.1],[0.2,0.9,-0.3],[-0.3,-0.8,0.5],[0.5,-0.5,-0.7],[0.1,0.2,0.98]];
+          poreDirs.forEach(d => {
+            const v = new THREE.Vector3(...d).normalize().multiplyScalar(1.02);
+            const pore = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.025, 8, 14), new THREE.MeshPhongMaterial({ color: 0xc7d2fe }));
+            pore.position.copy(v);
+            pore.lookAt(v.clone().multiplyScalar(2));
+            nucGroup.add(pore);
+          });
+          reg('nucleus', nucGroup);
+
+          // Rough ER (ribosome-studded arcs hugging nucleus) + Smooth ER tubules
+          const erGroup = new THREE.Group();
+          erGroup.position.copy(nucPos);
+          for (let i = 0; i < 3; i++) {
+            const r = 1.24 + i * 0.22;
+            const arc = new THREE.Mesh(
+              new THREE.TorusGeometry(r, 0.08, 12, 32, Math.PI * 1.15),
+              new THREE.MeshPhongMaterial({ color: 0x7c3aed, shininess: 50 })
+            );
+            arc.rotation.set(Math.PI / 2.2 + i * 0.18, i * 0.4, 0.3);
+            erGroup.add(arc);
+            // 80S Ribosome granules on RER
+            for (let k = 0; k < 6; k++) {
+              const theta = 0.2 + k * 0.55;
+              const rib = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), new THREE.MeshPhongMaterial({ color: 0x3b82f6 }));
+              rib.position.set(Math.cos(theta) * (r + 0.07), Math.sin(theta) * (r + 0.07), 0.06);
+              arc.add(rib);
+            }
+          }
+          // Smooth ER tubules
+          for (let j = 0; j < 2; j++) {
+            const ser = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.055, 0.055, 0.7, 10),
+              new THREE.MeshPhongMaterial({ color: 0xa78bfa, shininess: 55 })
+            );
+            ser.position.set(1.35, -0.45 + j * 0.26, 0.5 - j * 0.3);
+            ser.rotation.set(0.4, 0.3, Math.PI / 2.4);
+            erGroup.add(ser);
+          }
+          reg('er', erGroup);
+
+          // Golgi Apparatus (curved parallel cisternae + budding vesicles)
+          const golgiGroup = new THREE.Group();
+          golgiGroup.position.set(mode === 'plant' ? -1.4 : 1.5, -0.95, 1.1);
+          golgiGroup.rotation.set(0.3, 0.5, 0.2);
+          for (let i = 0; i < 4; i++) {
+            const disc = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.55 - i * 0.05, 0.55 - i * 0.05, 0.09, 20),
+              new THREE.MeshPhongMaterial({ color: 0xf59e0b, shininess: 60 })
+            );
+            disc.scale.set(1.25, 1, 0.72);
+            disc.position.y = i * 0.18;
+            golgiGroup.add(disc);
+          }
+          const bud = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), new THREE.MeshPhongMaterial({ color: 0xfbbf24 }));
+          bud.position.set(0.68, 0.45, 0.1);
+          golgiGroup.add(bud);
+          reg('golgi', golgiGroup);
+
+          // Mitochondria (double-membrane capsule with visible inner cristae core)
+          const mitoCoords = mode === 'plant'
+            ? [[-0.3, -1.25, 1.45], [1.6, 1.0, -1.2], [-1.75, -0.1, -1.35]]
+            : [[1.9, 0.85, 0.85], [-1.8, -0.9, 1.1], [-1.5, 1.3, -1.1], [1.2, -1.5, -1.1]];
+          mitoCoords.forEach((p, idx) => {
+            const mGroup = new THREE.Group();
+            const outerGeo = new THREE.SphereGeometry(0.35, 18, 14);
+            outerGeo.scale(1.85, 0.78, 0.78);
+            const mOuter = new THREE.Mesh(outerGeo, new THREE.MeshPhongMaterial({ color: 0xef4444, transparent: true, opacity: 0.65, shininess: 70 }));
+            const innerGeo = new THREE.TorusKnotGeometry(0.2, 0.045, 36, 8, 2, 3);
+            innerGeo.scale(1.6, 0.6, 0.6);
+            const mInner = new THREE.Mesh(innerGeo, new THREE.MeshPhongMaterial({ color: 0xf97316 }));
+            mGroup.add(mOuter, mInner);
+            mGroup.position.set(...p);
+            mGroup.rotation.set(idx * 0.7, idx * 1.1, 0.4);
+            reg('mito', mGroup);
+          });
+
+          // Plant Chloroplasts (translucent shell + internal grana stacks)
+          if (mode === 'plant') {
+            const chloroCoords = [[1.95, 0.85, 1.1], [-0.45, 1.35, -1.45], [1.95, -0.9, -0.95], [-1.85, 0.95, -1.1]];
+            chloroCoords.forEach((p, idx) => {
+              const cGroup = new THREE.Group();
+              const cGeo = new THREE.SphereGeometry(0.45, 20, 14);
+              cGeo.scale(1.5, 0.55, 0.95);
+              const cOuter = new THREE.Mesh(cGeo, new THREE.MeshPhongMaterial({ color: 0x10b981, transparent: true, opacity: 0.52, shininess: 65 }));
+              cGroup.add(cOuter);
+              [-0.25, 0, 0.25].forEach(gx => {
+                const granum = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.26, 12), new THREE.MeshPhongMaterial({ color: 0x15803d }));
+                granum.position.set(gx, 0, 0);
+                cGroup.add(granum);
+              });
+              cGroup.position.set(...p);
+              cGroup.rotation.set(0.3, idx * 0.9, 0.25);
+              reg('chloro', cGroup);
+            });
+          }
+
+          // Animal Centrioles (2 perpendicular cylinders)
+          if (mode === 'animal') {
+            const cenGroup = new THREE.Group();
+            cenGroup.position.set(1.25, 1.45, 0.2);
+            const c1 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.56, 12), new THREE.MeshPhongMaterial({ color: 0xec4899, shininess: 70 }));
+            const c2 = c1.clone();
+            c2.rotation.z = Math.PI / 2;
+            c2.position.set(0.28, -0.18, 0.12);
+            cenGroup.add(c1, c2);
+            reg('centriole', cenGroup);
+          }
+
+          // Lysosomes & Microbodies
+          const lysoCoords = mode === 'plant'
+            ? [[-0.85, -1.1, -0.9], [0.25, 1.3, 1.55]]
+            : [[-1.95, 0.2, 0.3], [0.4, -1.75, 1.2], [1.9, -0.6, -0.5]];
+          lysoCoords.forEach(p => {
+            const l = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 14), new THREE.MeshPhongMaterial({ color: 0xf97316, shininess: 60 }));
+            l.position.set(...p);
+            reg('lysosome', l);
+          });
+
+          renderLegend();
+        }
+
+        function highlightOrganelle(key) {
+          highlightedKey = highlightedKey === key ? null : key;
+          Object.entries(partGroups).forEach(([k, objs]) => {
+            objs.forEach(obj => {
+              obj.traverse(child => {
+                if (child.isMesh && child.material && 'emissive' in child.material) {
+                  child.material.emissive.setHex(highlightedKey === k ? 0x334155 : 0x000000);
+                }
+              });
+            });
+          });
+          legendEl.querySelectorAll('.legend-chip').forEach(chip => {
+            chip.classList.toggle('active', chip.dataset.key === highlightedKey);
+          });
+          const def = organelleDefs.find(d => d.key === highlightedKey);
+          if (def) {
+            infoEl.innerHTML = `<strong>${def.name}:</strong> ${def.desc}`;
+          } else {
+            infoEl.innerHTML = `<strong>Tip:</strong> Drag to rotate 360°, click an organelle directly in 3D, or tap any chip above to inspect its role.`;
+          }
+        }
+
+        function renderLegend() {
+          legendEl.innerHTML = '';
+          organelleDefs
+            .filter(d => (currentMode === 'plant' ? !d.animalOnly : !d.plantOnly))
+            .forEach(d => {
+              const chip = document.createElement('button');
+              chip.type = 'button';
+              chip.className = 'legend-chip';
+              chip.dataset.key = d.key;
+              chip.innerHTML = `<span class="legend-dot" style="background:${d.color}"></span>${d.name}`;
+              chip.addEventListener('click', () => highlightOrganelle(d.key));
+              legendEl.appendChild(chip);
+            });
+        }
+
+        buildCell('plant');
+
+        // Pointer & Touch Orbit Controls + Click Raycasting
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        let isDragging = false, movedDist = 0, prevX = 0, prevY = 0, autoSpin = true;
+        container.addEventListener('pointerdown', e => {
+          isDragging = true;
+          movedDist = 0;
+          prevX = e.clientX;
+          prevY = e.clientY;
+          container.setPointerCapture(e.pointerId);
+        });
+        container.addEventListener('pointermove', e => {
+          if (!isDragging) return;
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          movedDist += Math.hypot(dx, dy);
+          prevX = e.clientX;
+          prevY = e.clientY;
+          spherical.theta -= dx * 0.008;
+          spherical.phi = Math.max(0.25, Math.min(Math.PI - 0.25, spherical.phi - dy * 0.008));
+          updateCam();
+        });
+        container.addEventListener('pointerup', e => {
+          isDragging = false;
+          if (movedDist < 6) {
+            const rect = container.getBoundingClientRect();
+            pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(rootGroup.children, true);
+            const hit = hits.find(h => h.object.userData && h.object.userData.orgKey && h.object.userData.orgKey !== 'membrane' && h.object.userData.orgKey !== 'wall')
+              || hits.find(h => h.object.userData && h.object.userData.orgKey);
+            if (hit) highlightOrganelle(hit.object.userData.orgKey);
+          }
+        });
+        container.addEventListener('pointercancel', () => { isDragging = false; });
+
+        // Buttons
+        const btnPlant = document.getElementById('btn-plant-cell');
+        const btnAnimal = document.getElementById('btn-animal-cell');
+        const btnSpin = document.getElementById('btn-toggle-spin');
+        const btnReset = document.getElementById('btn-reset-3d');
+
+        btnPlant.addEventListener('click', () => {
+          btnPlant.classList.add('active'); btnAnimal.classList.remove('active');
+          buildCell('plant');
+          infoEl.innerHTML = '<strong>Plant Cell Mode:</strong> Note the rigid outer Cell Wall (with plasmodesmata), large Central Vacuole, and green Chloroplasts (centrioles absent).';
+        });
+        btnAnimal.addEventListener('click', () => {
+          btnAnimal.classList.add('active'); btnPlant.classList.remove('active');
+          buildCell('animal');
+          infoEl.innerHTML = '<strong>Animal Cell Mode:</strong> No cell wall, no plastids, no large central vacuole — features paired perpendicular Centrioles!';
+        });
+        btnSpin.addEventListener('click', () => {
+          autoSpin = !autoSpin;
+          btnSpin.textContent = autoSpin ? '⏸ Pause Spin' : '▶ Resume Spin';
+        });
+        btnReset.addEventListener('click', () => {
+          spherical.set(11.5, Math.PI / 2.6, Math.PI / 4);
+          updateCam();
+        });
+
+        let inView = true;
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(entries => {
+            inView = entries[0].isIntersecting;
+          }, { threshold: 0.05 }).observe(container);
+        }
+
+        function animate() {
+          requestAnimationFrame(animate);
+          if (!inView || document.hidden) return;
+          if (autoSpin && !isDragging) {
+            spherical.theta += 0.0035;
+            updateCam();
+          }
+          renderer.render(scene, camera);
+        }
+        animate();
+
+        new ResizeObserver(() => {
+          const w = container.clientWidth, h = container.clientHeight;
+          if (w > 0 && h > 0) {
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+          }
+        }).observe(container);
+      })();
+
+      /* =========================================================
+         HELPER: SET DIAGRAM INFO BAR
+         ========================================================= */
+      function setInfo(id, title, text) {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = `<strong>${title}:</strong> ${text}`;
+      }
+
+      /* =========================================================
+         3. D3.JS: FLUID MOSAIC MODEL (NCERT FIG. 8.4)
+         ========================================================= */
+      (function drawFluidMosaic() {
+        const host = d3.select('#d3-membrane');
+        if (host.empty()) return;
+        const W = 840, H = 344;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        // Subtle watery zone bands
+        svg.append('rect').attr('x', 20).attr('y', 14).attr('width', W - 40).attr('height', 74).attr('rx', 10).attr('fill', 'var(--svg-tint-sky)');
+        svg.append('rect').attr('x', 20).attr('y', 254).attr('width', W - 40).attr('height', 76).attr('rx', 10).attr('fill', 'var(--svg-panel)');
+        svg.append('text').attr('x', 36).attr('y', 38).attr('fill', 'var(--svg-sky)').attr('font-size', 13).attr('font-weight', 700).text('OUTSIDE CELL (Aqueous Exterior)');
+        svg.append('text').attr('x', 36).attr('y', 312).attr('fill', 'var(--svg-muted)').attr('font-size', 13).attr('font-weight', 700).text('INSIDE CELL (Cytoplasm)');
+
+        // Bilayer region background
+        svg.append('rect').attr('x', 42).attr('y', 112).attr('width', W - 84).attr('height', 120).attr('rx', 8)
+          .attr('fill', 'var(--svg-tint-yellow)').attr('stroke', 'var(--svg-border-amber)').attr('stroke-width', 1.2);
+
+        // Draw phospholipid units: full-span integral protein skips both; partial integral protein skips ONLY top leaflet!
+        const skipTopCols = new Set([6, 7, 8, 17, 18, 19]);
+        const skipBotCols = new Set([6, 7, 8]);
+        const headGroup = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-membrane', 'Phospholipid Bilayer', 'Polar hydrophilic heads face outward toward water; non-polar hydrophobic tails of saturated hydrocarbons tuck inside, protected from the aqueous environment.'));
+
+        for (let i = 0; i < 27; i++) {
+          const x = 60 + i * 28;
+          if (!skipTopCols.has(i)) {
+            headGroup.append('path').attr('d', `M${x - 4},114 Q${x - 7},138 ${x - 3},166`).attr('stroke', '#d97706').attr('stroke-width', 2).attr('fill', 'none');
+            headGroup.append('path').attr('d', `M${x + 4},114 Q${x + 7},138 ${x + 3},166`).attr('stroke', '#d97706').attr('stroke-width', 2).attr('fill', 'none');
+            headGroup.append('circle').attr('cx', x).attr('cy', 105).attr('r', 10).attr('fill', '#3b82f6').attr('stroke', '#1d4ed8').attr('stroke-width', 1.5);
+          }
+          if (!skipBotCols.has(i)) {
+            headGroup.append('path').attr('d', `M${x - 4},228 Q${x - 7},204 ${x - 3},176`).attr('stroke', '#d97706').attr('stroke-width', 2).attr('fill', 'none');
+            headGroup.append('path').attr('d', `M${x + 4},228 Q${x + 7},204 ${x + 3},176`).attr('stroke', '#d97706').attr('stroke-width', 2).attr('fill', 'none');
+            headGroup.append('circle').attr('cx', x).attr('cy', 237).attr('r', 10).attr('fill', '#3b82f6').attr('stroke', '#1d4ed8').attr('stroke-width', 1.5);
+          }
+        }
+
+        // Cholesterol molecules tucked inside hydrophobic core (Fig. 8.4)
+        const cholPos = [[156, 140], [424, 198], [692, 144]];
+        const cholG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-membrane', 'Cholesterol (Fig. 8.4)', 'Lipid component tucked within the hydrophobic bilayer core. [Extra Context: stabilises membrane fluidity.]'));
+        cholPos.forEach(([cx, cy]) => {
+          cholG.append('polygon')
+            .attr('points', `${cx},${cy - 14} ${cx + 9},${cy} ${cx},${cy + 14} ${cx - 9},${cy}`)
+            .attr('fill', '#eab308').attr('stroke', '#a16207').attr('stroke-width', 1.5);
+        });
+
+        // Integral Proteins (totally & partially buried)
+        const int1 = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-membrane', 'Integral Protein (Totally Buried)', 'Spans right across the lipid bilayer; difficult to extract. Acts as carrier/channel proteins for polar molecules & active pumps (e.g., Na+/K+ pump).'));
+        int1.append('rect').attr('x', 216).attr('y', 84).attr('width', 76).attr('height', 174).attr('rx', 24).attr('fill', '#7c3aed').attr('stroke', '#5b21b6').attr('stroke-width', 2);
+        int1.append('text').attr('x', 254).attr('y', 168).attr('text-anchor', 'middle').attr('fill', '#fff').attr('font-size', 12.5).attr('font-weight', 700).text('Integral');
+        int1.append('text').attr('x', 254).attr('y', 184).attr('text-anchor', 'middle').attr('fill', '#fff').attr('font-size', 12.5).attr('font-weight', 700).text('Protein');
+
+        const int2 = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-membrane', 'Integral Protein (Partially Buried)', 'Integral proteins can be either partially or totally buried in the lipid bilayer (note the inner leaflet phospholipids continue beneath it).'));
+        int2.append('rect').attr('x', 524).attr('y', 88).attr('width', 74).attr('height', 94).attr('rx', 22).attr('fill', '#8b5cf6').attr('stroke', '#6d28d9').attr('stroke-width', 2);
+        int2.append('text').attr('x', 561).attr('y', 132).attr('text-anchor', 'middle').attr('fill', '#fff').attr('font-size', 12).attr('font-weight', 700).text('Integral');
+        int2.append('text').attr('x', 561).attr('y', 148).attr('text-anchor', 'middle').attr('fill', '#fff').attr('font-size', 12).attr('font-weight', 700).text('(Partial)');
+
+        // Peripheral Protein (lying on cytoplasmic surface)
+        const periph = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-membrane', 'Peripheral Protein', 'Lies loosely on the surface of the membrane; easily extracted compared to integral proteins.'));
+        periph.append('ellipse').attr('cx', 402).attr('cy', 266).attr('rx', 62).attr('ry', 22).attr('fill', '#0d9488').attr('stroke', '#0f766e').attr('stroke-width', 2);
+        periph.append('text').attr('x', 402).attr('y', 270).attr('text-anchor', 'middle').attr('fill', '#fff').attr('font-size', 12).attr('font-weight', 700).text('Peripheral Protein');
+
+        // Sugar chains (Fig. 8.4 — glycoprotein & glycolipid)
+        const sugarG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-membrane', 'Sugar Chains (Fig. 8.4)', 'Carbohydrates attached to outer membrane proteins (glycoproteins) and lipids (glycolipids). [Extra Context: aid cell-to-cell recognition.]'));
+        [[254, 84], [452, 95]].forEach(([sx, sy]) => {
+          const pts = [[sx, sy], [sx - 10, sy - 16], [sx, sy - 32], [sx + 14, sy - 44], [sx - 12, sy - 46]];
+          sugarG.append('path').attr('d', `M${pts[0]} L${pts[1]} L${pts[2]} L${pts[3]} M${pts[2]} L${pts[4]}`).attr('stroke', '#16a34a').attr('stroke-width', 2.5).attr('fill', 'none');
+          pts.slice(1).forEach(([px, py]) => sugarG.append('circle').attr('cx', px).attr('cy', py).attr('r', 5.5).attr('fill', '#22c55e').attr('stroke', '#15803d').attr('stroke-width', 1.4));
+        });
+
+        // Clean Callout Labels (all strictly inside W=840!)
+        svg.append('text').attr('x', 330).attr('y', 38).attr('fill', 'var(--svg-green)').attr('font-size', 12.5).attr('font-weight', 700).text('Sugar (Fig. 8.4)');
+        svg.append('line').attr('x1', 325).attr('y1', 35).attr('x2', 274).attr('y2', 41).attr('stroke', 'var(--svg-green)').attr('stroke-dasharray', '3,3');
+
+        svg.append('text').attr('x', 804).attr('y', 48).attr('text-anchor', 'end').attr('fill', 'var(--svg-blue)').attr('font-size', 12.5).attr('font-weight', 700).text('Hydrophilic Polar Head');
+        svg.append('line').attr('x1', 654).attr('y1', 52).attr('x2', 626).attr('y2', 96).attr('stroke', 'var(--svg-blue)').attr('stroke-dasharray', '3,3');
+
+        svg.append('text').attr('x', 804).attr('y', 302).attr('text-anchor', 'end').attr('fill', 'var(--svg-amber)').attr('font-size', 12.5).attr('font-weight', 700).text('Cholesterol (♦) & Hydrophobic Tails');
+        svg.append('line').attr('x1', 706).attr('y1', 286).attr('x2', 692).attr('y2', 160).attr('stroke', 'var(--svg-amber)').attr('stroke-dasharray', '3,3');
+      })();
+
+      /* =========================================================
+         4. D3.JS: PLANT CELL WALL (OUTSIDE -> INSIDE)
+         ========================================================= */
+      (function drawCellWall() {
+        const host = d3.select('#d3-cellwall');
+        if (host.empty()) return;
+        const W = 840, H = 316;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        const layers = [
+          { y: 18, h: 38, fill: 'var(--svg-panel)', stroke: 'var(--svg-border)', name: 'Neighbouring Plant Cell', sub: 'Adjacent cell cytoplasm', info: 'Plant cells sit tightly packed next to each other, glued together by the middle lamella.' },
+          { y: 60, h: 34, fill: 'var(--svg-tint-amber)', stroke: 'var(--svg-border-amber)', name: '1. Middle Lamella', sub: 'Outermost glue — mainly calcium pectate', info: 'Layer mainly of calcium pectate which holds or glues different neighbouring plant cells together.' },
+          { y: 98, h: 46, fill: 'var(--svg-tint-green)', stroke: 'var(--svg-border-green)', name: '2. Primary Cell Wall', sub: 'Young cell; capable of growth; diminishes on maturity', info: 'Cell wall of a young plant cell; capable of growth; gradually diminishes (compressed outward) as the cell matures.' },
+          { y: 148, h: 56, fill: 'var(--svg-tint-teal)', stroke: 'var(--svg-border-teal)', name: '3. Secondary Cell Wall', sub: 'Formed on INNER (membrane) side upon maturity', info: 'Thick rigid wall formed on the inner (membrane) side of the cell as it matures.' },
+          { y: 208, h: 28, fill: 'var(--svg-tint-blue)', stroke: 'var(--svg-border-blue)', name: '4. Plasma Membrane', sub: 'Selectively permeable inner boundary', info: 'Living selectively permeable lipid bilayer situated right inside the cell wall.' },
+          { y: 240, h: 54, fill: 'var(--svg-panel)', stroke: 'var(--svg-border)', name: 'Cytoplasm (Inside Cell)', sub: 'Semi-fluid matrix — main arena of activities', info: 'Connected to the cytoplasm of adjacent plant cells via plasmodesmata tunnels.' }
+        ];
+
+        layers.forEach(l => {
+          const g = svg.append('g').attr('class', 'svg-part')
+            .on('mouseenter click', () => setInfo('info-cellwall', l.name, l.info));
+          g.append('rect').attr('x', 36).attr('y', l.y).attr('width', W - 56).attr('height', l.h).attr('rx', 7).attr('fill', l.fill).attr('stroke', l.stroke).attr('stroke-width', 1.8);
+          g.append('text').attr('x', 52).attr('y', l.y + (l.h > 35 ? 23 : 20)).attr('fill', 'var(--svg-text)').attr('font-size', 13.5).attr('font-weight', 700).text(l.name);
+          g.append('text').attr('x', 418).attr('y', l.y + (l.h > 35 ? 23 : 20)).attr('fill', 'var(--svg-sub)').attr('font-size', 12.2).text(l.sub);
+        });
+
+        // Plasmodesmata tunnels in clean central channel (x=330..385, zero overlap!)
+        const plasmo = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-cellwall', 'Plasmodesmata', 'Microscopic cytoplasmic channels traversing the cell wall and middle lamella to connect the cytoplasm of neighbouring plant cells.'));
+        [334, 366].forEach(px => {
+          plasmo.append('rect').attr('x', px).attr('y', 50).attr('width', 14).attr('height', 194).attr('rx', 5).attr('fill', '#0ea5e9').attr('stroke', '#0369a1').attr('stroke-width', 1.6);
+        });
+        plasmo.append('rect').attr('x', 260).attr('y', 262).attr('width', 196).attr('height', 26).attr('rx', 13).attr('fill', '#0369a1');
+        plasmo.append('text').attr('x', 358).attr('y', 279).attr('text-anchor', 'middle').attr('fill', '#ffffff').attr('font-size', 12).attr('font-weight', 700).text('▲ Plasmodesmata Tunnels');
+
+        // Outside -> Inside directional arrow on left margin
+        svg.append('line').attr('x1', 18).attr('y1', 42).attr('x2', 18).attr('y2', 268).attr('stroke', 'var(--svg-muted)').attr('stroke-width', 2);
+        svg.append('polygon').attr('points', '13,264 23,264 18,276').attr('fill', 'var(--svg-muted)');
+      })();
+
+      /* =========================================================
+         5. CYTOSCAPE.JS: ENDOMEMBRANE SYSTEM PIPELINE
+         ========================================================= */
+      (function initCytoscapeEndo() {
+        const el = document.getElementById('cy-endomembrane');
+        if (!el || typeof cytoscape === 'undefined') return;
+
+        function getCyStyle(dark) {
+          return [
+            {
+              selector: 'node',
+              style: {
+                'label': 'data(label)',
+                'text-wrap': 'wrap',
+                'text-valign': 'center',
+                'text-halign': 'center',
+                'font-family': 'Inter, sans-serif',
+                'font-size': 12.5,
+                'font-weight': 600,
+                'color': dark ? '#f1f5f9' : '#0f172a',
+                'background-color': dark ? '#11302e' : '#f0fdfa',
+                'border-width': 2,
+                'border-color': dark ? '#2dd4bf' : '#0d9488',
+                'shape': 'round-rectangle',
+                'width': 142,
+                'height': 52,
+                'padding': 8
+              }
+            },
+            {
+              selector: '#grp-incl',
+              style: {
+                'background-color': dark ? '#111827' : '#f8fafc',
+                'border-color': dark ? '#475569' : '#94a3b8',
+                'border-width': 1.5,
+                'text-valign': 'top',
+                'text-margin-y': -8,
+                'font-weight': 700,
+                'font-size': 13,
+                'color': dark ? '#2dd4bf' : '#0f766e',
+                'padding': 24
+              }
+            },
+            {
+              selector: '#grp-excl',
+              style: {
+                'background-color': dark ? '#26121b' : '#fff1f2',
+                'border-color': dark ? '#be123c' : '#fda4af',
+                'border-style': 'dashed',
+                'border-width': 2,
+                'text-valign': 'top',
+                'text-margin-y': -8,
+                'font-weight': 700,
+                'font-size': 13,
+                'color': dark ? '#fb7185' : '#be123c',
+                'padding': 24
+              }
+            },
+            {
+              selector: '#nuc',
+              style: { 'background-color': dark ? '#172554' : '#eff6ff', 'border-color': dark ? '#60a5fa' : '#2563eb' }
+            },
+            {
+              selector: '#cis, #trans',
+              style: { 'background-color': dark ? '#291e0b' : '#fffbeb', 'border-color': dark ? '#fbbf24' : '#d97706', 'width': 176 }
+            },
+            {
+              selector: '#ex-mito, #ex-chloro, #ex-perox',
+              style: {
+                'background-color': dark ? '#1e1017' : '#ffffff',
+                'border-color': dark ? '#fb7185' : '#e11d48',
+                'color': dark ? '#fda4af' : '#9f1239'
+              }
+            },
+            {
+              selector: 'edge',
+              style: {
+                'width': 2.5,
+                'line-color': dark ? '#64748b' : '#64748b',
+                'target-arrow-color': dark ? '#64748b' : '#64748b',
+                'target-arrow-shape': 'triangle',
+                'curve-style': 'bezier',
+                'label': 'data(label)',
+                'font-size': 11,
+                'color': dark ? '#cbd5e1' : '#475569',
+                'text-background-color': dark ? '#0f172a' : '#ffffff',
+                'text-background-opacity': 0.92,
+                'text-background-padding': 3
+              }
+            },
+            {
+              selector: '.highlighted',
+              style: {
+                'background-color': '#2563eb',
+                'border-color': '#60a5fa',
+                'color': '#ffffff',
+                'line-color': '#3b82f6',
+                'target-arrow-color': '#3b82f6',
+                'width': 4
+              }
+            }
+          ];
+        }
+
+        const cy = cytoscape({
+          container: el,
+          userZoomingEnabled: false,
+          userPanningEnabled: true,
+          boxSelectionEnabled: false,
+          elements: [
+            { data: { id: 'grp-incl', label: 'INCLUDED: Coordinated Endomembrane System (E–G–L–V)' } },
+            { data: { id: 'grp-excl', label: 'EXCLUDED: Not Coordinated (M–C–P)' } },
+            { data: { id: 'nuc', parent: 'grp-incl', label: 'Outer Nuclear\nMembrane', role: 'Directly continuous with the Rough ER (RER) membrane and bears ribosomes.' }, position: { x: 250, y: 65 } },
+            { data: { id: 'rer', parent: 'grp-incl', label: 'Rough ER (RER)\n(Proteins)', role: 'Bears ribosomes; active site for protein synthesis and secretion.' }, position: { x: 140, y: 165 } },
+            { data: { id: 'ser', parent: 'grp-incl', label: 'Smooth ER (SER)\n(Lipids & Steroids)', role: 'Lacks ribosomes; major site of lipid synthesis and steroidal hormones in animal cells.' }, position: { x: 360, y: 165 } },
+            { data: { id: 'ves', parent: 'grp-incl', label: 'Transport Vesicles', role: 'Pinch off from ER and carry proteins/lipids to fuse with the convex cis face of Golgi.' }, position: { x: 250, y: 265 } },
+            { data: { id: 'cis', parent: 'grp-incl', label: 'Golgi: Convex cis\n(Forming Face)', role: 'Receiving face (Cis = Coming in). Entirely different from, yet interconnected with, the trans face.' }, position: { x: 250, y: 355 } },
+            { data: { id: 'trans', parent: 'grp-incl', label: 'Golgi: Concave trans\n(Maturing Face)', role: 'Shipping face (Trans = Transporting out). Proteins modified in cisternae; glycoproteins & glycolipids formed.' }, position: { x: 250, y: 455 } },
+            { data: { id: 'sec', parent: 'grp-incl', label: 'Secretory Vesicles\n(Export Outside)', role: 'Release packaged secretions outside the cell via plasma membrane.' }, position: { x: 85, y: 555 } },
+            { data: { id: 'lyso', parent: 'grp-incl', label: 'Lysosome\n(Acidic Hydrolases)', role: 'Formed by packaging in Golgi; rich in lipases, proteases, carbohydrases active at acidic pH.' }, position: { x: 250, y: 555 } },
+            { data: { id: 'vac', parent: 'grp-incl', label: 'Vacuole /\nIntracellular Targets', role: 'Bound by tonoplast; stores sap/ions actively pumped against gradient; up to 90% of plant cell volume.' }, position: { x: 420, y: 555 } },
+            { data: { id: 'ex-mito', parent: 'grp-excl', label: 'Mitochondria\n(Excluded)', role: 'EXCLUDED from Endomembrane System — aerobic respiration (ATP) is not coordinated with ER–Golgi packaging.' }, position: { x: 640, y: 185 } },
+            { data: { id: 'ex-chloro', parent: 'grp-excl', label: 'Chloroplasts\n(Excluded)', role: 'EXCLUDED from Endomembrane System — photosynthesis is not coordinated with the ER–Golgi–Lysosome–Vacuole system.' }, position: { x: 640, y: 315 } },
+            { data: { id: 'ex-perox', parent: 'grp-excl', label: 'Peroxisomes\n(Excluded)', role: 'EXCLUDED from Endomembrane System. [Extra Context: single-membrane microbodies breaking down peroxides & fatty acids.]' }, position: { x: 640, y: 445 } },
+            { data: { id: 'e1', source: 'nuc', target: 'rer', label: 'continuous' } },
+            { data: { id: 'e2', source: 'nuc', target: 'ser' } },
+            { data: { id: 'e3', source: 'rer', target: 'ves' } },
+            { data: { id: 'e4', source: 'ser', target: 'ves' } },
+            { data: { id: 'e5', source: 'ves', target: 'cis', label: 'fuses' } },
+            { data: { id: 'e6', source: 'cis', target: 'trans', label: 'cisternae modification' } },
+            { data: { id: 'e7', source: 'trans', target: 'sec' } },
+            { data: { id: 'e8', source: 'trans', target: 'lyso', label: 'packaging' } },
+            { data: { id: 'e9', source: 'trans', target: 'vac' } }
+          ],
+          layout: { name: 'preset', padding: 22 },
+          style: getCyStyle(isDarkMode())
+        });
+
+        window.addEventListener('themechange', e => {
+          cy.style().fromJson(getCyStyle(e.detail.dark)).update();
+        });
+
+        cy.fit(undefined, 20);
+        cy.on('tap', 'node', evt => {
+          const d = evt.target.data();
+          if (d.role) setInfo('info-cy', d.label.replace(/\n/g, ' '), d.role);
+        });
+
+        let animTimers = [];
+        function clearAnimTimers() {
+          animTimers.forEach(t => clearTimeout(t));
+          animTimers = [];
+        }
+
+        document.getElementById('btn-cy-fit').addEventListener('click', () => {
+          clearAnimTimers();
+          cy.elements().removeClass('highlighted');
+          cy.fit(undefined, 20);
+        });
+
+        document.getElementById('btn-cy-highlight').addEventListener('click', () => {
+          clearAnimTimers();
+          cy.elements().removeClass('highlighted');
+          const pathIds = ['nuc', 'e1', 'rer', 'e3', 'ves', 'e5', 'cis', 'e6', 'trans', 'e7', 'sec'];
+          pathIds.forEach((id, i) => {
+            animTimers.push(setTimeout(() => {
+              cy.getElementById(id).addClass('highlighted');
+            }, i * 160));
+          });
+          setInfo('info-cy', 'Protein Secretion Pipeline', 'Outer Nuclear Membrane → RER (makes proteins) → Transport Vesicle → Golgi cis face → Modified in Cisternae → Golgi trans face → Secretory Vesicle exported outside cell!');
+        });
+
+        let lastW = el.clientWidth, lastH = el.clientHeight;
+        new ResizeObserver(() => {
+          const w = el.clientWidth, h = el.clientHeight;
+          if (w > 0 && h > 0 && (w !== lastW || h !== lastH)) {
+            lastW = w; lastH = h;
+            cy.resize();
+            cy.fit(undefined, 18);
+          }
+        }).observe(el);
+      })();
+
+      /* =========================================================
+         6. D3.JS: MITOCHONDRION L.S. (NCERT FIG. 8.7)
+         ========================================================= */
+      (function drawMito() {
+        const host = d3.select('#d3-mito');
+        if (host.empty()) return;
+        const W = 860, H = 314;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        // Outer membrane (smooth sausage capsule)
+        svg.append('rect').attr('class', 'svg-part')
+          .attr('x', 60).attr('y', 56).attr('width', 510).attr('height', 196).attr('rx', 98)
+          .attr('fill', 'var(--svg-tint-rose)').attr('stroke', '#dc2626').attr('stroke-width', 5)
+          .on('mouseenter click', () => setInfo('info-mito', 'Outer Membrane', 'Forms the smooth, continuous limiting boundary of the mitochondrion; possesses its own specific enzymes.'));
+
+        // Inter-membrane space highlight (clickable ring area)
+        svg.append('rect').attr('class', 'svg-part')
+          .attr('x', 72).attr('y', 68).attr('width', 486).attr('height', 172).attr('rx', 86)
+          .attr('fill', 'var(--svg-tint-red)').attr('stroke', 'none')
+          .on('mouseenter click', () => setInfo('info-mito', 'Inter-membrane Space (Fig. 8.7)', 'The outer aqueous compartment situated between the outer and inner mitochondrial membranes.'));
+
+        // Inner membrane with finger-like cristae folds
+        const cristaPath = `
+          M 155,84
+          L 210,84 L 210,148 C 210,162 234,162 234,148 L 234,84
+          L 325,84 L 325,148 C 325,162 349,162 349,148 L 349,84
+          L 465,84
+          C 525,84 544,116 544,154
+          C 544,192 525,224 465,224
+          L 402,224 L 402,164 C 402,150 378,150 378,164 L 378,224
+          L 288,224 L 288,164 C 288,150 264,150 264,164 L 264,224
+          L 155,224
+          C 95,224 84,192 84,154
+          C 84,116 95,84 155,84 Z
+        `;
+        svg.append('path').attr('class', 'svg-part')
+          .attr('d', cristaPath)
+          .attr('fill', 'var(--svg-tint-amber)').attr('stroke', '#ea580c').attr('stroke-width', 4)
+          .on('mouseenter click', () => setInfo('info-mito', 'Inner Membrane, Cristae & Matrix', 'Inner membrane folds inward as cristae to increase surface area for ATP production. The inner compartment holds the dense homogeneous matrix.'));
+
+        // Single Circular DNA molecule + RNA molecules inside matrix
+        const dna = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-mito', 'Single Circular DNA & RNA Molecules', 'NCERT exact wording: mitochondrial matrix possesses a single circular DNA molecule, a few RNA molecules, 70S ribosomes, and components for protein synthesis.'));
+        dna.append('circle').attr('cx', 150).attr('cy', 155).attr('r', 24).attr('fill', 'none').attr('stroke', '#6366f1').attr('stroke-width', 3.5);
+        dna.append('circle').attr('cx', 150).attr('cy', 155).attr('r', 19).attr('fill', 'none').attr('stroke', '#818cf8').attr('stroke-width', 1.8).attr('stroke-dasharray', '4,3');
+        dna.append('path').attr('d', 'M 248,184 Q 256,174 264,184 T 280,184').attr('fill', 'none').attr('stroke', 'var(--svg-purple)').attr('stroke-width', 2.4);
+        dna.append('text').attr('x', 150).attr('y', 198).attr('text-anchor', 'middle').attr('fill', 'var(--svg-blue-deep)').attr('font-size', 11.5).attr('font-weight', 700).text('Single Circular DNA');
+
+        // 70S Ribosomes scattered in matrix
+        const ribG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-mito', '70S Ribosomes (in Matrix)', 'Mitochondrial ribosomes are 70S (like prokaryotic ribosomes), enabling protein synthesis inside the matrix.'));
+        [[460, 128], [490, 152], [456, 178], [502, 180], [188, 126], [305, 118]].forEach(([rx, ry]) => {
+          ribG.append('circle').attr('cx', rx).attr('cy', ry).attr('r', 5.5).attr('fill', 'var(--svg-teal)');
+        });
+        ribG.append('text').attr('x', 476).attr('y', 206).attr('text-anchor', 'middle').attr('fill', 'var(--svg-teal)').attr('font-size', 11.5).attr('font-weight', 700).text('70S Ribosomes');
+
+        // Callout pointer labels on right (cleanly inside W=860!)
+        const ptrs = [
+          { x1: 425, y1: 56, x2: 604, y2: 46, txt: 'Outer Membrane', c: 'var(--svg-red)' },
+          { x1: 522, y1: 80, x2: 604, y2: 94, txt: 'Inter-membrane Space (Fig. 8.7)', c: 'var(--svg-red-deep)' },
+          { x1: 532, y1: 126, x2: 604, y2: 144, txt: 'Inner Membrane', c: 'var(--svg-amber)' },
+          { x1: 390, y1: 185, x2: 604, y2: 198, txt: 'Crista (Infolding ↑ Surface Area)', c: 'var(--svg-amber-deep)' },
+          { x1: 320, y1: 205, x2: 604, y2: 250, txt: 'Matrix (Inner Compartment)', c: 'var(--svg-amber-deep)' }
+        ];
+        ptrs.forEach(p => {
+          svg.append('line').attr('x1', p.x1).attr('y1', p.y1).attr('x2', p.x2 - 6).attr('y2', p.y2 - 4).attr('stroke', p.c).attr('stroke-width', 1.6).attr('stroke-dasharray', '3,3');
+          svg.append('circle').attr('cx', p.x1).attr('cy', p.y1).attr('r', 3.5).attr('fill', p.c);
+          svg.append('text').attr('x', p.x2).attr('y', p.y2).attr('fill', p.c).attr('font-size', 12.5).attr('font-weight', 700).text(p.txt);
+        });
+      })();
+
+      /* =========================================================
+         7. D3.JS: CHLOROPLAST SECTIONAL VIEW (NCERT FIG. 8.8)
+         ========================================================= */
+      (function drawChloroplast() {
+        const host = d3.select('#d3-chloro');
+        if (host.empty()) return;
+        const W = 860, H = 324;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        // Outer & Inner Membranes
+        svg.append('ellipse').attr('class', 'svg-part')
+          .attr('cx', 300).attr('cy', 162).attr('rx', 268).attr('ry', 118)
+          .attr('fill', 'var(--svg-tint-green)').attr('stroke', '#15803d').attr('stroke-width', 4.5)
+          .on('mouseenter click', () => setInfo('info-chloro', 'Outer & Inner Chloroplast Membranes', 'Double membrane-bound plastid; the inner chloroplast membrane is relatively less permeable.'));
+
+        svg.append('ellipse').attr('class', 'svg-part')
+          .attr('cx', 300).attr('cy', 162).attr('rx', 252).attr('ry', 103)
+          .attr('fill', 'var(--svg-tint-teal)').attr('stroke', '#22c55e').attr('stroke-width', 3)
+          .on('mouseenter click', () => setInfo('info-chloro', 'Stroma', 'Space enclosed by inner membrane; contains enzymes for carbohydrate & protein synthesis, small double-stranded circular DNA molecules, and 70S ribosomes.'));
+
+        // Stroma Lamellae (Intergranal thylakoids connecting grana)
+        const lam = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-chloro', 'Stroma Lamella (Intergranal Thylakoid)', 'Flat membranous tubules connecting thylakoids of different grana stacks.'));
+        [[185, 146, 275, 146], [185, 178, 275, 178], [335, 152, 415, 152], [335, 184, 415, 184]].forEach(([x1, y1, x2, y2]) => {
+          lam.append('rect').attr('x', x1).attr('y', y1).attr('width', x2 - x1).attr('height', 10).attr('rx', 3).attr('fill', '#4ade80').attr('stroke', '#15803d').attr('stroke-width', 1.4);
+        });
+
+        // 3 Grana stacks (coin-like thylakoids enclosing lumen)
+        const granumCols = [
+          { cx: 155, count: 5, topY: 112 },
+          { cx: 305, count: 6, topY: 102 },
+          { cx: 445, count: 5, topY: 112 }
+        ];
+        const granaG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-chloro', 'Granum & Thylakoids (with Lumen)', 'Flattened chlorophyll-containing membranous sacs (thylakoids) stacked like piles of coins (grana). Each thylakoid membrane encloses an interior lumen.'));
+        granumCols.forEach(g => {
+          for (let i = 0; i < g.count; i++) {
+            const ty = g.topY + i * 19;
+            granaG.append('rect').attr('x', g.cx - 38).attr('y', ty).attr('width', 76).attr('height', 15).attr('rx', 7)
+              .attr('fill', '#16a34a').attr('stroke', '#14532d').attr('stroke-width', 1.5);
+            granaG.append('rect').attr('x', g.cx - 28).attr('y', ty + 4).attr('width', 56).attr('height', 7).attr('rx', 3)
+              .attr('fill', '#bbf7d0');
+          }
+        });
+
+        // Circular dsDNA molecules (plural!) & 70S Ribosomes in Stroma
+        const dnaG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-chloro', 'Small Double-Stranded Circular DNA Molecules', 'NCERT exact wording (plural): stroma contains small, double-stranded circular DNA molecules + 70S ribosomes.'));
+        [[230, 224], [374, 108]].forEach(([dx, dy]) => {
+          dnaG.append('circle').attr('cx', dx).attr('cy', dy).attr('r', 15).attr('fill', 'none').attr('stroke', '#6366f1').attr('stroke-width', 2.6);
+          dnaG.append('circle').attr('cx', dx).attr('cy', dy).attr('r', 11).attr('fill', 'none').attr('stroke', '#818cf8').attr('stroke-width', 1.4).attr('stroke-dasharray', '3,2');
+        });
+        [[102, 198], [232, 104], [380, 224], [496, 178], [486, 144]].forEach(([rx, ry]) => {
+          svg.append('circle').attr('cx', rx).attr('cy', ry).attr('r', 4.5).attr('fill', 'var(--svg-teal)');
+        });
+
+        // Callout Labels (cleanly inside W=860!)
+        const ptrs = [
+          { x1: 465, y1: 72, x2: 594, y2: 44, txt: 'Outer & Inner Membranes', c: 'var(--svg-green)' },
+          { x1: 500, y1: 112, x2: 594, y2: 90, txt: 'Stroma (Enzymes, 70S, dsDNA)', c: 'var(--svg-teal)' },
+          { x1: 483, y1: 138, x2: 594, y2: 140, txt: 'Granum (Coin-like Stack)', c: 'var(--svg-green-deep)' },
+          { x1: 468, y1: 194, x2: 594, y2: 190, txt: 'Thylakoid (Inner Space = Lumen)', c: 'var(--svg-green-deep)' },
+          { x1: 380, y1: 188, x2: 594, y2: 242, txt: 'Stroma Lamella (Bridge)', c: 'var(--svg-green)' },
+          { x1: 386, y1: 224, x2: 594, y2: 288, txt: '70S Ribosomes & Circular dsDNA', c: 'var(--svg-blue)' }
+        ];
+        ptrs.forEach(p => {
+          svg.append('line').attr('x1', p.x1).attr('y1', p.y1).attr('x2', p.x2 - 6).attr('y2', p.y2 - 4).attr('stroke', p.c).attr('stroke-width', 1.5).attr('stroke-dasharray', '3,3');
+          svg.append('circle').attr('cx', p.x1).attr('cy', p.y1).attr('r', 3.5).attr('fill', p.c);
+          svg.append('text').attr('x', p.x2).attr('y', p.y2).attr('fill', p.c).attr('font-size', 12.2).attr('font-weight', 700).text(p.txt);
+        });
+      })();
+
+      /* =========================================================
+         8. D3.JS: EXACT 9 + 2 CILIA / FLAGELLA (NCERT FIG. 8.10)
+         ========================================================= */
+      (function drawCilia9Plus2() {
+        const host = d3.select('#d3-cilia');
+        if (host.empty()) return;
+        const W = 840, H = 400;
+        const cx = 245, cy = 200;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        // Plasma membrane outer circle
+        svg.append('circle').attr('class', 'svg-part')
+          .attr('cx', cx).attr('cy', cy).attr('r', 168)
+          .attr('fill', 'var(--svg-tint-sky)').attr('stroke', '#0284c7').attr('stroke-width', 6)
+          .on('mouseenter click', () => setInfo('info-cilia', 'Plasma Membrane', 'Eukaryotic cilia and flagella are covered externally by the plasma membrane (unlike naked bacterial flagella & naked centrioles).'));
+
+        const R = 122; // ring radius for 9 peripheral doublets
+        const sheathR = 44;
+
+        // Precompute A-tubule (inner-angled) and B-tubule positions matching NCERT Fig. 8.10
+        const doublets = [];
+        for (let i = 0; i < 9; i++) {
+          const a = -Math.PI / 2 + (i * 2 * Math.PI) / 9;
+          const dx = cx + R * Math.cos(a);
+          const dy = cy + R * Math.sin(a);
+          const tilt = a + Math.PI / 2 + 0.28; // slight authentic tilt so A-tubule sits slightly closer to center
+          const ax = dx - 9.5 * Math.cos(tilt), ay = dy - 9.5 * Math.sin(tilt);
+          const bx = dx + 9.5 * Math.cos(tilt), by = dy + 9.5 * Math.sin(tilt);
+          doublets.push({ a, dx, dy, ax, ay, bx, by });
+        }
+
+        // 9 Interdoublet bridges (arc/perimeter linkers joining A of i to B of i+1)
+        const bridgeG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-cilia', 'Interdoublet Bridges / Linkers (Fig. 8.10)', 'Protein bridges interconnecting the 9 adjacent peripheral doublets around the axoneme ring.'));
+        for (let i = 0; i < 9; i++) {
+          const d1 = doublets[i], d2 = doublets[(i + 1) % 9];
+          const midA = d1.a + Math.PI / 9;
+          const ctrlX = cx + (R + 12) * Math.cos(midA);
+          const ctrlY = cy + (R + 12) * Math.sin(midA);
+          bridgeG.append('path')
+            .attr('d', `M${d1.bx},${d1.by} Q${ctrlX},${ctrlY} ${d2.ax},${d2.ay}`)
+            .attr('fill', 'none').attr('stroke', '#10b981').attr('stroke-width', 2.8).attr('stroke-dasharray', '5,3');
+        }
+
+        // 9 Radial spokes connecting central sheath directly to ONE tubule (A-tubule) of each peripheral doublet
+        const spokeG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-cilia', '9 Radial Spokes', 'Connect the central sheath directly to one of the tubules (A-tubule) of each of the 9 peripheral doublets.'));
+        doublets.forEach(d => {
+          const angToA = Math.atan2(d.ay - cy, d.ax - cx);
+          spokeG.append('line')
+            .attr('x1', cx + sheathR * Math.cos(angToA)).attr('y1', cy + sheathR * Math.sin(angToA))
+            .attr('x2', d.ax).attr('y2', d.ay)
+            .attr('stroke', '#f59e0b').attr('stroke-width', 3);
+        });
+
+        // 9 Peripheral Doublets (mathematically exact!)
+        const doubletG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-cilia', '9 Peripheral Doublets (18 Microtubules)', 'Nine radially arranged microtubule doublets (numbered 1–9). Combined with the 2 central microtubules = 9 + 2 array [Extra Context: 20 total].'));
+        doublets.forEach((d, i) => {
+          doubletG.append('circle').attr('cx', d.bx).attr('cy', d.by).attr('r', 10).attr('fill', '#60a5fa').attr('stroke', '#1e3a8a').attr('stroke-width', 2);
+          doubletG.append('circle').attr('cx', d.ax).attr('cy', d.ay).attr('r', 10.5).attr('fill', '#2563eb').attr('stroke', '#1e3a8a').attr('stroke-width', 2);
+          // Number tag outside doublet
+          const nx = cx + (R + 28) * Math.cos(d.a);
+          const ny = cy + (R + 28) * Math.sin(d.a) + 4;
+          doubletG.append('text').attr('x', nx).attr('y', ny).attr('text-anchor', 'middle').attr('fill', 'var(--svg-blue-deep)').attr('font-size', 11.5).attr('font-weight', 800).text(i + 1);
+        });
+
+        // Central Sheath + 2 Central Singlets + Central Bridge
+        const cenG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-cilia', 'Central Sheath & Pair of Central Microtubules', 'Two central singlet microtubules joined by a central bridge and enclosed by a central sheath.'));
+        cenG.append('circle').attr('cx', cx).attr('cy', cy).attr('r', sheathR).attr('fill', 'var(--svg-tint-amber)').attr('stroke', '#d97706').attr('stroke-width', 3);
+        cenG.append('line').attr('x1', cx - 15).attr('y1', cy).attr('x2', cx + 15).attr('y2', cy).attr('stroke', '#dc2626').attr('stroke-width', 4);
+        cenG.append('circle').attr('cx', cx - 16).attr('cy', cy).attr('r', 11).attr('fill', '#ef4444').attr('stroke', '#991b1b').attr('stroke-width', 2);
+        cenG.append('circle').attr('cx', cx + 16).attr('cy', cy).attr('r', 11).attr('fill', '#ef4444').attr('stroke', '#991b1b').attr('stroke-width', 2);
+
+        // Right-side clean legend & pointer callouts
+        const callouts = [
+          { y: 66, dot: '#0284c7', title: 'Plasma Membrane', desc: 'Outer membrane covering the axoneme' },
+          { y: 126, dot: '#2563eb', title: '9 Peripheral Doublets (1–9)', desc: 'Radially arranged microtubule pairs (9 × 2 = 18)' },
+          { y: 186, dot: '#10b981', title: 'Interdoublet Bridge (Linkers)', desc: 'Connects adjacent peripheral doublets (Fig. 8.10)' },
+          { y: 246, dot: '#f59e0b', title: '9 Radial Spokes', desc: 'Links central sheath to one tubule of each doublet' },
+          { y: 306, dot: '#ef4444', title: 'Central Sheath + 2 Central Microtubules', desc: 'Pair of central singlets joined by central bridge' },
+          { y: 360, dot: '#64748b', title: 'Summary: 9 + 2 Axoneme Array', desc: '[Extra Context: Total = 20 microtubules]' }
+        ];
+        callouts.forEach(c => {
+          svg.append('circle').attr('cx', 462).attr('cy', c.y - 4).attr('r', 7).attr('fill', c.dot);
+          svg.append('text').attr('x', 478).attr('y', c.y).attr('fill', 'var(--svg-text)').attr('font-size', 13.5).attr('font-weight', 700).text(c.title);
+          svg.append('text').attr('x', 478).attr('y', c.y + 18).attr('fill', 'var(--svg-muted)').attr('font-size', 12).text(c.desc);
+        });
+      })();
+
+      /* =========================================================
+         9. D3.JS: EXACT 9 + 0 CENTRIOLE CARTWHEEL
+         ========================================================= */
+      (function drawCentriole9Plus0() {
+        const host = d3.select('#d3-centriole');
+        if (host.empty()) return;
+        const W = 840, H = 400;
+        const cx = 245, cy = 200;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        // Dashed pericentriolar boundary note (NO membrane!)
+        svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 166)
+          .attr('fill', 'var(--svg-tint-purple)').attr('stroke', 'var(--svg-border-purple)').attr('stroke-width', 2).attr('stroke-dasharray', '6,6');
+        svg.append('text').attr('x', cx).attr('y', 24).attr('text-anchor', 'middle').attr('fill', 'var(--svg-purple)').attr('font-size', 12.5).attr('font-weight', 700)
+          .text('NO Plasma Membrane (Surrounded by amorphous pericentriolar material)');
+
+        const R = 118;
+        const hubR = 32;
+
+        // Precompute exact A, B, C tubule coords for each tilted triplet
+        const triplets = [];
+        for (let i = 0; i < 9; i++) {
+          const a = -Math.PI / 2 + (i * 2 * Math.PI) / 9;
+          const bx = cx + R * Math.cos(a);
+          const by = cy + R * Math.sin(a);
+          const tilt = a + Math.PI / 2 + 0.55;
+          const pts = [-14, 0, 14].map(offset => ({
+            x: bx + offset * Math.cos(tilt),
+            y: by + offset * Math.sin(tilt)
+          }));
+          triplets.push({ a, A: pts[0], B: pts[1], C: pts[2] });
+        }
+
+        // 9 Adjacent Triplet A–C Linkers
+        const linkG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-centriole', 'Adjacent Triplet Linkers', 'Linkers join each of the 9 neighbouring peripheral tubulin triplets together into a cylinder (A–C linkers).'));
+        for (let i = 0; i < 9; i++) {
+          const t1 = triplets[i], t2 = triplets[(i + 1) % 9];
+          linkG.append('line')
+            .attr('x1', t1.C.x).attr('y1', t1.C.y)
+            .attr('x2', t2.A.x).attr('y2', t2.A.y)
+            .attr('stroke', '#14b8a6').attr('stroke-width', 2.5).attr('stroke-dasharray', '4,3');
+        }
+
+        // 9 Proteinaceous Radial Spokes (Hub -> innermost A-tubule!)
+        const spokeG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-centriole', '9 Proteinaceous Radial Spokes', 'Connect the central proteinaceous hub to the innermost tubule of each of the 9 peripheral triplets.'));
+        triplets.forEach(t => {
+          const angToA = Math.atan2(t.A.y - cy, t.A.x - cx);
+          spokeG.append('line')
+            .attr('x1', cx + hubR * Math.cos(angToA)).attr('y1', cy + hubR * Math.sin(angToA))
+            .attr('x2', t.A.x).attr('y2', t.A.y)
+            .attr('stroke', '#f59e0b').attr('stroke-width', 3.2);
+        });
+
+        // 9 Peripheral Triplets (slanted like a real cartwheel!)
+        const tripG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-centriole', '9 Peripheral Tubulin Triplets (1–9)', 'Nine evenly spaced peripheral fibrils of tubulin protein; each fibril is a triplet [Extra Context: 9 × 3 = 27 total microtubules].'));
+        triplets.forEach((t, i) => {
+          const shades = ['#6d28d9', '#7c3aed', '#a78bfa'];
+          [t.A, t.B, t.C].forEach((pt, j) => {
+            tripG.append('circle').attr('cx', pt.x).attr('cy', pt.y).attr('r', 8.5).attr('fill', shades[j]).attr('stroke', '#4c1d95').attr('stroke-width', 1.8);
+          });
+          const nx = cx + (R + 30) * Math.cos(t.a);
+          const ny = cy + (R + 30) * Math.sin(t.a) + 4;
+          tripG.append('text').attr('x', nx).attr('y', ny).attr('text-anchor', 'middle').attr('fill', 'var(--svg-purple-deep)').attr('font-size', 11.5).attr('font-weight', 800).text(i + 1);
+        });
+
+        // Central Proteinaceous HUB (0 central microtubules!)
+        const hubG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-centriole', 'Central Proteinaceous Hub (0 Microtubules)', 'Central part of the proximal region of the centriole is proteinaceous—contains NO central microtubules (giving the cartwheel organisation).'));
+        hubG.append('circle').attr('cx', cx).attr('cy', cy).attr('r', hubR).attr('fill', '#ec4899').attr('stroke', '#9d174d').attr('stroke-width', 3);
+        hubG.append('text').attr('x', cx).attr('y', cy + 5).attr('text-anchor', 'middle').attr('fill', '#ffffff').attr('font-size', 13).attr('font-weight', 800).text('HUB');
+
+        // Right-side legend
+        const callouts = [
+          { y: 74, dot: '#7c3aed', title: '9 Peripheral Triplets (1–9)', desc: 'Tubulin triplets tilted in a cartwheel ring (9 × 3 = 27)' },
+          { y: 138, dot: '#14b8a6', title: 'Adjacent Triplet Linkers', desc: 'A–C linkers join neighbouring triplets together' },
+          { y: 202, dot: '#f59e0b', title: '9 Proteinaceous Radial Spokes', desc: 'Join central hub to innermost tubule of each triplet' },
+          { y: 266, dot: '#ec4899', title: 'Central Proteinaceous Hub', desc: 'Proximal core — ZERO central microtubules' },
+          { y: 332, dot: '#6d28d9', title: 'Naked (Non-Membrane Bound)', desc: 'Forms basal bodies & animal spindle apparatus' }
+        ];
+        callouts.forEach(c => {
+          svg.append('circle').attr('cx', 462).attr('cy', c.y - 4).attr('r', 7).attr('fill', c.dot);
+          svg.append('text').attr('x', 478).attr('y', c.y).attr('fill', 'var(--svg-text)').attr('font-size', 13.5).attr('font-weight', 700).text(c.title);
+          svg.append('text').attr('x', 478).attr('y', c.y + 18).attr('fill', 'var(--svg-muted)').attr('font-size', 12).text(c.desc);
+        });
+      })();
+
+      /* =========================================================
+         10. D3.JS: CHROMOSOME ANATOMY (FIG. 8.12) & 4 TYPES (8.13)
+         ========================================================= */
+      (function drawChromosomes() {
+        const host = d3.select('#d3-chromosomes');
+        if (host.empty()) return;
+        const W = 820, H = 370;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        // Left Panel: Chromosome Anatomy (Fig. 8.12)
+        svg.append('rect').attr('x', 14).attr('y', 14).attr('width', 348).attr('height', 342).attr('rx', 12).attr('fill', 'var(--svg-panel)').attr('stroke', 'var(--svg-border)');
+        svg.append('text').attr('x', 30).attr('y', 38).attr('fill', 'var(--svg-text)').attr('font-size', 13.5).attr('font-weight', 800).text('A. Anatomy (NCERT Fig. 8.12)');
+
+        const ax = 98;
+        const drawArmSeg = (x, y, w, h, fill, title, desc) => {
+          svg.append('rect').attr('class', 'svg-part')
+            .attr('x', x).attr('y', y).attr('width', w).attr('height', h).attr('rx', w / 2)
+            .attr('fill', fill).attr('stroke', '#1d4ed8').attr('stroke-width', 2)
+            .on('mouseenter click', () => setInfo('info-chromosomes', title, desc));
+        };
+
+        // Satellites (ONLY in a few chromosomes!)
+        drawArmSeg(ax - 24, 56, 18, 22, '#93c5fd', 'Satellite (ONLY in a few chromosomes)', 'Small fragment beyond a non-staining secondary constriction at a constant location — present ONLY in a few chromosomes.');
+        drawArmSeg(ax + 6, 56, 18, 22, '#93c5fd', 'Satellite (ONLY in a few chromosomes)', 'Small fragment beyond a non-staining secondary constriction at a constant location — present ONLY in a few chromosomes.');
+
+        // Non-staining Secondary Constriction neck
+        svg.append('line').attr('x1', ax - 15).attr('y1', 78).attr('x2', ax - 15).attr('y2', 92).attr('stroke', 'var(--svg-muted)').attr('stroke-width', 4);
+        svg.append('line').attr('x1', ax + 15).attr('y1', 78).attr('x2', ax + 15).attr('y2', 92).attr('stroke', 'var(--svg-muted)').attr('stroke-width', 4);
+
+        // Short & Long arms pinched cleanly toward centromere
+        drawArmSeg(ax - 24, 92, 19, 64, '#3b82f6', 'Short Arm (Sister Chromatids)', 'One of the two arms of a replicated chromosome composed of two identical sister chromatids.');
+        drawArmSeg(ax + 5, 92, 19, 64, '#3b82f6', 'Short Arm (Sister Chromatids)', 'One of the two arms of a replicated chromosome composed of two identical sister chromatids.');
+        drawArmSeg(ax - 24, 172, 19, 154, '#2563eb', 'Long Arm (Sister Chromatids)', 'Two identical chromatids of a chromosome held together at the centromere.');
+        drawArmSeg(ax + 5, 172, 19, 154, '#2563eb', 'Long Arm (Sister Chromatids)', 'Two identical chromatids of a chromosome held together at the centromere.');
+
+        // Centromere (Primary Constriction)
+        svg.append('circle').attr('class', 'svg-part')
+          .attr('cx', ax).attr('cy', 164).attr('r', 13)
+          .attr('fill', '#f59e0b').attr('stroke', '#b45309').attr('stroke-width', 2.5)
+          .on('mouseenter click', () => setInfo('info-chromosomes', 'Centromere (Primary Constriction)', 'Essential primary constriction present on every chromosome; holds two sister chromatids together.'));
+
+        // Disc-shaped Kinetochores on sides
+        const kinG = svg.append('g').attr('class', 'svg-part')
+          .on('mouseenter click', () => setInfo('info-chromosomes', 'Kinetochores', 'Disc-shaped structures on the sides of the centromere serving as docking/attachment sites for spindle fibres during cell division.'));
+        kinG.append('rect').attr('x', ax - 31).attr('y', 152).attr('width', 8).attr('height', 24).attr('rx', 3).attr('fill', '#e11d48');
+        kinG.append('rect').attr('x', ax + 23).attr('y', 152).attr('width', 8).attr('height', 24).attr('rx', 3).attr('fill', '#e11d48');
+
+        // Anatomy Labels
+        const anatLabels = [
+          { x1: 124, y1: 67, x2: 150, y2: 67, t1: 'Satellite', t2: '(ONLY in a few chromosomes)', c: 'var(--svg-blue)' },
+          { x1: 118, y1: 86, x2: 150, y2: 103, t1: 'Secondary Constriction', t2: '(non-staining, constant site)', c: 'var(--svg-muted)' },
+          { x1: 124, y1: 128, x2: 150, y2: 138, t1: 'Short Arm', t2: '', c: 'var(--svg-blue-deep)' },
+          { x1: 132, y1: 164, x2: 150, y2: 174, t1: 'Centromere + Kinetochores', t2: '(primary constriction; spindle dock)', c: 'var(--svg-rose)' },
+          { x1: 124, y1: 248, x2: 150, y2: 248, t1: 'Long Arm', t2: '(2 sister chromatids)', c: 'var(--svg-blue-deep)' }
+        ];
+        anatLabels.forEach(l => {
+          svg.append('line').attr('x1', l.x1).attr('y1', l.y1).attr('x2', l.x2 - 5).attr('y2', l.y2 - 3).attr('stroke', l.c).attr('stroke-width', 1.4).attr('stroke-dasharray', '3,2');
+          svg.append('text').attr('x', l.x2).attr('y', l.y2).attr('fill', l.c).attr('font-size', 11.8).attr('font-weight', 700).text(l.t1);
+          if (l.t2) svg.append('text').attr('x', l.x2).attr('y', l.y2 + 14).attr('fill', 'var(--svg-muted)').attr('font-size', 10.6).text(l.t2);
+        });
+
+        // Right Panel: 4 Types M-S-A-T (Two-Chromatid Consistency!)
+        svg.append('rect').attr('x', 376).attr('y', 14).attr('width', 430).attr('height', 342).attr('rx', 12).attr('fill', 'var(--svg-cell)').attr('stroke', 'var(--svg-border)');
+        svg.append('text').attr('x', 394).attr('y', 38).attr('fill', 'var(--svg-text)').attr('font-size', 13.5).attr('font-weight', 800).text('B. 4 Types by Centromere Position (M–S–A–T, Fig. 8.13)');
+
+        const types = [
+          { x: 432, topH: 98, botH: 98, name: 'Metacentric', sub: 'Middle centromere\nTwo equal arms', info: 'Metacentric: Centromere right in the middle forming two equal arms.' },
+          { x: 536, topH: 64, botH: 132, name: 'Sub-metacentric', sub: 'Slightly away\nShort + Long arm', info: 'Sub-metacentric: Centromere slightly away from the middle forming one shorter and one longer arm.' },
+          { x: 642, topH: 28, botH: 168, name: 'Acrocentric', sub: 'Close to end\nTiny + Very long', info: 'Acrocentric: Centromere situated close to its end forming one extremely short and one very long arm.' },
+          { x: 744, topH: 0, botH: 196, name: 'Telocentric', sub: 'Terminal centromere\n(Single arm only)', info: 'Telocentric: Terminal centromere located right at the tip (single arm only).' }
+        ];
+
+        const baseTopY = 72;
+        types.forEach(t => {
+          const g = svg.append('g').attr('class', 'svg-part')
+            .on('mouseenter click', () => setInfo('info-chromosomes', t.name, t.info));
+          const cenY = baseTopY + t.topH;
+          if (t.topH > 0) {
+            g.append('rect').attr('x', t.x - 16).attr('y', baseTopY).attr('width', 13).attr('height', t.topH - 4).attr('rx', 6.5).attr('fill', '#3b82f6').attr('stroke', '#1d4ed8').attr('stroke-width', 1.6);
+            g.append('rect').attr('x', t.x + 3).attr('y', baseTopY).attr('width', 13).attr('height', t.topH - 4).attr('rx', 6.5).attr('fill', '#3b82f6').attr('stroke', '#1d4ed8').attr('stroke-width', 1.6);
+          }
+          g.append('rect').attr('x', t.x - 16).attr('y', cenY + 6).attr('width', 13).attr('height', t.botH - 6).attr('rx', 6.5).attr('fill', '#2563eb').attr('stroke', '#1e3a8a').attr('stroke-width', 1.6);
+          g.append('rect').attr('x', t.x + 3).attr('y', cenY + 6).attr('width', 13).attr('height', t.botH - 6).attr('rx', 6.5).attr('fill', '#2563eb').attr('stroke', '#1e3a8a').attr('stroke-width', 1.6);
+          g.append('circle').attr('cx', t.x).attr('cy', cenY).attr('r', 9).attr('fill', '#f59e0b').attr('stroke', '#b45309').attr('stroke-width', 2);
+
+          g.append('text').attr('x', t.x).attr('y', 302).attr('text-anchor', 'middle').attr('fill', 'var(--svg-text)').attr('font-size', 12.2).attr('font-weight', 800).text(t.name);
+          t.sub.split('\n').forEach((line, idx) => {
+            g.append('text').attr('x', t.x).attr('y', 320 + idx * 14).attr('text-anchor', 'middle').attr('fill', 'var(--svg-muted)').attr('font-size', 10.8).text(line);
+          });
+        });
+      })();
+
+      /* =========================================================
+         11. D3.JS: LOGARITHMIC VISUAL SIZE LADDER (SYNTHESIS #1)
+         ========================================================= */
+      (function drawSizeLadder() {
+        const host = d3.select('#d3-sizeladder');
+        if (host.empty()) return;
+
+        const data = [
+          { label: 'Perinuclear space', min: 0.01, max: 0.05, disp: '10–50 nm', color: '#64748b', tag: '' },
+          { label: 'Prokaryotic ribosome (70S)', min: 0.015, max: 0.02, disp: '15 × 20 nm', color: '#475569', tag: '' },
+          { label: 'Viruses (Fig. 8.2)', min: 0.02, max: 0.2, disp: '0.02–0.2 µm', color: '#e11d48', tag: '~overlaps PPLO' },
+          { label: 'PPLO (Fig. 8.2)', min: 0.1, max: 0.1, disp: '~0.1 µm', color: '#9333ea', tag: 'Mycoplasma group' },
+          { label: 'Mycoplasma (Text — Smallest cell)', min: 0.3, max: 0.3, disp: '0.3 µm', color: '#7c3aed', tag: 'Smallest cell' },
+          { label: 'Golgi cisternae diameter', min: 0.5, max: 1.0, disp: '0.5–1.0 µm', color: '#d97706', tag: '' },
+          { label: 'Mitochondria (Length; avg Ø 0.5 µm)', min: 1.0, max: 4.1, disp: '1.0–4.1 µm', color: '#ef4444', tag: '~overlaps Bacteria' },
+          { label: 'Typical Bacteria (Fig. 8.2)', min: 1.0, max: 2.0, disp: '1–2 µm', color: '#0d9488', tag: 'Fig. 8.2' },
+          { label: 'Bacteria (NCERT Text)', min: 3.0, max: 5.0, disp: '3–5 µm', color: '#0f766e', tag: 'Text' },
+          { label: 'Chloroplast (Width 2–4 × Length 5–10)', min: 2.0, max: 10.0, disp: '2–10 µm', color: '#16a34a', tag: '' },
+          { label: 'Human RBC diameter', min: 7.0, max: 7.0, disp: '~7.0 µm', color: '#dc2626', tag: '' },
+          { label: 'Typical Eukaryotic cell (Fig. 8.2)', min: 10.0, max: 20.0, disp: '10–20 µm', color: '#2563eb', tag: '' }
+        ];
+
+        const margin = { top: 28, right: 185, bottom: 48, left: 278 };
+        const W = 880, rowH = 30, H = margin.top + margin.bottom + data.length * rowH;
+        const svg = host.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+
+        const x = d3.scaleLog().domain([0.008, 30]).range([margin.left, W - margin.right]);
+        const y = d3.scaleBand().domain(data.map(d => d.label)).range([margin.top, H - margin.bottom]).padding(0.32);
+
+        const ticks = [0.01, 0.05, 0.1, 0.5, 1, 5, 10, 20];
+        ticks.forEach(t => {
+          svg.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', margin.top).attr('y2', H - margin.bottom).attr('stroke', 'var(--svg-grid)').attr('stroke-dasharray', '3,3');
+          svg.append('text').attr('x', x(t)).attr('y', H - margin.bottom + 20).attr('text-anchor', 'middle').attr('fill', 'var(--svg-muted)').attr('font-size', 11.5).attr('font-weight', 600)
+            .text(t < 0.1 ? `${t * 1000} nm` : `${t} µm`);
+        });
+        svg.append('text').attr('x', (margin.left + W - margin.right) / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('fill', 'var(--svg-muted)').attr('font-size', 11.5).text('Logarithmic Scale (1 µm = 1000 nm)');
+
+        data.forEach(d => {
+          const cy = y(d.label) + y.bandwidth() / 2;
+          const rowG = svg.append('g').attr('class', 'svg-part')
+            .on('mouseenter click', () => setInfo('info-sizeladder', d.label, `${d.disp}${d.tag ? ' — ' + d.tag : ''}`));
+          rowG.append('text').attr('x', margin.left - 12).attr('y', cy + 4).attr('text-anchor', 'end').attr('fill', 'var(--svg-text)').attr('font-size', 11.8).attr('font-weight', 600).text(d.label);
+
+          if (d.min === d.max) {
+            rowG.append('circle').attr('cx', x(d.min)).attr('cy', cy).attr('r', 7).attr('fill', d.color);
+          } else {
+            const x1 = x(d.min), x2 = x(d.max);
+            rowG.append('rect').attr('x', x1).attr('y', y(d.label)).attr('width', Math.max(8, x2 - x1)).attr('height', y.bandwidth()).attr('rx', 6).attr('fill', d.color).attr('opacity', 0.88);
+          }
+
+          const rightX = x(d.max) + 12;
+          rowG.append('text').attr('x', rightX).attr('y', cy + 4).attr('fill', 'var(--svg-sub)').attr('font-size', 11.6).attr('font-weight', 700)
+            .text(d.disp + (d.tag ? `  [${d.tag}]` : ''));
+        });
+      })();
+
+      /* =========================================================
+         12. INTERACTIVE ACTIVE RECALL QUIZ (20 Qs + 3 NEET TRAPS)
+         ========================================================= */
+      const partAData = [
+        ['Unit 3', 'What structure did G.N. Ramachandran publish in <em>Nature</em> (1954)?', '<strong>Triple-helical structure of collagen</strong>.'],
+        ['8.1', 'Who first saw a <em>live</em> cell vs. who discovered the <em>nucleus</em>?', '<strong>Anton Von Leeuwenhoek</strong> (live cell); <strong>Robert Brown</strong> (nucleus, 1831).'],
+        ['8.2', 'What gap in Schleiden &amp; Schwann\'s Cell Theory did Rudolf Virchow (1855) fix?', 'Explained how <strong>new cells arise from pre-existing cells</strong> (<em>Omnis cellula-e cellula</em>).'],
+        ['8.3', 'What is the main arena of cellular activities in both plant and animal cells?', '<strong>Cytoplasm</strong> (semi-fluid matrix).'],
+        ['8.4', 'Which prokaryote completely lacks a cell wall?', '<strong><em>Mycoplasma</em></strong>.'],
+        ['8.4.1', 'Name the two bacterial surface structures that do <em>not</em> help in motility.', '<strong>Pili and fimbriae</strong>.'],
+        ['8.4.2', 'Where are gas vacuoles found?', '<strong>Blue-green, purple, and green photosynthetic bacteria</strong>.'],
+        ['8.5.1', 'In human RBCs, what is the NCERT protein-to-lipid ratio?', '<strong>~52% protein and 40% lipid</strong>.'],
+        ['8.5.1', 'Why do polar molecules need carrier proteins to cross the plasma membrane?', 'They <strong>cannot pass through the non-polar (hydrophobic) lipid bilayer</strong> freely.'],
+        ['8.5.2', 'Name the calcium salt in the middle lamella and the minerals in algal cell walls.', '<strong>Calcium pectate</strong> (middle lamella); <strong>calcium carbonate (CaCO<sub>3</sub>)</strong> (algae).'],
+        ['8.5.3', 'Which 3 organelles are excluded from the Endomembrane System?', '<strong>Mitochondria, chloroplasts, and peroxisomes</strong>.'],
+        ['8.5.3', 'Where are glycoproteins and glycolipids formed?', '<strong>Golgi apparatus</strong>.'],
+        ['8.5.3', 'Why is ion concentration higher in a plant vacuole than in cytoplasm?', '<strong>Tonoplast transports ions against concentration gradients</strong> into the vacuole.'],
+        ['8.5.4', 'What is the NCERT wording for mitochondrial DNA vs. chloroplast DNA?', 'Mitochondria: <strong>single circular DNA molecule</strong>; Chloroplasts: <strong>small, double-stranded circular DNA molecules</strong>.'],
+        ['8.5.5', 'Match the 3 leucoplasts (<strong>A–E–A</strong>) to their stored nutrients.', '<strong>Amyloplast</strong> = starch (potato); <strong>Elaioplast</strong> = oils/fats; <strong>Aleuroplast</strong> = proteins.'],
+        ['8.5.6', 'What does \'S\' stand for in 70S and 80S ribosomes?', '<strong>Svedberg\'s unit (sedimentation coefficient)</strong> — indirect measure of <strong>density and size</strong>.'],
+        ['8.5.7–9', 'Contrast the peripheral microtubules of cilia/flagella vs. centrioles.', 'Cilia/flagella = <strong>9 doublets</strong> (with 2 central singlets); Centrioles = <strong>9 triplets</strong> (with central proteinaceous <strong>hub</strong>).'],
+        ['8.5.10', 'What is the exact NCERT wording for enucleated mammalian RBCs?', 'Erythrocytes of <strong><em>many</em></strong> mammals <em>(not "all"!)</em>.'],
+        ['8.5.10', 'Which chromosome type has one extremely short and one very long arm?', '<strong>Acrocentric</strong>.'],
+        ['8.5.11', 'Are microbodies present only in plants or in both plants and animals?', '<strong>Both plant and animal cells</strong>.']
+      ];
+
+      const partBData = [
+        ['Trap 1', '<strong>Statement I:</strong> The <em>cis</em> and <em>trans</em> faces of the Golgi apparatus are identical.<br><strong>Statement II:</strong> The <em>cis</em> and <em>trans</em> faces are interconnected.', 'Statement I is <strong>FALSE</strong> (they are <strong>entirely different</strong>); Statement II is <strong>TRUE</strong> (<em>"entirely different, but interconnected"</em>).'],
+        ['Trap 2', '<strong>Statement I:</strong> The secondary cell wall forms on the outer side of the primary wall.<br><strong>Statement II:</strong> Plasmodesmata connect the cytoplasm of neighbouring plant cells.', 'Statement I is <strong>FALSE</strong> (forms on the <strong>inner/membrane side</strong>); Statement II is <strong>TRUE</strong>.'],
+        ['Trap 3', '<strong>Statement I:</strong> The nucleolus is a single-membrane bound site of active rRNA synthesis.<br><strong>Statement II:</strong> Nuclear pores allow bidirectional movement of RNA and proteins.', 'Statement I is <strong>FALSE</strong> (nucleolus is <strong>NOT membrane-bound</strong>); Statement II is <strong>TRUE</strong>.']
+      ];
+
+      function mountQuiz(containerId, items, isTrap) {
+        const box = document.getElementById(containerId);
+        items.forEach(([tag, q, a], idx) => {
+          const card = document.createElement('div');
+          card.className = 'qa-card' + (isTrap ? ' trap-card' : '');
+          card.innerHTML = `
+            <div class="qa-q">
+              <div><span class="qa-sec">${isTrap ? tag : (idx + 1) + '. (' + tag + ')'}</span>${q}</div>
+              <span class="qa-pill">Show</span>
+            </div>
+            <div class="qa-a"><strong>Answer:</strong> ${a}</div>
+          `;
+          card.addEventListener('click', () => {
+            const open = card.classList.toggle('open');
+            card.querySelector('.qa-pill').textContent = open ? 'Hide' : 'Show';
+          });
+          box.appendChild(card);
+        });
+      }
+
+      mountQuiz('quiz-part-a', partAData, false);
+      mountQuiz('quiz-part-b', partBData, true);
+
+      document.getElementById('btn-reveal-all').addEventListener('click', () => {
+        document.querySelectorAll('.qa-card').forEach(c => {
+          c.classList.add('open');
+          c.querySelector('.qa-pill').textContent = 'Hide';
+        });
+      });
+
+      document.getElementById('btn-hide-all').addEventListener('click', () => {
+        document.querySelectorAll('.qa-card').forEach(c => {
+          c.classList.remove('open');
+          c.querySelector('.qa-pill').textContent = 'Show';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
